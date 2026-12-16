@@ -1,0 +1,56 @@
+.course.wrap{max-width:980px;padding:clamp(24px,4vw,50px) 0 64px}
+.course-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.course-head .eyebrow{color:var(--accent);letter-spacing:.15em;font-size:11px}
+.course h1{font-size:clamp(34px,5vw,58px);margin-top:5px}
+.course-head p{font-size:14px}
+.course-layout{display:grid;grid-template-columns: minmax(255px,.75fr) 1.25fr;gap:clamp(22px,5vw,60px);align-items:start}
+.lesson-screen{position:sticky;top:120px;width:min(100%,max(238px,calc((100dvh - 244px)*.5625)));justify-self:center}
+.film-frame{position:relative}
+#lesson-play{position:absolute;inset:0;display:grid;place-items:center;margin:auto;width:68px;height:68px;border-radius:50%;background:#10231ff2;color:#fff;border:2px solid #fff;box-shadow:0 6px 24px #0004}
+#lesson-play:hover{background:#1e4638}
+#lesson-film{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;box-shadow:0 12px 30px #130e071c;background:#0b211e;object-fit:contain}
+.lesson-info{text-align:center;margin:14px 0}
+.lesson-info small,.lesson-list small,.lesson-list time,.course-files small{font:500 13px ui-monospace,monospace;letter-spacing:.02em;color:var(--muted)}
+.course .lesson-info h2{font-size:19px;line-height:1.2;letter-spacing:-.03em;margin-top:3px}
+.course h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+.lesson-actions{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.lesson-actions>*{display:grid;place-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:44px;font-size:21px}
+.lesson-actions button:disabled{opacity:.42;cursor:default}
+.lesson-actions a{background:var(--accent);color:var(--zs-on-accent);font-weight:650;font-size:14px;border-color:transparent}
+.lesson-list ol{list-style:none;padding:0;margin:16px 0 0}
+.lesson-list li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.lesson-list button,.lesson-list a{background:transparent;color:inherit;display:flex;align-items:center}
+.lesson-list button{flex:1;gap:15px;text-align:left;padding:14px 12px;min-height:59px;font-size:16px;line-height:1.32;font-weight:600;letter-spacing:-.018em}
+.lesson-list button span{flex:1}
+.lesson-list a{justify-content:center;min-width:46px;color:var(--accent)}
+.lesson-list li:has([aria-current]){background:var(--zs-selected);color:var(--zs-selected-ink);border-color:transparent;border-radius:12px;box-shadow:inset 3px 0 var(--accent)}
+.lesson-list [aria-current] :is(time,small),.lesson-list [aria-current]+a{color:inherit}
+.lesson-list [aria-current] small{font-weight:bold}
+.course-files{border-top:1px solid var(--line);padding-top:32px;margin-top:44px}
+.course-files p{max-width:650px;margin:12px 0 20px}
+.course-files>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.course-files>div a{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px}
+.course-files small{white-space:nowrap}
+.course :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media(hover:hover){
+  .course-files>div a:hover,.lesson-list :is(button,a):hover,.lesson-actions button:enabled:hover{background:var(--zs-selected);color:var(--zs-selected-ink);border-radius:12px}
+  .lesson-actions a:hover{filter:brightness(1.1)}
+}
+@media(max-width:860px){.course-files>div{grid-template-columns:1fr}}
+@media(max-width:740px){
+  .course-layout{grid-template-columns:1fr;gap:28px}
+  .lesson-screen{position:static;width:100%}
+   .film-frame{width:min(100%,max(220px,32dvh));margin:auto;border-radius:15px}
+  .lesson-info{margin:10px 0 12px}
+  .lesson-actions{max-width:360px;margin:auto}
+  .course-head{display:block;text-align:center;margin-bottom:16px}
+  .course-head p{margin-top:7px;font-size:13px}
+  .course.wrap{width:calc(100% - 32px);padding-top:16px}
+  .lesson-list button{font-size:14px;padding:12px 6px 12px 10px;gap:10px}
+  .lesson-list time,.lesson-list small{font-size:12px}
+  .lesson-list ol{margin-top:8px}
+  .course-files{margin-top:26px;padding-top:24px}
+}
+#music-save-dialog{width:min(510px,calc(100% - 32px));padding:32px}
+#music-save-dialog h2{font-size:26px;margin-right:28px}
+#music-save-dialog p,#music-save-dialog audio{width:100%;margin:12px 0}

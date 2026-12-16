@@ -1,11 +1,11 @@
-import {initMusic} from './music-player.js?v=20261108-publication-paused1';
-import {createBetaAccess} from './beta-access.js?v=20261205-address1';
+import {initRecording} from './recording.js?v=1';
+import {showTutorial} from './tutorial.js?v=1';
+import {createBetaAccess} from './beta-access.js?v=tutorial-1';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
-import {translate} from './i18n.js?v=20261205-address1';
+import {translate} from './i18n.js?v=tutorial-1';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
 import {config} from './config.js?v=20261107-music1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const musicNavIcon=$('[data-page="music"] .nav-icon');if(musicNavIcon)musicNavIcon.innerHTML='<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>';
 const dialog=$('#auth-dialog'), studio=$('#studio-dialog'), studioLogin=$('#studio-login-dialog');
 let client=null,user=null,profile=null,mode='signup',authStage='request',pendingEmail='',pendingUsername='',otpTimer=null,pendingAction=null,deletion=null;
 const message=(element,text,error=false)=>{element.textContent=translate(text);element.classList.toggle('error',error);};
@@ -22,7 +22,7 @@ $$('[data-auth]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.a
 $$('.dialog-close').forEach(b=>b.onclick=()=>closeDialog(b.closest('dialog')));
 $$('dialog').forEach(d=>d.addEventListener('close',()=>{if(!$$('dialog[open]').length)document.body.classList.remove('modal-open');}));
 $('#privacy-link').onclick=()=>closeDialog(dialog);
-$('#choose-music').onclick=()=>{if(studio.open)closeDialog(studio);location.hash='music';};
+$('#choose-tutorial').onclick=()=>{if(studio.open)closeDialog(studio);location.hash='tutorial';};
 $('#menu-toggle').onclick=()=>{const expanded=$('.navigation').classList.toggle('expanded');$('#menu-toggle').setAttribute('aria-expanded',String(expanded));};
 // The compact menu is only used below the desktop breakpoint.
 const desktopNavigation=matchMedia('(min-width:1024px)');
@@ -35,7 +35,11 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let pageAnimations=[];
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');revealObserver.unobserve(entry.target);}}),{threshold:.08});
 function observeContent(view){if(reduceMotion.matches)return;view.querySelectorAll('.feature,.journey,.future,.legal>h2,.data-processing>h2').forEach((element,index)=>{element.classList.add('reveal','pending');element.style.transitionDelay=Math.min(index%3*65,130)+'ms';revealObserver.observe(element);});}
-function route(){const hash=location.hash.slice(1)||'home';const dataLink=['privacy','verarbeitung-von-daten','provider-details'].includes(hash);const page=dataLink?'impressum':hash.startsWith('artist/')?'artist':hash==='download'?'music':hash;const view=$$('main > [data-view]').find(v=>v.dataset.view===page);if(!view)return;pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];$$('main > [data-view]').forEach(v=>v.hidden=v!==view);$$('[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page){a.setAttribute('aria-current','page');$('#active-page').textContent=a.querySelector('span').textContent;}else a.removeAttribute('aria-current');});$('.navigation').classList.remove('expanded');$('#menu-toggle').setAttribute('aria-expanded','false');document.title=`${translate({home:'Aus Ideen wird Sound.',open:'Zynora Studio öffnen',music:'Music Player',artist:'Musikprofil',profile:'Mein Profil',support:'Support',applications:'Bewerbungen',impressum:'Impressum & Verarbeitung von Daten'}[page])} — ZYNORA Studio`;if(!reduceMotion.matches&&!dataLink){const targets=page==='home'?$$('.hero-copy,.hero-visual'):Array.from(view.children).slice(0,5);targets.forEach((target,index)=>{pageAnimations.push(target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:index*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});}observeContent(view);if(dataLink){requestAnimationFrame(()=>$(hash==='provider-details'?'#provider-details':'#verarbeitung-von-daten').scrollIntoView({behavior:'instant',block:'start'}));}else window.scrollTo({top:0,behavior:'instant'});}
+function route(){const hash=location.hash.slice(1)||'home';const dataLink=['privacy','verarbeitung-von-daten','provider-details'].includes(hash);const retired=['music','download'].includes(hash)||hash.startsWith('artist/');
+if(retired)history.replaceState(null,'','#tutorial');
+const page=dataLink?'impressum':retired||hash.startsWith('tutorial/')?'tutorial':hash;
+showTutorial(page==='tutorial');
+const view=$$('main > [data-view]').find(v=>v.dataset.view===page);if(!view)return;pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];$$('main > [data-view]').forEach(v=>v.hidden=v!==view);$$('[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page){a.setAttribute('aria-current','page');$('#active-page').textContent=a.querySelector('span').textContent;}else a.removeAttribute('aria-current');});$('.navigation').classList.remove('expanded');$('#menu-toggle').setAttribute('aria-expanded','false');document.title=`${translate({home:'Aus Ideen wird Sound.',open:'Zynora Studio öffnen',tutorial:'Tutorial',profile:'Mein Profil',support:'Support',applications:'Bewerbungen',impressum:'Impressum & Verarbeitung von Daten'}[page])} — ZYNORA Studio`;if(!reduceMotion.matches&&!dataLink){const targets=page==='home'?$$('.hero-copy,.hero-visual'):Array.from(view.children).slice(0,5);targets.forEach((target,index)=>{pageAnimations.push(target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:index*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});}observeContent(view);if(dataLink){requestAnimationFrame(()=>$(hash==='provider-details'?'#provider-details':'#verarbeitung-von-daten').scrollIntoView({behavior:'instant',block:'start'}));}else window.scrollTo({top:0,behavior:'instant'});}
 window.addEventListener('hashchange',route);route();
 async function loadProfile(){if(!client||!user)return;const {data,error}=await client.from('nx_profiles').select('id,username,display_name,avatar_path').eq('id',user.id).maybeSingle();if(error)throw error;profile=data;if(!profile){const name=(user.user_metadata?.username||user.user_metadata?.preferred_username||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24);$('#profile-username').value=name;$('#profile-display').value=(user.user_metadata?.display_name||user.user_metadata?.full_name||name).slice(0,60);}else{$('#profile-username').value=profile.username;$('#profile-display').value=profile.display_name;$('#profile-greeting').dataset.userContent='true';$('#profile-greeting').textContent=profile.display_name||profile.username;}}
 async function updateSession(next){if(user?.id!==next?.user?.id)betaAccess.reset();deletion=null;$('#account-deletion').hidden=true;user=next?.user||null;window.dispatchEvent(new CustomEvent('zynora-auth-change'));if(user)$('#profile-greeting').dataset.userContent='true';else delete $('#profile-greeting').dataset.userContent;profile=null;$('#profile-guest').hidden=!!user;$('#profile-form').hidden=!user;$('#profile-greeting').textContent=user?(user.user_metadata?.username||'kreativer Kopf.'):'kreativer Kopf.';$('#profile-email').textContent=user?.email||'';$$('[data-access-note]').forEach(e=>e.hidden=!!user);if(!user){$('#profile-username').value='';$('#profile-display').value='';return;}try{await betaAccess.refresh();await refreshDeletion();if(!deletion)await loadProfile();}catch(e){message($('#profile-status'),humanError(e),true);}}
@@ -80,6 +84,7 @@ async function startStudio(){
   await ensureStudioModule();
   if((user?.id||identity)!==identity||!studio.open)return;
   await studioModule.open(identity);
+  $('#studio-menu-status').textContent=translate('Sampler bereit. Song Studio bleibt gesperrt.');
  }catch(error){if(studio.open)closeDialog(studio);toast(translate('The studio could not be opened. Please try again.'));}
  finally{studioStarting=false;}
 }
@@ -134,5 +139,5 @@ async function init(){try{if(!globalThis.supabase?.createClient)throw Error('Die
 $('#studio-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('Dein Browser unterstützt hier keinen Vollbildmodus.'));else toast('Dein Browser unterstützt hier keinen Vollbildmodus.');};
 init();
 
-initMusic({hasBetaAccess:()=>betaAccess.refresh(),prepareProjectImport:async()=>{studioModule?.stop();await studioModule?.flush();},projectImported:async id=>{await studioModule?.reloadProject?.(id);},getClient:()=>client,getUser:()=>user,requestLogin:()=>openAuth('login'),closeStudio:()=>{if(studio.open)closeDialog(studio);}});
+initRecording({getUser:()=>user,requestLogin:()=>openAuth('login')});
 

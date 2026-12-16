@@ -1,0 +1,40 @@
+export const lessons = [
+  ['Studio öffnen und Projekt anlegen', 'Open the studio and create a project', '0:57'],
+  ['Pads, Samples und eigene Sounds', 'Pads, samples and your own sounds', '1:09'],
+  ['Kick, Snare und Hi-Hat setzen', 'Place the kick, snare and hi-hat', '1:26'],
+  ['Steps, Anschlagstärke und Wirbel', 'Steps, velocity and rolls', '0:59'],
+  ['Melodien, Akkorde und Swing', 'Melodies, chords and swing', '0:53'],
+  ['Part Mutes, Solo und Mixer', 'Part mutes, solo and mixer', '1:10'],
+  ['Samples schneiden, Filter und XY-Effekte', 'Trim samples, filters and XY effects', '1:13'],
+  ['Eigene Loops bauen und speichern', 'Build and save loops', '1:02'],
+  ['Patterns zu einem Song verbinden', 'Arrange patterns into a song', '1:10'],
+  ['Hintergrundsong und Live-Aufnahme', 'Backing track and live recording', '0:55'],
+  ['WAV-Export, Backup und Design', 'WAV export, backups and design', '1:00']
+];
+
+export const tutorialPairs = [
+  ...lessons,
+  ['Video abspielen','Play video'],
+  ['Deine Aufnahme','Your recording'],
+  ['Baue deinen Beat im Sampler. Das Tutorial führt dich von der ersten Kick bis zum fertigen Track.', 'Build your beat in the sampler. Follow the tutorial from your first kick to a finished track.'],
+  ['Folge dem Tutorial oder leg direkt im Sampler los.', 'Follow the tutorial or start playing in the sampler.'],
+  ['Baue einen Beat mit elf kurzen Videos. Lade das Projekt herunter und probiere eigene Varianten aus.', 'Build a beat in 11 short videos. Download the project to try out your own variations.'],
+  ['Tutorial ansehen ↗', 'Watch the tutorial ↗'],
+  ['Sampler bereit. Song Studio bleibt gesperrt.', 'Sampler ready. Song Studio remains locked.'],
+  ['Dein erster Beat', 'Your first beat'],
+  ['11 Kapitel · 11:54 Min. · Deutsch', '11 chapters · 11:54 min · In German'],
+  ['Das Video konnte nicht geladen werden. Probiere den MP4-Download.', 'The video could not load. Try downloading the MP4.'],
+  ['Vorheriges Kapitel', 'Previous chapter'],
+  ['Nächstes Kapitel', 'Next chapter'],
+  ['Alle Kapitel', 'All chapters'],
+  ['Mitmachen mit Sandbeat', 'Play along with Sandbeat'],
+  ['Lade das Übungsprojekt herunter und öffne es im Sampler unter Werkzeuge → Projekte & Export → Restore ↑.', 'Download the practice project and open it in the sampler under Tools → Projects & Export → Restore ↑.'],
+  ['Übungsprojekt', 'Practice project'],
+  ['Spickzettel', 'Cheat sheet'],
+  ['Fertiger Beat', 'Finished beat'],
+  ['Deine Aufnahme wird als MP3 vorbereitet …', 'Preparing your MP3 …'],
+  ['Deine Aufnahme ist im Projekt gespeichert.', 'Your recording is saved in this project.'],
+  ['Aufnahme als MP3 speichern', 'Save recording as MP3'],
+  ['Veröffentlichen ist zurzeit nicht verfügbar.', 'Publishing is currently unavailable.'],
+  ['Schließen', 'Close']
+];
