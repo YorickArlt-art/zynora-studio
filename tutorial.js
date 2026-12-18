@@ -7,7 +7,20 @@ const prev = document.querySelector('#lesson-prev');
 const next = document.querySelector('#lesson-next');
 const error = document.querySelector('#lesson-error');
 const two = n => String(n).padStart(2, '0');
-const file = (n, ext) => `tutorial/ZYNORA-${two(n)}.${ext}?v=2`;
+const tracks = [
+  "Chill Wave",
+  "Groove Grove",
+  "Pyro Flow",
+  "Mining by Moonlight",
+  "Disco Lounge",
+  "Funkorama",
+  "Ice Flow",
+  "Suave Standpipe",
+  "Airport Lounge",
+  "Slow Burn",
+  "Sunshine (version 2)"
+];
+const file = (n, ext) => `tutorial/ZYNORA-${two(n)}.${ext}?v=3`;
 let current = 0;
 
 function buildList() {
@@ -35,6 +48,7 @@ function select(n, play = false) {
     film.controls = false;
     start.hidden = false;
     error.hidden = true;
+    document.querySelector('#lesson-track').textContent = tracks[n - 1];
     film.poster = file(n, 'jpg');
     film.src = file(n, 'mp4');
     const track = document.createElement('track');

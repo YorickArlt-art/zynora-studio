@@ -4,8 +4,9 @@ WEBVTT
 Verändere einen einzelnen Treffer.
 
 00:00:02.500 --> 00:00:07.967
-Stoppe die Wiedergabe. Halte in Zeile
-07 den belegten Schritt 7 gedrückt.
+Stoppe die Wiedergabe. Halte in Zeile 07
+den belegten Schritt 7 gedrückt.
+[Hi-Hat]
 
 00:00:08.000 --> 00:00:14.467
 Scrolle unter das Raster. Bei den Step-
@@ -15,11 +16,13 @@ stehen.
 00:00:14.500 --> 00:00:19.467
 Ziehe „Velocity“ nach links. Nur diese
 eine Hi-Hat wird leiser.
+[Der zweite Hi-Hat-Schlag wird leiser]
 
 00:00:19.500 --> 00:00:25.467
 Ändere „Pitch“ in Halbtonschritten. Mit
 +12 klingt der Treffer eine Oktave
 höher.
+[Hi-Hat, dann eine Oktave höher]
 
 00:00:25.500 --> 00:00:31.467
 Wähle bei „Roll“ drei Treffer. Achte
@@ -29,15 +32,16 @@ Schritt 7.
 
 00:00:31.500 --> 00:00:37.967
 Stelle „Chance“ auf 50 %. Bei jedem
-Durchlauf entscheidet der Zufall, ob
-der Step spielt.
+Durchlauf entscheidet der Zufall, ob der
+Step spielt.
+[Schritt 7 spielt nur beim ersten Mal]
 
 00:00:38.000 --> 00:00:45.467
 „Fill 4/4“ setzt jeden vierten Schritt.
-Das ist praktisch für die Kick. Lass
-die Hi-Hat hier wie sie ist.
+Das ist praktisch für die Kick. Lass die
+Hi-Hat hier wie sie ist.
+[Kick auf jeder Zählzeit]
 
 00:00:45.500 --> 00:00:51.467
-Öffne die drei Punkte neben dem
-Pattern. „Undo“ nimmt die letzte
-Änderung zurück.
+Öffne die drei Punkte neben dem Pattern.
+„Undo“ nimmt die letzte Änderung zurück.
