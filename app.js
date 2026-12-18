@@ -1,8 +1,8 @@
 import {initRecording} from './recording.js?v=1';
-import {showTutorial} from './tutorial.js?v=3';
-import {createBetaAccess} from './beta-access.js?v=tekk-1';
+import {showTutorial} from './tutorial.js?v=4';
+import {createBetaAccess} from './beta-access.js?v=tekk-2';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
-import {translate} from './i18n.js?v=tekk-1';
+import {translate} from './i18n.js?v=tekk-2';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
 import {config} from './config.js?v=20261107-music1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

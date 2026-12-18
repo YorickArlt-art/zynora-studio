@@ -1,4 +1,4 @@
-import {lessons} from './tutorial-translations.js?v=2';
+import {lessons} from './tutorial-translations.js?v=4';
 
 const film = document.querySelector('#lesson-film');
 const list = document.querySelector('#lessons');
@@ -20,7 +20,8 @@ const tracks = [
   "Slow Burn",
   "Sunshine (version 2)"
 ];
-const file = (n, ext) => `tutorial/ZYNORA-${two(n)}.${ext}?v=3`;
+const file = (n, ext) => `tutorial/ZYNORA-${two(n)}.${ext}?v=4`;
+const downloadName = n => `Mein-erster-Hardtekk-Beat-${two(n)}.mp4`;
 let current = 0;
 
 function buildList() {
@@ -29,7 +30,7 @@ function buildList() {
     const row = document.createElement('li');
     row.innerHTML = `
       <button type="button"><small>${two(n)}</small><span>${title}</span><time>${duration}</time></button>
-      <a href="${file(n, 'mp4')}" download aria-label="MP4 · ${two(n)}" title="MP4 · ${two(n)}">
+      <a href="${file(n, 'mp4')}" download="${downloadName(n)}" aria-label="MP4 · ${two(n)}" title="MP4 · ${two(n)}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
@@ -54,7 +55,9 @@ function select(n, play = false) {
     const track = document.createElement('track');
     Object.assign(track, {kind:'subtitles', srclang:'de', label:'Deutsch', src:file(n, 'vtt')});
     film.replaceChildren(track);
-    document.querySelector('#lesson-file').href = file(n, 'mp4');
+    const download = document.querySelector('#lesson-file');
+    download.href = file(n, 'mp4');
+    download.download = downloadName(n);
     document.querySelector('#lesson-title').textContent = lessons[n - 1][0];
     document.querySelector('#lesson-number').textContent = two(n) + ' / ' + lessons.length + '   ·   ' + lessons[n - 1][2];
     prev.disabled = n === 1;
