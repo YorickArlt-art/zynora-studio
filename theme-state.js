@@ -47,7 +47,8 @@ function customVariables(config){const c=ThemeConfig.normalize(config),a=c.color
    const saved=JSON.parse(localStorage.getItem(customKey)||'null');config=saved?.version===1?ThemeConfig.normalize(saved.config):ThemeConfig.warmSand();
   }catch{}
  }
- function apply(id,raw){selected=presets[id]||id==='custom'?id:'custom';if(raw)config=ThemeConfig.normalize(raw);const vars=selected==='custom'?customVariables(config):{...common,...presets[selected]};for(const el of [document.documentElement,document.body].filter(Boolean)){el.dataset.zsStyle=selected;el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=vars.bg;}
+ function apply(id,raw){selected=presets[id]||id==='custom'?id:'custom';if(raw)config=ThemeConfig.normalize(raw);const vars=selected==='custom'?customVariables(config):{...common,...presets[selected]};for(const el of [document.documentElement,document.body].filter(Boolean)){el.dataset.zsStyle=selected;
+  el.toggleAttribute('data-warm-sand',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()));el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=vars.bg;}
  window.ZynoraThemeState={Config:ThemeConfig,customVariables,apply,key,customKey,migrationKey,get selected(){return selected;},get config(){return ThemeConfig.normalize(config);}};
  read();apply(selected);
  document.addEventListener('DOMContentLoaded',()=>apply(selected),{once:true});

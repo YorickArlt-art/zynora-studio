@@ -10,14 +10,14 @@ try{
 const {p,c}=await setup({reduced:'no-preference',mobile:true});
 await p.goto('https://www.zynora-studio.com/');
 assert.equal(await p.evaluate(()=>document.documentElement.dataset.zsStyle),'custom');assert.equal(await p.locator('.hero h1 span').evaluate(e=>getComputedStyle(e).backgroundClip),'text');await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await p.locator('.hero h1 span').evaluate(e=>getComputedStyle(e).backgroundClip),'text','Reduced motion must not paint a background box behind the headline');await p.emulateMedia({reducedMotion:'no-preference'});
-assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(244, 238, 229)');
+assert.equal(await p.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(248, 245, 237)');
 const original=await p.locator('body > main').allTextContents();
 assert.match(await p.locator('.release-gradient').evaluate(e=>getComputedStyle(e).animationName),/release-colors/);
 const pos=await p.locator('.release-gradient').evaluate(e=>getComputedStyle(e).backgroundPosition);
 await p.waitForTimeout(250);assert.notEqual(await p.locator('.release-gradient').evaluate(e=>getComputedStyle(e).backgroundPosition),pos);
 for(const width of [320,390,768,1024,1366,1920]){
  await p.setViewportSize({width,height:900});await p.evaluate(()=>scrollTo(0,0));
- const boxes=await p.evaluate(()=>['.brand','.navigation','.language-picker','#site-appearance'].map(s=>{const b=document.querySelector('.header '+s).getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom}}));
+ const boxes=await p.evaluate(()=>['.wordmark','.menu-shell','.locale','#site-appearance'].map(s=>{const b=document.querySelector('.header '+s).getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom}}));
  for(let i=0;i<boxes.length;i++){assert(boxes[i].left>=0&&boxes[i].right<=width,'Header control stays in viewport '+width);for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert(a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top||b.bottom<=a.top,'No overlapping header controls '+width+' '+i+' '+j);}}
  assert.equal(await p.locator('#site-appearance').evaluate(e=>e.offsetWidth>=44&&e.offsetHeight>=44),true);
  await p.screenshot({path:OUT+'/home-'+width+'.png'});
@@ -27,7 +27,7 @@ await p.setViewportSize({width:390,height:900});await p.locator('#site-appearanc
 assert.equal(await p.evaluate(()=>!!__qa.engine?.graph),false,'Appearance must not initialize audio');
 for(const id of ['1','2','3']){
  await p.locator('#zs-style-'+id).check();await p.locator('#zs-settings-close').click();await p.waitForFunction(()=>document.activeElement===document.querySelector('#site-appearance'));assert.equal(await p.evaluate(()=>document.documentElement.dataset.zsStyle===document.body.dataset.zsStyle),true);
- for(const route of ['home','open','music','support','applications','impressum','profile']){
+ for(const route of ['home','open','tutorial','support','applications','impressum','profile']){
   await p.evaluate(route=>location.hash=route,route);await p.waitForTimeout(420);
   const v=await p.evaluate(()=>{const root=getComputedStyle(document.documentElement),body=getComputedStyle(document.body),header=getComputedStyle(document.querySelector('.header'));return {bg:body.backgroundColor,header:header.backgroundColor,style:document.body.dataset.zsStyle,root:root.getPropertyValue('--zs-bg').trim()}});
   assert.equal(v.style,id);assert.equal(v.bg,v.header,'Same page and header palette '+route);

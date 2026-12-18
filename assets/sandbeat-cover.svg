@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="name" viewBox="0 0 1000 1000" width="1000" height="1000" fill="#181814">
+  <title id="name">Sandbeat — ZYNORA Studio · ZS—001 · 120 BPM</title>
+  <defs>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".675" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .99  0 0 0 0 .9  0 0 0 0 .71  1.7 0 0 0 -.83"/>
+    </filter>
+    <path id="a" fill-rule="evenodd" d="M3 52Q5 26 39 26Q71 26 71 52V87Q71 96 74 100H50L49 93Q39 102 24 102Q1 102 1 80Q1 60 26 57L42 54Q48 53 48 48Q48 42 37 42Q26 42 26 52ZM48 66Q45 68 33 70Q24 72 24 79Q24 85 33 85Q48 85 48 71Z"/>
+    <path id="b" fill-rule="evenodd" d="M3 0H27V35Q34 26 47 26C88 26 87 102 46 102Q32 102 26 92V100H3ZM26 64C26 91 55 91 55 64C55 37 26 37 26 64Z"/>
+  </defs>
+  <rect width="1000" height="1000" fill="#f25125"/>
+  <g transform="translate(48 52) scale(1.294 1.4)">
+    <path d="M2 68H27Q27 81 45 81Q60 81 60 73Q60 65 38 61C14 56 4 49 4 31C4 10 23 -2 45 -2Q83 -2 85 30H59Q58 19 43 19Q30 19 30 27Q30 33 51 37C74 42 87 50 87 69C87 91 69 102 44 102Q3 102 2 68Z"/>
+    <use xlink:href="#a" x="88"/>
+    <path transform="translate(162)" d="M3 28H26V37Q34 26 49 26Q74 26 74 54V100H50V58Q50 46 39 46Q27 46 27 61V100H3Z"/>
+    <use xlink:href="#b" transform="translate(318) scale(-1 1)"/>
+    <use xlink:href="#b" x="318"/>
+    <path transform="translate(398)" fill-rule="evenodd" d="M76 70H25Q26 85 41 85Q50 85 54 78H76Q69 102 40 102C-12 102 -12 26 39 26Q78 26 76 70ZM25 56H53Q52 43 39 43Q28 43 25 56Z"/>
+    <use xlink:href="#a" x="476"/>
+    <path transform="translate(552)" d="M9 10H33V28H47V44H33V74Q33 82 41 82H47V100Q12 104 10 87L9 78V44H0V28H9Z"/>
+  </g>
+  <g transform="translate(892 83)">
+    <path d="M0 -34A34 34 0 1 0 0 34A28 34 0 0 1 0 -34M11 -34A34 34 0 1 0 11 34A25 34 0 0 1 11 -34M25 -34A34 34 0 1 0 25 34A21 34 0 0 1 25 -34M40 -34A34 34 0 1 0 40 34A14 34 0 0 1 40 -34"/>
+    <ellipse cx="49" rx="12" ry="34"/>
+  </g>
+  <path d="M50 239H950M50 904H950" stroke="#181814" stroke-width="3"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="32" letter-spacing="1">
+    <text x="50" y="957">ZS—001</text>
+    <text x="500" y="957" text-anchor="middle" letter-spacing="2">ZYNORA STUDIO</text>
+    <text x="950" y="957" text-anchor="end">120 BPM</text>
+  </g>
+  <path d="M-20 340.0 C762.0 1120.0 312.0 -280.0 1020 540.0 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 354.8 C752.8 1130.2 305.6 -256.9 1020 555.2 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 369.5 C743.6 1140.5 299.1 -233.8 1020 570.5 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 384.3 C734.4 1150.7 292.7 -210.7 1020 585.7 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 399.0 C725.2 1161.0 286.3 -187.6 1020 601.0 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 413.8 C716.0 1171.2 279.9 -164.5 1020 616.2 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 428.6 C706.9 1181.4 273.4 -141.4 1020 631.4 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 443.3 C697.7 1191.7 267.0 -118.3 1020 646.7 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 458.1 C688.5 1201.9 260.6 -95.2 1020 661.9 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 472.9 C679.3 1212.1 254.1 -72.1 1020 677.1 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 487.6 C670.1 1222.4 247.7 -49.0 1020 692.4 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 502.4 C660.9 1232.6 241.3 -26.0 1020 707.6 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 517.1 C651.7 1242.9 234.9 -2.9 1020 722.9 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 531.9 C642.5 1253.1 228.4 20.2 1020 738.1 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 546.7 C633.3 1263.3 222.0 43.3 1020 753.3 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 561.4 C624.1 1273.6 215.6 66.4 1020 768.6 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 576.2 C615.0 1283.8 209.1 89.5 1020 783.8 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 591.0 C605.8 1294.0 202.7 112.6 1020 799.0 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 605.7 C596.6 1304.3 196.3 135.7 1020 814.3 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 620.5 C587.4 1314.5 189.9 158.8 1020 829.5 V891 H-20Z" fill="#ffefc7"/>
+  <path d="M-20 635.2 C578.2 1324.8 183.4 181.9 1020 844.8 V891 H-20Z" fill="#181814"/>
+  <path d="M-20 650.0 C569.0 1335.0 177.0 205.0 1020 860.0 V898 H-20Z" fill="#f25125"/>
+  <rect width="1000" height="1000" filter="url(#paper)" opacity=".21"/>
+</svg>
