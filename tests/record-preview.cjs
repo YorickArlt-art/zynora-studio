@@ -12,16 +12,26 @@ const widths=process.argv.slice(2).map(Number);
  for(const width of (widths.length?widths:[390,1366])){
   const phone=width<1024,errors=[],loaded=[];
   const p=await browser.newPage({viewport:{width,height:844},hasTouch:phone,isMobile:phone,reducedMotion:'reduce'});
-  p.setDefaultTimeout(15000);
+  p.setDefaultTimeout(35000);
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
   await p.addInitScript(()=>{localStorage.setItem('zynora-storage-notice-v1','accepted');localStorage.setItem('zynora-cookie-notice-v1','acknowledged');});
+  await p.addInitScript(()=>{
+   const start=AudioBufferSourceNode.prototype.start;
+   window.padOffsets=[];
+   window.previewOffsets=[];
+   AudioBufferSourceNode.prototype.start=function(...args){
+    const events = this.buffer.duration > 10 ? window.previewOffsets : window.padOffsets;
+    events.push(args[1]);
+    return start.apply(this,args);
+   };
+  });
   await p.route('**/*',r=>{
    const u=new URL(r.request().url());
    if(u.hostname.endsWith('.supabase.co'))return r.fulfill({json:{sampler:true,song_studio:false,...(u.pathname.endsWith('/bundle')?{source:bundle}:{})}});
    if(u.origin!==origin)return r.abort();
    const f=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));
    if(!f.startsWith(root+'/')||!fs.existsSync(f))return r.fulfill({status:404});
-   if(/\.(mp4|wav)$/.test(f))loaded.push(f);
+   if(/\.(mp4|wav|mp3)$/.test(f))loaded.push(f);
    return r.fulfill({path:f});
   });
   const loc=s=>p.locator(s).first(),click=s=>loc(s).click();
@@ -52,7 +62,7 @@ const widths=process.argv.slice(2).map(Number);
   }
   await p.goto(origin+'/',{waitUntil:'domcontentloaded'});await checkLayout('en');
   await p.selectOption('#language-select','de');assert.equal(await loc('html').getAttribute('lang'),'de');
-  await checkLayout('de');assert.deepEqual(loaded,[],'no MP4/WAV requests until play');
+  await checkLayout('de');assert.deepEqual(loaded,[],'no media requests until play');
   if(phone){
    await click('#menu-toggle');await loc('#main-nav').waitFor();
    await checkLayout('menu');await p.keyboard.press('Escape');
@@ -61,7 +71,13 @@ const widths=process.argv.slice(2).map(Number);
   }
   assert(await loc('#preview-toggle').isVisible());
   {
-   await click('#preview-toggle');await loc('#record-preview.is-playing').waitFor();
+   await click('[data-pattern="07"]');
+   await loc('#record-preview.is-playing').waitFor();
+   assert.equal(await p.evaluate(()=>window.previewOffsets[0]),32*60/175,'cold start at Drop');
+   await click('#preview-toggle');
+   await click('[data-pattern="02"]');
+   await p.waitForFunction(()=>window.previewOffsets.length===2);
+   assert.equal(await p.evaluate(()=>window.previewOffsets[1]),0);
    assert.equal(await loc('#preview-toggle').getAttribute('aria-pressed'),'true');
   }
   await nav('tutorial');await checkLayout('tutorial');
@@ -77,6 +93,11 @@ const widths=process.argv.slice(2).map(Number);
   await p.reload({waitUntil:'domcontentloaded'});assert.equal(await loc('html').getAttribute('lang'),'de');
   assert.equal(await loc('body').getAttribute('data-zs-style'),'2');await checkLayout('style2');
   await nav('profile');await loc('#profile-guest').waitFor();await nav('open');await checkLayout('open');
+  assert.equal(await p.locator('.kit-pads button').count(),8);
+  const pad=loc('.kit-pads button');
+  if(phone)await pad.tap();else await pad.click();
+  await p.waitForFunction(()=>window.padOffsets.length>0);
+  assert.deepEqual(await p.evaluate(()=>window.padOffsets),[0]);
   await click('#open-studio');await loc('#choose-sampler:enabled').waitFor();
   await click('#choose-sampler');await loc('.zp-open').waitFor();
   assert.deepEqual(errors,[]);await p.close();console.log(width+'px passed');

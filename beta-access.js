@@ -1,17 +1,15 @@
-import {translate} from './i18n.js?v=lessons-2';
+import {translate} from './i18n.js?v=tekk-1';
 import {config} from './config.js?v=20261107-music1';
 export function createBetaAccess({getClient,getUser,onDenied}){
  let allowed=false,revision=0;
  const button=document.querySelector('#open-studio');
  const note=document.querySelector('#studio-unavailable');
  const badge=document.querySelector('#beta-version');
- const description=button.previousElementSibling;
  const render=()=>{
    button.disabled=false;
   button.textContent=translate('Open Zynora Studio');
   note.textContent=translate('The sampler is available without an account. Song Studio remains locked.');
   badge.hidden=false;badge.textContent='Version 1.2';
-  description.textContent=document.documentElement.lang==='de'?'16 Parts, 20 Patterns und erweiterbare Bars. Importiere eigene Samples, spiele mit Klang und FX und exportiere deinen Groove als WAV.':'16 parts, 20 patterns and expandable bars. Import your own samples, shape sound and FX, and export your groove as WAV.';
  };
  function reset(){revision++;allowed=false;render();onDenied();}
  // The sampler is public. Never send a user's access token, cookies, or credentials.

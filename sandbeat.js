@@ -1,20 +1,18 @@
-// Stereo RMS of tutorial/Sandbeat.wav, split into 72 windows. Each half-height
-// is round(1 + 14 * (rms / maxRms) ** .8). No audio fetch until the first tap.
-const heights = [
-  12, 8, 4,10,13, 6, 3,13,10, 5, 4,15, 7, 3,12,11, 5, 2,
-  14, 8, 4, 9,13, 6, 3,14,10, 5, 3,14,10, 9,13,11,11, 7,
-  14, 8, 4,10,13, 6, 3,13,10,11, 7,15,10, 9,12,11, 5, 2,
-  14, 8, 4, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-];
+import {unlock, releaseRoute} from './preview-audio.js?v=1';
 
+// Four bars per pattern. RMS of the 175 BPM sampler export, loaded only on play.
+const heights = [14, 10, 14, 11, 13, 13, 11, 14, 9, 15, 10, 14, 12, 12, 13, 11, 14, 9, 15, 10, 14, 12, 12, 13, 10, 15, 9, 15, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 4, 2, 4, 3, 4, 4, 5, 13, 11, 14, 9, 15, 10, 14, 14, 12, 13, 10, 14, 9, 15, 13, 14, 12, 12, 14, 10, 15, 12, 15, 10, 13, 12, 12, 14, 12, 11, 1, 1, 1];
+const cues = [...document.querySelectorAll('.cue-points button')];
+const sectionLength = 16 * 60 / 175;
+let selected;
 const preview = document.querySelector('#record-preview');
 const toggle = document.querySelector('#preview-toggle');
 const time = document.querySelector('#preview-time');
 const wave = document.querySelector('#preview-wave');
 const vinyl = document.querySelector('#preview-vinyl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const audio = new Audio();
-const duration = 10;
+
+const duration = 17.214;
 const bars = document.createElementNS(wave.namespaceURI, 'path');
 bars.setAttribute('d', heights.map((h, i) => `M${5 * i + 2.5} ${18 - h}v${2 * h}`).join(''));
 bars.setAttribute('stroke-width', '2.8');
@@ -28,6 +26,11 @@ wave.setAttribute('aria-hidden', 'true');
 
 let spin, ramp, frame;
 let failed = false;
+let decoded, source;
+let request = 0, offset = 0, startedAt = 0, loading = false;
+function position() {
+  return source ? Math.min(duration, offset + source.context.currentTime - startedAt) : offset;
+}
 
 function motor(on) {
   cancelAnimationFrame(ramp);
@@ -55,8 +58,13 @@ function motor(on) {
 }
 
 function display() {
-  const pos = audio.currentTime;
-  const seconds = pos || !audio.paused ? Math.floor(pos) : duration;
+  const pos = position();
+  const seconds = Math.floor(pos || Boolean(source) ? pos : duration);
+  const index = !source ? -1 : Math.min(2, Math.floor(pos / sectionLength));
+  if (index !== selected) {
+    selected = index;
+    cues.forEach((cue, i) => cue.setAttribute('aria-pressed', String(i === index)));
+  }
   const value = failed ? (document.documentElement.lang === 'de' ? 'Fehler' : 'Error')
     : '0:' + String(seconds).padStart(2, '0');
   if (time.textContent !== value) time.textContent = value;
@@ -70,17 +78,17 @@ function progress() {
 
 function labels() {
   const de = document.documentElement.lang === 'de';
-  const label = failed ? (de ? 'Sandbeat erneut versuchen' : 'Retry Sandbeat')
-    : audio.paused ? (de ? 'Sandbeat abspielen' : 'Play Sandbeat')
-    : (de ? 'Sandbeat pausieren' : 'Pause Sandbeat');
+  const label = failed ? (de ? 'Druckwelle erneut versuchen' : 'Retry Druckwelle')
+    : !source ? (de ? 'Druckwelle abspielen' : 'Play Druckwelle')
+    : (de ? 'Druckwelle pausieren' : 'Pause Druckwelle');
   toggle.title = label;
   toggle.setAttribute('aria-label', label);
-  toggle.setAttribute('aria-pressed', String(!audio.paused));
+  toggle.setAttribute('aria-pressed', String(Boolean(source)));
   display();
 }
 
-function update(loading = false) {
-  const active = !audio.paused && !loading;
+function update() {
+  const active = Boolean(source) && !loading;
   preview.classList.toggle('is-playing', active);
   preview.classList.toggle('is-loading', loading);
   labels();
@@ -89,38 +97,67 @@ function update(loading = false) {
   motor(active);
 }
 
-function reset() {
-  audio.pause();
-  if (audio.currentTime) audio.currentTime = 0;
+function stop(keepPosition = false) {
+  request++;
+  offset = keepPosition ? position() : 0;
+  if (source) {
+    source.onended = null;
+    source.stop();
+    source = null;
+  }
+  releaseRoute();
+  loading = false;
   failed = false;
   update();
 }
 
-toggle.addEventListener('click', async () => {
-  if (!audio.paused) return audio.pause();
-  if (!audio.src || failed) audio.src = 'tutorial/Sandbeat.wav';
+async function play(from = offset) {
+  const token = ++request;
+  if (source) {
+    source.onended = null;
+    source.stop();
+    source = null;
+  }
+  offset = from;
   failed = false;
+  loading = true;
+  update();
   try {
-    const starting = audio.play();
-    update(true);
-    await starting;
-  } catch (error) {
-    if (error.name === 'AbortError') return;
-    audio.pause();
+    const context = await unlock();
+    if (token !== request) return;
+    // Decode once so every jump works even without HTTP byte-range support.
+    decoded ??= fetch('assets/audio/druckwelle.mp3').then(response => {
+      if (!response.ok) throw new Error('Preview unavailable');
+      return response.arrayBuffer();
+    }).then(data => context.decodeAudioData(data));
+    const buffer = await decoded;
+    if (token !== request) return;
+    source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.onended = reset;
+    startedAt = context.currentTime;
+    source.start(startedAt, from);
+    loading = false;
+    update();
+  } catch {
+    decoded = null;
+    if (token !== request) return;
+    stop();
     failed = true;
     update();
   }
+}
+
+function reset() { stop(); }
+toggle.addEventListener('click', () => source || loading ? stop(true) : play());
+cues.forEach((cue, index) => {
+  cue.addEventListener('click', () => {
+    if (source && selected === index) stop(true);
+    else play(index * sectionLength);
+  });
 });
 
-audio.onplaying = () => update();
-audio.onwaiting = () => update(!audio.paused);
-audio.onpause = () => update();
-audio.onended = reset;
-audio.onerror = () => {
-  audio.pause();
-  failed = true;
-  update();
-};
 reduced.addEventListener('change', () => motor(preview.classList.contains('is-playing')));
 window.addEventListener('zynora-language-change', labels);
 window.addEventListener('hashchange', reset);
