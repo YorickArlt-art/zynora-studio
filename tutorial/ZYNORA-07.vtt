@@ -1,87 +1,66 @@
 WEBVTT
 
-00:02.710 --> 00:04.688
-Wähle mit Trigger die Kick aus. Öffne
+00:00:00.000 --> 00:00:02.467
+Vom ersten Filter bis zum Live-Effekt.
 
-00:04.688 --> 00:07.093
-in den Werkzeugen den Punkt Sound
-bearbeiten.
+00:00:02.500 --> 00:00:09.467
+Wähle die „Rubber Kick“ auf Pad 01 wie
+in Kapitel 2. Öffne den Sound-Editor
+unter „Werkzeuge“.
 
-00:07.843 --> 00:10.110
-Prüfe die Nummer des Parts. Mit
-Vorhören testest
+00:00:09.500 --> 00:00:15.467
+Prüfe, ob „Part 01“ ausgewählt ist.
+Tippe auf „Vorhören“, um den Klang zu
+prüfen.
+[Rubber Kick]
 
-00:10.110 --> 00:12.093
-du deinen Klang, auch wenn der Beat
-steht.
+00:00:15.500 --> 00:00:21.967
+Ziehe „Tune“ nach links. Die Kick wird
+tiefer. Links daneben regelt „Level“
+die Lautstärke.
 
-00:13.710 --> 00:16.483
-Unter der Wellenform findest du
-Lautstärke und Stimmung.
+00:00:22.000 --> 00:00:28.967
+Schiebe „Low-pass“ nach links. Die Kick
+klingt dumpfer. „Pan“ verteilt sie
+links oder rechts.
+[Gefilterte Kick]
 
-00:16.483 --> 00:18.760
-Tune verändert die Tonhöhe für die
-ganze Spur.
+00:00:29.000 --> 00:00:35.467
+Öffne „Klang formen“. „Drive“ verzerrt
+den Klang. „Resonance“ betont die
+Filterfrequenz.
 
-00:19.510 --> 00:21.738
-Pan bewegt den Klang nach links oder
-rechts.
+00:00:35.500 --> 00:00:41.967
+Erhöhe „Attack“, um den Ton sanfter
+einsetzen zu lassen. „Length“ bestimmt
+die Dauer.
 
-00:21.738 --> 00:24.727
-Zieh den Tiefpass herunter. So klingt
-eine gefilterte Kick.
+00:00:42.000 --> 00:00:48.467
+Öffne „Sample schneiden“. Verschiebe
+„Start“ und „End“, bis nur der
+gewünschte Teil spielt.
 
-00:27.610 --> 00:30.107
-Klappe Klang formen auf. Mit Resonanz
-betonst du
+00:00:48.500 --> 00:00:54.967
+Tippe auf „Reverse“. Der Klang läuft
+rückwärts. Tippe noch einmal, um ihn
+umzudrehen.
 
-00:30.107 --> 00:32.760
-die Filtergrenze. Mehr Drive macht den
-Klang rauer.
+00:00:55.000 --> 00:01:01.467
+Gib zwei Pads dieselbe „Choke group“.
+Wenn du das zweite Pad spielst, stoppt
+das erste.
 
-00:33.510 --> 00:36.523
-Eine kurze Einschwingzeit lässt die
-Kick direkt einsetzen.
+00:01:01.500 --> 00:01:05.967
+Starte den Beat und öffne „XY · Live-
+FX“ unter „Werkzeuge“.
 
-00:36.523 --> 00:38.393
-Mit der Länge kürzt du den Ausklang.
+00:01:06.000 --> 00:01:11.967
+Ziehe im Feld nach links, um die Höhen
+zu dämpfen. Wische nach oben für mehr
+Echo.
 
-00:39.143 --> 00:41.862
-Öffne Sample schneiden. Schiebe den
-Start hinter eine
-
-00:41.862 --> 00:44.427
-stille Stelle und das Ende vor
-störende Geräusche.
-
-00:45.177 --> 00:47.506
-Teste Reverse für einen rückwärts
-gespielten
-
-00:47.506 --> 00:49.730
-Klang. Klänge derselben Gruppe können
-sich
-
-00:49.730 --> 00:52.960
-gegenseitig abschneiden, wie offene
-und geschlossene Hi-Hats.
-
-00:53.710 --> 00:56.493
-Öffne jetzt die Live-Effekte und
-starte den Beat.
-
-00:58.210 --> 01:00.802
-Ziehe nach links für weniger Höhen.
-Wische nach oben
-
-01:00.802 --> 01:03.593
-für mehr Echo. Beim Loslassen springt
-der Effekt zurück.
-
-01:04.343 --> 01:07.402
-Schalte zuerst die Haltefunktion ein,
-wenn der Effekt bleiben
-
-01:07.402 --> 01:09.960
-soll. Mit Reset holst du den normalen
-Klang zurück.
+00:01:12.000 --> 00:01:18.967
+„Freeze FX“ hält den Effekt beim
+Loslassen. Mit „Reset FX“ hörst du den
+Beat wieder ohne Effekt.
+[Beat mit Live-Effekt]

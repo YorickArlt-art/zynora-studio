@@ -1,76 +1,55 @@
 WEBVTT
 
-00:02.710 --> 00:05.082
-Ein Pattern ist ein Abschnitt deines
-Beats. Du
+00:00:00.000 --> 00:00:02.467
+Verbinde zwei Patterns zu vier Takten.
 
-00:05.082 --> 00:08.227
-kannst zwanzig verschiedene Muster im
-selben Projekt anlegen.
+00:00:02.500 --> 00:00:08.967
+Ein Pattern speichert dein rhythmisches
+Muster. Wähle im Sequencer den Beat auf
+Platz 01.
 
-00:08.977 --> 00:10.980
-Mit Plus erweiterst du ein Muster. Das
+00:00:09.000 --> 00:00:15.467
+Mit dem Plus fügst du einen Takt an.
+Das Kreuz entfernt ihn. Bleibe hier bei
+einem Takt.
 
-00:10.980 --> 00:13.404
-Kreuz entfernt den jeweiligen Takt
-samt Noten.
+00:00:15.500 --> 00:00:20.467
+Öffne die drei Punkte neben Pattern 01
+und tippe auf „Kopieren“.
 
-00:13.404 --> 00:15.460
-Für unser Beispiel bleibt es bei
-einem.
+00:00:20.500 --> 00:00:26.967
+Schließe das Menü und wähle oben den
+freien Platz 02. Hier entsteht deine
+zweite Version.
 
-00:16.210 --> 00:18.991
-Stoppe die Wiedergabe. Öffne am ersten
-Pattern die
-
-00:18.991 --> 00:21.327
-drei Punkte und kopiere den fertigen
-Takt.
-
-00:22.077 --> 00:24.293
-Schließe das Menü und wähle oben das
-leere
-
-00:24.293 --> 00:26.827
-zweite Pattern. So bleibt das Original
-erhalten.
-
-00:27.577 --> 00:30.219
+00:00:27.000 --> 00:00:33.467
 Öffne wieder die drei Punkte und tippe
-auf Einfügen.
+auf „Einfügen“. Beide Patterns klingen
+jetzt gleich.
 
-00:30.219 --> 00:32.760
-Oben im Menü kannst du das Muster auch
-umbenennen.
+00:00:33.500 --> 00:00:40.467
+Setze in Pattern 02 die Schritte 3 und
+7 in Zeile 11. Jetzt hörst du „Acid
+Pulse“ über dem Beat.
+[Beat mit Acid Pulse]
 
-00:33.510 --> 00:35.649
-Ergänze in Zeile elf die Schritte drei
-und
+00:00:40.500 --> 00:00:46.467
+Öffne „Projekte & Export“ unter
+„Werkzeuge“. Scrolle dort bis zu
+„Pattern chain“.
 
-00:35.649 --> 00:39.060
-sieben. So unterscheidet sich die
-zweite Version vom Grundrhythmus.
+00:00:46.500 --> 00:00:52.967
+Gib „1, 1, 2, 2“ ein. Jede Zahl steht
+für ein Pattern. Beide laufen also
+jeweils zweimal.
 
-00:41.943 --> 00:44.202
-Öffne Projekte und Export. Unten
-findest du
+00:00:53.000 --> 00:00:58.967
+Tippe rechts auf den Schalter, bis
+„Chain on“ zu sehen ist. Drücke oben
+auf „Play“.
 
-00:44.202 --> 00:46.460
-das Feld für die Reihenfolge deiner
-Muster.
-
-00:47.210 --> 00:49.933
-Gib zweimal die Eins und zweimal die
-Zwei ein,
-
-00:49.933 --> 00:53.427
-jeweils durch Kommas getrennt. Tippe
-danach neben das Feld.
-
-00:54.177 --> 00:56.707
-Schalte die Kette ein und starte die
-Wiedergabe.
-
-00:56.707 --> 00:59.027
-Nach zwei Takten kommt die neue Stimme
-dazu.
+00:00:59.000 --> 00:01:08.967
+In den ersten zwei Takten hörst du den
+Grundbeat. Ab dem dritten kommt „Acid
+Pulse“ dazu.
+[Zwei Takte Grundbeat, dann zwei mit Acid Pulse]

@@ -1,15 +1,15 @@
 export const lessons = [
-  ['Studio öffnen und Projekt anlegen', 'Open the studio and create a project', '0:57'],
-  ['Pads, Samples und eigene Sounds', 'Pads, samples and your own sounds', '1:09'],
-  ['Kick, Snare und Hi-Hat setzen', 'Place the kick, snare and hi-hat', '1:26'],
-  ['Steps, Anschlagstärke und Wirbel', 'Steps, velocity and rolls', '0:59'],
-  ['Melodien, Akkorde und Swing', 'Melodies, chords and swing', '0:53'],
-  ['Part Mutes, Solo und Mixer', 'Part mutes, solo and mixer', '1:10'],
-  ['Samples schneiden, Filter und XY-Effekte', 'Trim samples, filters and XY effects', '1:13'],
-  ['Eigene Loops bauen und speichern', 'Build and save loops', '1:02'],
-  ['Patterns zu einem Song verbinden', 'Arrange patterns into a song', '1:10'],
+  ['Studio öffnen und Projekt anlegen', 'Open the studio and create a project', '1:00'],
+  ['Pads, Samples und eigene Sounds', 'Pads, samples and your own sounds', '1:10'],
+  ['Kick, Snare und Hi-Hat setzen', 'Place the kick, snare and hi-hat', '1:16'],
+  ['Steps, Anschlagstärke und Wirbel', 'Steps, velocity and rolls', '0:54'],
+  ['Melodien, Akkorde und Swing', 'Melodies, chords and swing', '0:46'],
+  ['Part Mutes, Solo und Mixer', 'Part mutes, solo and mixer', '1:06'],
+  ['Samples schneiden, Filter und XY-Effekte', 'Trim samples, filters and XY effects', '1:21'],
+  ['Eigene Loops bauen und speichern', 'Build and save loops', '1:06'],
+  ['Patterns zu einem Song verbinden', 'Arrange patterns into a song', '1:11'],
   ['Hintergrundsong und Live-Aufnahme', 'Backing track and live recording', '0:55'],
-  ['WAV-Export, Backup und Design', 'WAV export, backups and design', '1:00']
+  ['WAV-Export, Backup und Design', 'WAV export, backups and design', '1:04']
 ];
 
 export const tutorialPairs = [
@@ -22,7 +22,7 @@ export const tutorialPairs = [
   ['Tutorial ansehen ↗', 'Watch the tutorial ↗'],
   ['Sampler bereit. Song Studio bleibt gesperrt.', 'Sampler ready. Song Studio remains locked.'],
   ['Dein erster Beat', 'Your first beat'],
-  ['11 Kapitel · 11:54 Min. · Deutsch', '11 chapters · 11:54 min · In German'],
+  ['11 Kapitel · 11:48 Min. · Deutsch · Ohne Sprecherstimme', '11 chapters · 11:48 min · German text · No narration'],
   ['Das Video konnte nicht geladen werden. Probiere den MP4-Download.', 'The video could not load. Try downloading the MP4.'],
   ['Vorheriges Kapitel', 'Previous chapter'],
   ['Nächstes Kapitel', 'Next chapter'],

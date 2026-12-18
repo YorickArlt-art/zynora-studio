@@ -1,4 +1,4 @@
-import {translate} from './i18n.js?v=sleeve-1';
+import {translate} from './i18n.js?v=lessons-2';
 import {config} from './config.js?v=20261107-music1';
 export function createBetaAccess({getClient,getUser,onDenied}){
  let allowed=false,revision=0;

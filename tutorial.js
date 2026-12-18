@@ -1,4 +1,4 @@
-import {lessons} from './tutorial-translations.js?v=1';
+import {lessons} from './tutorial-translations.js?v=2';
 
 const film = document.querySelector('#lesson-film');
 const list = document.querySelector('#lessons');
@@ -7,7 +7,7 @@ const prev = document.querySelector('#lesson-prev');
 const next = document.querySelector('#lesson-next');
 const error = document.querySelector('#lesson-error');
 const two = n => String(n).padStart(2, '0');
-const file = n => 'tutorial/ZYNORA-' + two(n);
+const file = (n, ext) => `tutorial/ZYNORA-${two(n)}.${ext}?v=2`;
 let current = 0;
 
 function buildList() {
@@ -16,7 +16,7 @@ function buildList() {
     const row = document.createElement('li');
     row.innerHTML = `
       <button type="button"><small>${two(n)}</small><span>${title}</span><time>${duration}</time></button>
-      <a href="${file(n)}.mp4" download aria-label="MP4 · ${two(n)}" title="MP4 · ${two(n)}">
+      <a href="${file(n, 'mp4')}" download aria-label="MP4 · ${two(n)}" title="MP4 · ${two(n)}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
@@ -35,12 +35,12 @@ function select(n, play = false) {
     film.controls = false;
     start.hidden = false;
     error.hidden = true;
-    film.poster = file(n) + '.jpg';
-    film.src = file(n) + '.mp4';
+    film.poster = file(n, 'jpg');
+    film.src = file(n, 'mp4');
     const track = document.createElement('track');
-    Object.assign(track, {kind:'subtitles', srclang:'de', label:'Deutsch', src:file(n) + '.vtt'});
+    Object.assign(track, {kind:'subtitles', srclang:'de', label:'Deutsch', src:file(n, 'vtt')});
     film.replaceChildren(track);
-    document.querySelector('#lesson-file').href = file(n) + '.mp4';
+    document.querySelector('#lesson-file').href = file(n, 'mp4');
     document.querySelector('#lesson-title').textContent = lessons[n - 1][0];
     document.querySelector('#lesson-number').textContent = two(n) + ' / ' + lessons.length + '   ·   ' + lessons[n - 1][2];
     prev.disabled = n === 1;

@@ -1,78 +1,50 @@
 WEBVTT
 
-00:02.710 --> 00:04.835
-Öffne Projekte und Export. Mit
-Speichern
+00:00:00.000 --> 00:00:02.467
+Speichere Musik und Projekt getrennt.
 
-00:04.835 --> 00:06.960
-aktualisierst du das Projekt im
-Browser.
+00:00:02.500 --> 00:00:08.467
+Öffne unter „Werkzeuge“ den Bereich
+„Projekte & Export“. Scrolle zu
+„Pattern chain“.
 
-00:07.710 --> 00:09.934
-Willst du nur ein Muster, wähle unten
-das
+00:00:08.500 --> 00:00:14.967
+Mit „Export current pattern“ speicherst
+du nur das aktuell ausgewählte Pattern
+als Audio.
 
-00:09.934 --> 00:13.027
-aktuelle Pattern. Prüfe vorher, welche
-Spuren stumm sind.
+00:00:15.000 --> 00:00:20.967
+Wähle „Export chain“ für den ganzen
+Ablauf. Prüfe die Reihenfolge im Feld
+darüber.
 
-00:13.777 --> 00:15.662
-Für den ganzen Übungsbeat nimmst du
-die
+00:00:21.000 --> 00:00:27.467
+Tippe auf „WAV exportieren“. Speichere
+die Audiodatei auf dem Handy, um den
+Beat zu teilen.
 
-00:15.662 --> 00:17.693
-Kette. Prüfe noch einmal die vier
-Nummern.
+00:00:27.500 --> 00:00:34.467
+Tippe auf „Backup“. Die JSON-Datei
+enthält das Projekt, damit du später
+weiterarbeiten kannst.
 
-00:18.577 --> 00:21.721
-Tippe auf WAV exportieren. Die fertige
-Audiodatei findest
+00:00:34.500 --> 00:00:40.967
+Sichere zuerst dein aktuelles Projekt.
+Tippe auf „Restore“ und wähle
+„Sandbeat.json“ aus.
 
-00:21.721 --> 00:24.093
-du nach dem Speichern bei deinen
-Downloads.
+00:00:41.000 --> 00:00:47.467
+Öffne über das Zahnrad oben rechts die
+Einstellungen. Hier kannst du die
+Farben ändern.
 
-00:24.843 --> 00:28.669
-Für spätere Änderungen brauchst du
-zusätzlich eine Projektkopie. Tippe
-auf
+00:00:47.500 --> 00:00:54.467
+Wähle eine Vorlage oder tippe auf das
+Plus bei „Eigener Style“ für eigene
+Farben und Verläufe.
 
-00:28.669 --> 00:31.460
-Backup und bewahre die Datei getrennt
-vom Browser auf.
-
-00:32.210 --> 00:35.061
-Öffne über die Wiederherstellung die
-Projektdatei aus diesem
-
-00:35.061 --> 00:37.627
-Kurs. Danach kannst du alle Schritte
-selbst verändern.
-
-00:38.377 --> 00:40.550
-Noch ein Tipp zum Schluss. Hinter dem
-Zahnrad
-
-00:40.550 --> 00:42.627
-findest du die Darstellung für dein
-Studio.
-
-00:43.377 --> 00:46.415
-Wähle eine Vorlage oder gestalte deine
-eigenen Farben.
-
-00:46.415 --> 00:49.060
-Dein Stil bleibt in diesem Browser
-gespeichert.
-
-00:49.810 --> 00:52.177
-Tausche eine Kick aus oder versetze
-die Hi-Hat.
-
-00:52.177 --> 00:54.242
-Ändere immer nur eine Sache und hör
-genau
-
-00:54.242 --> 00:56.660
-hin. So wird aus dem Beispiel dein
-eigener Beat.
+00:00:54.500 --> 00:01:01.467
+Versetze in Zeile 11 den Ton von
+Schritt 7 auf 8. Vergleiche deinen Beat
+mit dem Original hier.
+[Beat mit Acid Pulse]

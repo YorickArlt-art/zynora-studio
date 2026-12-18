@@ -70,7 +70,7 @@ const widths=process.argv.slice(2).map(Number);
   assert.match(await loc('#course-title').textContent(),/Dein erster Beat/);
   await nav('home');
   await click('.studio-path a[href="#tutorial/3"]');
-  await p.waitForFunction(()=>document.querySelector('#lesson-film').src.endsWith('ZYNORA-03.mp4'));
+  await p.waitForFunction(()=>new URL(document.querySelector('#lesson-film').src).pathname.endsWith('ZYNORA-03.mp4'));
   await nav('home');await click('#site-appearance');
   await loc('#zs-settings[open]').waitFor();await loc('#zs-style-2').check();await click('#zs-settings-close');
   await p.waitForFunction(()=>document.body.dataset.zsStyle==='2');
