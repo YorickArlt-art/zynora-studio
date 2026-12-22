@@ -1,4 +1,4 @@
-import {translate} from './i18n.js?v=tekk-2';
+import {translate} from './i18n.js?v=song-beta-1';
 import {config} from './config.js?v=20261107-music1';
 export function createBetaAccess({getClient,getUser,onDenied}){
  let allowed=false,revision=0;
@@ -8,7 +8,7 @@ export function createBetaAccess({getClient,getUser,onDenied}){
  const render=()=>{
    button.disabled=false;
   button.textContent=translate('Open Zynora Studio');
-  note.textContent=translate('The sampler is available without an account. Song Studio remains locked.');
+  note.textContent=translate('The studio opens without an account.');
   badge.hidden=false;badge.textContent='Version 1.2';
  };
  function reset(){revision++;allowed=false;render();onDenied();}

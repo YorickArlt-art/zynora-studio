@@ -1,8 +1,8 @@
 import {initRecording} from './recording.js?v=1';
 import {showTutorial} from './tutorial.js?v=4';
-import {createBetaAccess} from './beta-access.js?v=tekk-2';
+import {createBetaAccess} from './beta-access.js?v=song-beta-1';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
-import {translate} from './i18n.js?v=tekk-2';
+import {translate} from './i18n.js?v=song-beta-1';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
 import {config} from './config.js?v=20261107-music1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -26,6 +26,9 @@ $('#home-style-chip').onclick=event=>{
   event.preventDefault();
   $('#style-update').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'});
 };
+// The separately deployed sampler still assigns a legacy lock notice on this element.
+// Keep normal link navigation, including open-in-new-tab, for the standalone beta.
+$('#choose-songstudio').addEventListener('click',event=>event.stopImmediatePropagation(),true);
 $('#choose-tutorial').onclick=()=>{if(studio.open)closeDialog(studio);location.hash='tutorial';};
 $('#menu-toggle').onclick=()=>{const expanded=$('.menu-shell').classList.toggle('expanded');$('#menu-toggle').setAttribute('aria-expanded',String(expanded));};
 // The compact menu is only used below the desktop breakpoint.
@@ -78,7 +81,7 @@ async function openSiteAppearance(){
 }
 window.addEventListener('zynora-open-site-appearance',openSiteAppearance);
 queueMicrotask(openSiteAppearance);
-const betaAccess=createBetaAccess({getClient:()=>client,getUser:()=>user,onDenied:()=>{studioModule?.stop();if(studio.open)closeDialog(studio);}});
+const betaAccess=createBetaAccess({getClient:()=>client,getUser:()=>user,onDenied:()=>{studioModule?.stop();if(studio.open&&$('#studio-menu').hidden)closeDialog(studio);}});
 let studioStarting=false;
 async function startStudio(){
  if(studioStarting)return;
@@ -95,8 +98,13 @@ async function startStudio(){
   await ensureStudioModule();
   if((user?.id||identity)!==identity||!studio.open)return;
   await studioModule.open(identity);
-  $('#studio-menu-status').textContent=translate('Sampler bereit. Song Studio bleibt gesperrt.');
- }catch(error){if(studio.open)closeDialog(studio);toast(translate('The studio could not be opened. Please try again.'));}
+  $('#studio-menu-status').textContent=translate('Sampler ready.');
+ }catch(error){
+  if(studio.open){
+   $('#choose-sampler').disabled=true;
+   $('#studio-menu-status').textContent=translate('Sampler unavailable. Reopen the studio to retry.');
+  }
+ }
  finally{studioStarting=false;}
 }
 function getGuestStudioIdentity(){

@@ -1,0 +1,11 @@
+ZYNORA Song Studio · Beta
+
+Die Herkunft der Klangdateien ist in sound-credits.csv aufgelistet.
+Die Angaben stammen aus den jeweiligen Originalsammlungen. Die zusätzlichen
+620 Sounds wurden unter CC0 1.0 bereitgestellt. Ausschnitte wurden bei Bedarf
+gekürzt, in der Lautstärke angeglichen, transponiert und in MP3 konvertiert.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Für das vorhandene ZYNORA-Material, insbesondere die Hardtekk Kick von
+Van Wiese, gelten die bisherigen Rechte. Siehe auch ../sounds/LICENSE.txt.
+Die Schrift DM Sans steht unter der SIL Open Font License (dm-sans-OFL.txt).
