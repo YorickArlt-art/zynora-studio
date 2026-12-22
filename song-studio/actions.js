@@ -151,7 +151,7 @@ $('#sample').onchange=async e=>{
 };
 function project(){
   modalView('project','Projekt',field('title','Songname',song.name,44)+mainBtn('rename','Namen speichern')+
-    wide('sets','musiclib','Soundsets für alle Spuren')+wide('sampler','steps','Takt aus Sampler importieren')+wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('new','add','Neues Projekt')+wide('demo','loop','Demo neu laden')+
+    wide('sets','musiclib','Soundsets für alle Spuren')+wide('sampler','steps','Takt aus Sampler importieren')+wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('new','add','Neues Projekt')+
     '<p class="small">'+(backup?'Speicher nicht verfügbar. Sichere dein Projekt als Datei.':'Ein Entwurf wird lokal im Browser gespeichert. Für weitere Songs und vor einem Gerätewechsel bitte die Projektdatei sichern.')+'</p>');
 }
 function editSection(){
@@ -225,8 +225,8 @@ async function action(b,event){
   case 'duplicate':case 'create':{
     const bars=a==='create'?readNum('bars'):part().bars;room(bars,1);
     sectionChange(()=>{const s=a==='create'?{bars,patterns:blank(),pitches:blank(),name:$('#partName').value.trim()||'Teil'}:clone(part());if(a==='duplicate')s.name=s.name.slice(0,17)+' II';song.sections.splice(++sec,0,s)});break}
-  case 'new':case 'demo':modalView(a,a==='demo'?'Demo laden':'Leerer Song','<p>Der aktuelle Entwurf wird ersetzt. Du kannst ihn jetzt als Datei sichern.</p>'+wide('json','save','Aktuelles Projekt sichern')+mainBtn('replace',a==='demo'?'Nachtschicht laden':'Leeren Song starten'));break;
-  case 'replace':{const s=ZAudio.demo();if(modal==='new'){s.name='Mein erster Hardtekk-Beat';s.sections=[{name:'Groove',bars:4,patterns:blank(),pitches:blank()}]}await load({song:s,sec:s.sections.length===1?0:2,tr:0});break}
+  case 'new':modalView(a,'Leerer Song','<p>Der aktuelle Entwurf wird ersetzt. Du kannst ihn jetzt als Datei sichern.</p>'+wide('json','save','Aktuelles Projekt sichern')+mainBtn('replace','Leeren Song starten'));break;
+  case 'replace':await load({song:emptySong(),sec:0,tr:0});break;
   case 'share':modalView(a,'Exportieren','<p>'+esc(song.name)+' · '+total()+' Takte · '+time(total()*240/song.bpm)+' min</p>'+wide('wav','bass','Ganzer Song als WAV')+wide('json','save','Bearbeitbare Projektdatei')+'<p class="small">Stereo · 44,1 kHz · 16 Bit · bis 4 Minuten. Stumm und Solo gelten auch im Export. Die Schleifenwahl wird ignoriert.</p>');break;
   case 'json':download(new Blob([JSON.stringify({format:'zynora-song-1',song})],{type:'application/json'}),'.zynora.json');break;
   case 'wav':{
@@ -260,8 +260,20 @@ document.addEventListener('DOMContentLoaded',async()=>{
   try{
     let v=await restore();
     if(!v)v=JSON.parse(localStorage.getItem(fallbackKey));
-    if(v){await ZAudio.init(validate(v));song=v;sec=v.loop??0;held=start(sec)}
+    // Only skip an untouched copy of the old starter. Even a single edit is a real draft.
+    if(v && !(v.name==='Nachtschicht' && JSON.stringify(v)===JSON.stringify(ZAudio.demo()))){await ZAudio.init(validate(v));song=v;sec=v.loop??0;held=start(sec)}
   }
-  catch{msg('Lokaler Entwurf nicht verfügbar. Die Demo ist geöffnet.')}
-  await ZAudio.init(song);ready=true;draw(true)
+  catch{msg('Lokaler Entwurf nicht verfügbar. Ein leerer Song ist geöffnet.')}
+  await ZAudio.init(song);ready=true;draw(true);$('#boot')?.remove()
 },{once:true});
+
+document.querySelector('.backStudio')?.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  flushPending();
+  const nav=window.navigation;
+  const previous=nav?.entries?.()[nav.currentEntry.index-1]?.url;
+  if(previous && new URL(previous).origin===location.origin && new URL(previous).hash==='#studio'){
+    history.back();
+  }else location.replace(e.currentTarget.href);
+});

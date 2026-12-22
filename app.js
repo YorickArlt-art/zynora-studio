@@ -1,6 +1,7 @@
+import {samplerBridge,installBank} from './sampler-bank.js?v=1';
 import {initRecording} from './recording.js?v=1';
 import {showTutorial} from './tutorial.js?v=4';
-import {createBetaAccess} from './beta-access.js?v=song-beta-1';
+import {createBetaAccess} from './beta-access.js?v=studio-2';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
 import {translate} from './i18n.js?v=song-beta-1';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
@@ -51,7 +52,7 @@ function route(){const hash=location.hash.slice(1)||'home';const dataLink=['priv
 }
 const retired=['music','download'].includes(hash)||hash.startsWith('artist/');
 if(retired)history.replaceState(null,'','#tutorial');
-const page=dataLink?'impressum':retired||hash.startsWith('tutorial/')?'tutorial':hash;
+const page=hash==='studio'?'open':dataLink?'impressum':retired||hash.startsWith('tutorial/')?'tutorial':hash;
 showTutorial(page==='tutorial');
 const view=$$('main > [data-view]').find(v=>v.dataset.view===page);if(!view)return;pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];$$('main > [data-view]').forEach(v=>v.hidden=v!==view);$$('[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page){a.setAttribute('aria-current','page');$('#active-page').textContent=a.querySelector('span').textContent;}else a.removeAttribute('aria-current');});$('.menu-shell').classList.remove('expanded');$('#menu-toggle').setAttribute('aria-expanded','false');document.title=`${translate({home:'Aus Ideen wird Sound.',open:'Zynora Studio öffnen',tutorial:'Tutorial',profile:'Mein Profil',support:'Support',applications:'Bewerbungen',impressum:'Impressum & Verarbeitung von Daten'}[page])} — ZYNORA Studio`;if(!reduceMotion.matches&&!dataLink){const targets=page==='home'?$$('.intro-text,#record-preview'):Array.from(view.children).slice(0,5);targets.forEach((target,index)=>{pageAnimations.push(target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:index*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});}observeContent(view);if(dataLink){requestAnimationFrame(()=>$(hash==='provider-details'?'#provider-details':'#verarbeitung-von-daten').scrollIntoView({behavior:'instant',block:'start'}));}else window.scrollTo({top:0,behavior:'instant'});}
 window.addEventListener('hashchange',route);route();
@@ -68,7 +69,7 @@ if($('#download-apk'))$('#download-apk').onclick=download;
 let studioModule,studioModuleLoading;
 async function ensureStudioModule(){
  if(studioModuleLoading)return studioModuleLoading;
- studioModuleLoading=(async()=>{const source=await betaAccess.bundle();if(!studioModule){const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));try{studioModule=await import(url);}finally{URL.revokeObjectURL(url);}}return studioModule;})();
+ studioModuleLoading=(async()=>{const source=await betaAccess.bundle();if(!studioModule){const url=URL.createObjectURL(new Blob([source,'\n',samplerBridge],{type:'text/javascript'}));try{studioModule=await import(url);installBank(studioModule.samplerAPI);}finally{URL.revokeObjectURL(url);}}return studioModule;})();
  try{return await studioModuleLoading;}finally{studioModuleLoading=null;}
 }
 async function openSiteAppearance(){
@@ -82,31 +83,75 @@ async function openSiteAppearance(){
 window.addEventListener('zynora-open-site-appearance',openSiteAppearance);
 queueMicrotask(openSiteAppearance);
 const betaAccess=createBetaAccess({getClient:()=>client,getUser:()=>user,onDenied:()=>{studioModule?.stop();if(studio.open&&$('#studio-menu').hidden)closeDialog(studio);}});
-let studioStarting=false;
+// The chooser owns its URL. Keep the dialog in the browser's normal top layer.
+// Fullscreen is only requested by the explicit fullscreen control.
+const menu=$('#studio-menu'), samplerChoice=$('#choose-sampler');
+let openVersion=0;
 async function startStudio(){
- if(studioStarting)return;
- if(!user&&client){const {data,error}=await client.auth.getSession();if(!error&&data.session)await updateSession(data.session);}
- studioStarting=true;
- const identity=user?.id||getGuestStudioIdentity();
- // Request fullscreen in the click gesture, before the authorization network call.
- $('#studio-menu').hidden=false;$('#sampler-workspace').hidden=true;$('#songstudio-development').hidden=true;
- studio.showModal();window.dispatchEvent(new CustomEvent('zynora-studio-open'));document.body.classList.add('modal-open');studio.classList.add('fullscreen-fallback');
- $('#choose-sampler').disabled=true;
+ if(studio.open)return;
+ const version=++openVersion;
+ menu.hidden=false;$('#sampler-workspace').hidden=true;$('#songstudio-development').hidden=true;
+ samplerChoice.disabled=true;
  $('#studio-menu-status').textContent=translate('Loading sounds and saved projects …');
- if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().then(()=>{if(!studio.open&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}).catch(()=>{});
+ studio.showModal();studio.scrollTop=0;
+ window.dispatchEvent(new CustomEvent('zynora-studio-open'));
+ document.body.classList.add('modal-open');
+ const current=()=>version===openVersion&&studio.open;
  try{
+  if(!user&&client){
+   const {data,error}=await client.auth.getSession();
+   if(!error&&data.session&&!user)await updateSession(data.session);
+  }
+  if(!current())return;
+  const identity=user?.id||getGuestStudioIdentity();
   await ensureStudioModule();
-  if((user?.id||identity)!==identity||!studio.open)return;
+  if(!current()||(user?.id||identity)!==identity)return;
   await studioModule.open(identity);
-  $('#studio-menu-status').textContent=translate('Sampler ready.');
+  if(current())$('#studio-menu-status').textContent=translate('Sampler ready.');
  }catch(error){
-  if(studio.open){
-   $('#choose-sampler').disabled=true;
+  if(current()){
+   samplerChoice.disabled=true;
    $('#studio-menu-status').textContent=translate('Sampler unavailable. Reopen the studio to retry.');
   }
  }
- finally{studioStarting=false;}
 }
+function syncStudio(){
+ if(location.hash!=='#studio'){
+  if(studio.open)closeDialog(studio);
+  return;
+ }
+ if(!studio.open)startStudio();
+ else if(menu.hidden){
+  studioModule?.samplerAPI.showMenu();
+  samplerChoice.focus({preventScroll:true});
+ }
+}
+window.addEventListener('popstate',syncStudio);
+window.addEventListener('hashchange',syncStudio);
+window.addEventListener('pageshow',e=>{if(e.persisted)syncStudio()});
+samplerChoice.addEventListener('click',()=>{
+ if(!samplerChoice.disabled && !history.state?.sampler)
+  history.pushState({sampler:true},'','#studio');
+},true);
+function backToChoices(){
+ if(history.state?.sampler)history.back();
+ else syncStudio();
+}
+studio.addEventListener('cancel',e=>{
+ if(menu.hidden){e.preventDefault();backToChoices()}
+});
+$('#studio-choices').onclick=backToChoices;
+$('#open-studio').onclick=()=>{
+ if(location.hash!=='#studio')history.pushState(null,'','#studio');
+ startStudio();
+};
+studio.addEventListener('close',()=>{
+ if(studio.open)return;
+ ++openVersion;
+ if(location.hash==='#studio')history.replaceState(null,'','#open');
+ studioModule?.stop();studioModule?.flush().catch(()=>{});
+ if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
+});
 function getGuestStudioIdentity(){
  try{
   const key='zynora-guest-studio-id';
@@ -115,7 +160,7 @@ function getGuestStudioIdentity(){
   return identity;
  }catch{return 'guest-studio';}
 }
-$('#open-studio').onclick=startStudio;$('#studio-login-open-auth').onclick=async()=>{closeDialog(studioLogin);await openAuth('login');};studio.addEventListener('close',()=>{studioModule?.stop();studioModule?.flush().catch(()=>{});if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});});
+$('#studio-login-open-auth').onclick=async()=>{closeDialog(studioLogin);await openAuth('login');};
 
 async function refreshDeletion(){
  const {data,error}=await client.rpc('nx_deletion_status');if(error)throw error;deletion=data;if(deletion)betaAccess.reset();
@@ -157,6 +202,7 @@ function finishDiscordSignIn(){try{if(sessionStorage.getItem('zynora-oauth-pendi
 async function init(){try{if(!globalThis.supabase?.createClient)throw Error('Die Kontobibliothek konnte nicht geladen werden.');client=globalThis.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{await updateSession(session);if(event==='SIGNED_IN')finishDiscordSignIn();if(event==='SIGNED_OUT'){studioModule?.stop();if(studio.open)closeDialog(studio);}},0);});const {data,error}=await client.auth.getSession();if(error)throw error;await updateSession(data.session);finishDiscordSignIn();if(oauthFailed){try{sessionStorage.removeItem('zynora-oauth-pending');}catch{}history.replaceState(null,'',location.pathname+'#profile');route();await openAuth('login');message($('#auth-status'),'Die Discord-Anmeldung wurde abgebrochen oder ist fehlgeschlagen. Bitte versuche es erneut oder melde dich per E-Mail an.',true);}}catch(error){message($('#profile-status'),humanError(error),true);toast('Kontoverbindung derzeit nicht verfügbar.');}}
 $('#studio-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('Dein Browser unterstützt hier keinen Vollbildmodus.'));else toast('Dein Browser unterstützt hier keinen Vollbildmodus.');};
 init();
+syncStudio();
 
 initRecording({getUser:()=>user,requestLogin:()=>openAuth('login')});
 

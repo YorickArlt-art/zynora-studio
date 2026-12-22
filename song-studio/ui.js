@@ -28,8 +28,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), icon=k=>
 function btn(a,label,k='',txt='',cl='',attr=''){return '<button data-a="'+a+'" aria-label="'+esc(label)+'" title="'+esc(label)+'" class="'+cl+'" '+attr+'>'+(k?icon(k):'')+txt+'</button>'}
 const names=['Hardtekk Kick','Dry Snare','Closed Hat','Acid Pulse','Rave Stab','Riser'], colors=['#bea1ff','#ff997e','#ffd171','#60ddbd','#83bfff','#ff89bc'],keys=['Fis','Gis','A','H','Cis','D','E','Fis ↑'],notes=[0,2,3,5,7,8,10,12];
 const clone=x=>structuredClone(x),z=x=>String(x).padStart(2,'0'), seq=()=>Array(16).fill(0),blank=()=>Array.from({length:6},seq);
-var song=ZAudio.demo();
-let sec=2,tr=0,accent=false,melody=false,pitch=0,mixing=false,pan=false,playing=false,bridge=false,held=0,undo=[],redo=[],clipCopy=null;
+function emptySong(){
+  const {tracks}=ZAudio.demo();
+  return {name:'Neuer Song',bpm:175,swing:0,loop:null,tracks,
+    sections:[{name:'Teil 1',bars:4,patterns:blank(),pitches:blank()}]};
+}
+var song=emptySong();
+let sec=0,tr=0,accent=false,melody=false,pitch=0,mixing=false,pan=false,playing=false,bridge=false,held=0,undo=[],redo=[],clipCopy=null;
 const part=()=>song.sections[sec],track=()=>song.tracks[tr],start=i=>song.sections.slice(0,i).reduce((a,p)=>a+p.bars,0),total=()=>start(song.sections.length),idx=b=>Math.max(0,song.sections.findIndex((s,i)=>b<start(i+1))),mute=t=>t.mute||(!t.solo&&song.tracks.some(s=>s.solo)),time=v=>Math.floor(v/60)+':'+z(Math.floor(v%60));
 let notice;
 function msg(t){clearTimeout(notice);$('#msg').textContent=t;notice=setTimeout(()=>$('#msg').textContent='',2900)}
