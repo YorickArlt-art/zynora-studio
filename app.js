@@ -1,4 +1,4 @@
-import {audioBridge,installAudio} from './sampler-audio.js?v=ace5a97b96';
+import {audioBridge,installAudio} from './sampler-audio.js?v=8d9a7bbc5a';
 import {samplerBridge,installBank} from './sampler-bank.js?v=ab000d4003';
 import {initRecording} from './recording.js?v=1';
 import {showTutorial} from './tutorial.js?v=4';
@@ -70,7 +70,7 @@ if($('#download-apk'))$('#download-apk').onclick=download;
 let studioModule,studioModuleLoading;
 async function ensureStudioModule(){
  if(studioModuleLoading)return studioModuleLoading;
- studioModuleLoading=(async()=>{const source=await betaAccess.bundle();if(!studioModule){const url=URL.createObjectURL(new Blob([source,'\n',samplerBridge,audioBridge],{type:'text/javascript'}));try{studioModule=await import(url);installAudio(studioModule.sampleEngine);installBank(studioModule.samplerAPI);window.dispatchEvent(new Event('zynora-sampler-ready'));}finally{URL.revokeObjectURL(url);}}return studioModule;})();
+ studioModuleLoading=(async()=>{const source=await betaAccess.bundle();if(!studioModule){const url=URL.createObjectURL(new Blob([source,'\n',samplerBridge,audioBridge],{type:'text/javascript'}));try{studioModule=await import(url);installAudio(studioModule);installBank(studioModule.samplerAPI);window.dispatchEvent(new Event('zynora-sampler-ready'));}finally{URL.revokeObjectURL(url);}}return studioModule;})();
  try{return await studioModuleLoading;}finally{studioModuleLoading=null;}
 }
 async function openSiteAppearance(){

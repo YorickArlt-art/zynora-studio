@@ -359,18 +359,25 @@ body>main .inner[data-view=open] h1 span{
 /* The same Z and waveform as the standalone studio icon. */
 .z-studio-mark{display:inline-block;width:40px;height:40px;border-radius:11px;background:#160f1d url(song-studio/icon.png) center/134% no-repeat;flex:none}
 .wordmark{gap:9px}
-body[data-z-violet] .wordmark b span{color:#d5c0fa}
-body[data-z-violet] #intro .solid-link{background:var(--signal);color:var(--zs-on-accent)}
-body[data-z-violet] #intro .solid-link:hover{background:#d6bfff}
-body[data-z-violet] #intro .learn-link{border-color:#786989}
-body[data-z-violet] #intro h1 span{color:#bd9afa}
-
-/* The public site has a black canvas. Leave editor and user palette tokens intact. */
-html[data-z-violet],body[data-z-violet]{background:#000;--paper:#000}
+/* The public stage follows the selected palette without changing saved editor colors. */
+html[data-z-black],body[data-z-black]{background:#000;--paper:#000}
+body[data-zs-style] :is(#intro,.studio-entry,#studio-menu){
+  --zs-accent:var(--zs-stage-button);--zs-on-accent:var(--zs-stage-button-ink);
+  --signal:var(--zs-accent);--accent:var(--zs-accent);
+}
+body[data-zs-style] .wordmark b span{color:color-mix(in srgb,var(--zs-stage-ink) 44%,var(--type))}
+body[data-zs-style] #intro .solid-link{background:var(--zs-accent);color:var(--zs-on-accent)}
+body[data-zs-style] #intro .solid-link:hover{background:color-mix(in srgb,var(--zs-accent) 85%,var(--zs-stage-glint))}
+body[data-zs-style] #intro .learn-link{border-color:color-mix(in srgb,var(--type) 45%,transparent)}
+body[data-zs-style] #intro h1 span{color:var(--zs-stage-ink)}
 .stage-light{display:none}
 @media screen and (forced-colors:none){
-  body[data-z-violet]>.stage-light{
+  body[data-zs-style]>.stage-light{
     display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+    --core:color-mix(in srgb,var(--zs-stage-light) 39%,transparent);
+    --wash:color-mix(in srgb,var(--zs-stage-light) 26%,transparent);
+    --ray:color-mix(in srgb,var(--zs-stage-light) 19%,transparent);
+    opacity:var(--zs-stage-strength);
   }
   .stage-light::before,.stage-light::after{
     content:"";position:absolute;width:min(78vw,970px);height:min(84vh,860px);
@@ -379,16 +386,16 @@ html[data-z-violet],body[data-z-violet]{background:#000;--paper:#000}
   .stage-light::before{
     left:max(-28%,50% - 1040px);top:3%;transform:skewX(-18deg);
     background:
-      radial-gradient(ellipse 20% 39% at 45% 48%,#8052ff30,transparent),
-      radial-gradient(ellipse 42% 34% at 55% 61%,#621bd933,transparent),
-      radial-gradient(ellipse 12% 43% at 63% 46%,#a57aff14,transparent);
+      radial-gradient(ellipse 20% 39% at 45% 48%,var(--core),transparent),
+      radial-gradient(ellipse 42% 34% at 55% 61%,var(--wash),transparent),
+      radial-gradient(ellipse 9% 44% at 63% 46%,var(--ray),transparent);
   }
   .stage-light::after{
     right:max(-16%,50% - 945px);top:1%;transform:skewX(16deg);
     background:
-      radial-gradient(ellipse 28% 42% at 56% 48%,#8353ff45,transparent),
-      radial-gradient(ellipse 39% 25% at 46% 55%,#5f29de38,transparent),
-      radial-gradient(ellipse 11% 44% at 67% 46%,#985bff24,transparent);
+      radial-gradient(ellipse 26% 42% at 56% 48%,var(--core),transparent),
+      radial-gradient(ellipse 39% 25% at 46% 55%,var(--wash),transparent),
+      radial-gradient(ellipse 9% 44% at 67% 46%,var(--ray),transparent);
   }
   @media(max-width:760px){
     .stage-light::before,.stage-light::after{width:116vw;height:64vh}
@@ -396,38 +403,50 @@ html[data-z-violet],body[data-z-violet]{background:#000;--paper:#000}
     .stage-light::after{right:-41%;top:31%}
   }
   @supports (-webkit-text-fill-color:transparent) and ((background-clip:text) or (-webkit-background-clip:text)){
-    body[data-z-violet] #intro h1 span{
-      background-image:repeating-linear-gradient(90deg,#9b72ff 0%,#c097ff 11%,#f2dcff 18%,#cea5ff 24%,#a888ff 34%,#9b72ff 50%);
-      background-size:200% 100%;background-position:0 50%;
+    body[data-zs-style] :is(#intro,.inner[data-view=open]) h1 span{
+      --shine:linear-gradient(90deg,var(--zs-stage-ink) 10%,var(--zs-stage-edge) 23%,var(--zs-stage-glint) 33% 37%,var(--zs-stage-edge) 48%,var(--zs-stage-ink) 66%);
+      --start:0em;
+      background-image:var(--shine);background-size:4.1em 100%;background-repeat:repeat-x;
+      background-position:var(--start) 50%;
       -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     }
+    /* Continue the glint across the three slashes, in time with the word. */
+    @supports ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))){
+      body[data-zs-style] #intro h1 span::after{
+        --start:-3.45em;
+        background:var(--shine) var(--start) 50% / 4.1em 100% repeat-x;
+        -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 .11em,transparent .11em .2em);
+        mask-image:repeating-linear-gradient(90deg,#000 0 .11em,transparent .11em .2em);
+      }
+    }
     @media(prefers-reduced-motion:no-preference){
-      body[data-z-violet] #intro h1 span{animation:sampler-shine 4.8s linear infinite}
+      body[data-zs-style] :is(#intro,.inner[data-view=open]) h1 span,
+      body[data-zs-style] #intro h1 span::after{animation:sampler-shine 2.45s linear infinite var(--light-state,running)}
     }
   }
   @media(prefers-reduced-motion:no-preference){
-    .stage-light::before{animation:light-rise 9s ease-in-out infinite alternate}
-    .stage-light::after{animation:light-sway 12s -3s ease-in-out infinite alternate}
-    body[data-z-violet]:is(.motion-paused,.modal-open) :is(.stage-light,#intro h1 span){--light-state:paused}
-    .stage-light::before,.stage-light::after,body[data-z-violet] #intro h1 span{animation-play-state:var(--light-state,running)}
+    body:is(.motion-paused,.modal-open){--light-state:paused}
+    .stage-light::before{animation:light-rise 6.4s -1.1s ease-in-out infinite var(--light-state,running)}
+    .stage-light::after{animation:light-sway 7.7s -.6s ease-in-out infinite var(--light-state,running)}
   }
 }
-@keyframes sampler-shine{to{background-position:-100% 50%}}
+@keyframes sampler-shine{to{background-position:calc(var(--start) + 4.1em) 50%}}
 @keyframes light-rise{
-  0%{transform:translate(-5%,4%) skewX(-17deg) scaleY(.88);opacity:.69}
-  44%{transform:translate(4%,-5%) skewX(-28deg) scaleY(1.09);opacity:1}
-  71%{transform:translate(0,-2%) skewX(-19deg) scaleY(.94);opacity:.77}
-  100%{transform:translate(6%,-8%) skewX(-12deg) scaleY(1.16);opacity:.95}
+  0%,100%{transform:translate(-5%,10%) skewX(-11deg) scaleY(.85);opacity:.62}
+  29%{transform:translate(14%,-6%) skewX(-29deg) scaleY(1.05);opacity:.98}
+  57%{transform:translate(22%,-16%) skewX(-7deg) scaleY(1.13);opacity:.64}
+  79%{transform:translate(2%,-8%) skewX(9deg) scaleY(1.02);opacity:.92}
 }
 @keyframes light-sway{
-  0%{transform:translate(2%,6%) skewX(15deg) scaleY(.85);opacity:.78}
-  37%{transform:translate(-5%,-3%) skewX(4deg) scaleY(1.14);opacity:1}
-  67%{transform:translate(3%,1%) skewX(-11deg) scaleY(.98);opacity:.65}
-  100%{transform:translate(-3%,-6%) skewX(11deg) scaleY(1.1);opacity:.9}
+  0%,100%{transform:translate(8%,-10%) skewX(12deg) scaleY(1.04);opacity:.79}
+  28%{transform:translate(-11%,5%) skewX(27deg) scaleY(1.08);opacity:1}
+  53%{transform:translate(-19%,13%) skewX(-8deg) scaleY(.84);opacity:.57}
+  78%{transform:translate(-5%,-3%) skewX(-21deg) scaleY(1.17);opacity:.95}
 }
 #record-preview .label-art{background:#170f21}
 .label-art .z-studio-mark{width:78%;height:auto;aspect-ratio:1;border-radius:50%}
-.sleeve>img{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
+.sleeve>img{filter:url(#sleeve-tone)}
+body[data-z-violet] .sleeve>img{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
 @media(max-width:760px){.wordmark .z-studio-mark{width:35px;height:35px;border-radius:9px}}
 @media(max-width:360px){#mast .wordmark{font-size:17px;gap:6px}#mast .wordmark .z-studio-mark{width:30px;height:30px}}
 .sleeve::after{content:"";position:absolute;left:36.4%;top:63.2%;width:16.5%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);border-radius:50%;background:#160f1d url(song-studio/icon.png) center/127% no-repeat;pointer-events:none}

@@ -1,22 +1,22 @@
 import {unlock, releaseRoute} from './preview-audio.js?v=1';
 
-// Factory slots 0, 1, 2, 3, 4, 6, 10 and 12. One second each, with short fade-outs.
+// Druckwelle factory slots 0, 2, 4, 6, 7, 10, 9 and 20. One second each, with short fade-outs.
 const sounds = [
   ["Hardtekk Kick", [13, 11, 9, 10, 11, 11, 10, 10, 10, 10, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
-  ["Warehouse Kick", [12, 13, 12, 10, 9, 9, 9, 8, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]],
   ["Tekk Punch", [12, 13, 12, 11, 11, 9, 8, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
-  ["Sub Kick", [13, 11, 10, 9, 9, 8, 7, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
   ["Dry Snare", [13, 9, 6, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
   ["Closed Hat", [13, 7, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
+  ["Open Hat", [13, 12, 11, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2]],
   ["Acid Pulse", [13, 13, 12, 13, 12, 12, 13, 12, 13, 13, 13, 13, 12, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11]],
-  ["Rave Stab", [13, 12, 12, 11, 13, 12, 10, 11, 12, 12, 10, 10, 10, 12, 9, 10, 9, 10, 11, 9, 9, 9, 9, 10, 8, 8, 9, 9, 8, 8, 7, 9, 7]],
+  ["Metal Perc", [13, 10, 9, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2]],
+  ["FM Screech", [13, 11, 11, 10, 9, 8, 8, 7, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]],
 ];
 const pads = document.querySelector('.kit-pads');
 const error = document.querySelector('.kit-demo [role=status]');
 const active = new Set();
 let bank, decoded, generation = 0;
 function loadBank() {
-  return bank ??= fetch('assets/audio/hardtekk-kit.wav?v=external-1').then(response => {
+  return bank ??= fetch('assets/audio/hardtekk-kit.wav?v=40e53ec50b').then(response => {
     if (!response.ok) throw new Error('Sample bank unavailable');
     return response.arrayBuffer();
   }).catch(reason => {

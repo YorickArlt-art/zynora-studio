@@ -59,8 +59,61 @@ function customVariables(config){const c=ThemeConfig.normalize(config),a=c.color
    }
   }catch{}
  }
- function apply(id,raw){selected=presets[id]||id==='custom'?id:'custom';if(raw)config=ThemeConfig.normalize(raw);const vars=selected==='custom'?customVariables(config):{...common,...presets[selected]};for(const el of [document.documentElement,document.body].filter(Boolean)){el.dataset.zsStyle=selected;
-  el.toggleAttribute('data-z-violet',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.violet()));el.toggleAttribute('data-warm-sand',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()));el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=document.documentElement.hasAttribute('data-z-violet')?'#000000':vars.bg;}
+ // Resolve a readable version of the accent for large lettering. The original
+ // accent stays unchanged on the controls and in the saved palette.
+ function stageColors(vars,violet){
+  const {accent,bg}=vars;
+  const dark=ThemeConfig.luminance(bg)<.18;
+  const glint=dark?'#ffffff':'#0a0910';
+  const rgb=ThemeConfig.rgb(accent);
+  let ink=accent;
+  for(let n=1;n<=10&&ThemeConfig.contrast(ink,bg)<4.5;n++){
+   ink='#'+rgb.map(c=>Math.round(c+((dark?255:0)-c)*n/10).toString(16).padStart(2,'0')).join('');
+  }
+  const buttonInk=ThemeConfig.contrast(ink,vars['on-accent'])>=4.5
+   ?vars['on-accent']:(ThemeConfig.luminance(ink)>.179?'#000000':'#ffffff');
+  // Map the sleeve's red printing ink to the accent, preserving neutral
+  // highlights, the black grooves and the separate original Z logo.
+  const matrix=document.getElementById('sleeve-ink');
+  if(matrix){
+   const peak=Math.max(...rgb);
+   const gain=Math.min(1.38,(dark ? 270 : 214)/Math.max(1,peak));
+   // Even a pure black accent needs visible type and grooves on the sleeve.
+   const lift=Math.max(0,142-peak*gain);
+   const rows=rgb.map(channel=>{
+    const amount=(channel*gain+lift)/255;
+    return [amount,0,1-amount,0,0];
+   });
+   matrix.setAttribute('values',[...rows,[0,0,0,1,0]].flat().join(' '));
+  }
+  return {
+   'stage-button':ink,'stage-button-ink':buttonInk,
+   'stage-ink':violet?'#a273ff':ink,
+   'stage-edge':violet?'#c297ff':ink,
+   'stage-glint':glint,
+   'stage-light':violet?'#7530ff':ink,
+   'stage-strength':violet ? 1 : (dark ? .56 : .4),
+  };
+ }
+ function apply(id,raw){
+  selected=presets[id]||id==='custom'?id:'custom';
+  if(raw)config=ThemeConfig.normalize(raw);
+  const vars=selected==='custom'?customVariables(config):{...common,...presets[selected]};
+  const violet=ThemeConfig.violet();
+  const black=selected==='custom'&&config.background==='solid'&&config.name===violet.name&&vars.bg===violet.colors.bg;
+  const brand=black&&vars.accent===violet.colors.accent;
+  Object.assign(vars,stageColors(vars,brand));
+  for(const el of [document.documentElement,document.body].filter(Boolean)){
+   el.dataset.zsStyle=selected;
+   el.toggleAttribute('data-z-black',black);
+   el.toggleAttribute('data-z-violet',brand);
+   el.toggleAttribute('data-warm-sand',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()));
+   el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';
+   for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));
+  }
+  const meta=document.querySelector('meta[name=theme-color]');
+  if(meta)meta.content=black?'#000000':vars.bg;
+ }
  window.ZynoraThemeState={Config:ThemeConfig,customVariables,apply,key,customKey,migrationKey,get selected(){return selected;},get config(){return ThemeConfig.normalize(config);}};
  read();apply(selected);
  document.addEventListener('DOMContentLoaded',()=>apply(selected),{once:true});
