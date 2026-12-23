@@ -163,8 +163,8 @@
     const src=c.createBufferSource(), gain=c.createGain();
     src.buffer=lane.playable;
     const key=t.sound;
-    const tuning=(!lane.custom && (key==='lead'||key==='bass'))?6:0;
-    let rate=2**((tuning+clamp(offset,-12,12))/12);
+    // The distributed bass and lead clips are already tuned to F sharp.
+    let rate=2**(clamp(offset,-12,12)/12);
     if(!lane.custom && key==='fx') rate*=src.buffer.duration*bpm/120;
     src.playbackRate.value=rate;
     const peak=(lane.custom ? .75 : levels[key])*(velocity===2?1:.69);

@@ -82,9 +82,10 @@ function stop(pos=0){ZAudio.stop();playing=false;bridge=false;held=pos;sync()}
 function select(j,i,seek=false){
   if(bridge)stop();
   if(tr!==i){accent=melody=false;pitch=0}
+  const moveLoop=song.loop!==null&&song.loop!==j;
   sec=j;tr=i;mixing=false;
-  if(song.loop!==null){song.loop=sec;sync();store()}
-  if(seek||song.loop!==null){held=start(sec);if(playing)ZAudio.play(held)}
+  if(moveLoop){song.loop=sec;sync();store()}
+  if(seek||moveLoop){held=start(sec);if(playing)ZAudio.play(held)}
   draw(true)
 }
 async function load(v,record=true){
@@ -151,7 +152,7 @@ $('#sample').onchange=async e=>{
 };
 function project(){
   modalView('project','Projekt',field('title','Songname',song.name,44)+mainBtn('rename','Namen speichern')+
-    wide('sets','musiclib','Soundsets für alle Spuren')+wide('sampler','steps','Takt aus Sampler importieren')+wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('new','add','Neues Projekt')+
+    wide('sets','musiclib','Soundsets für alle Spuren')+wide('sampler','steps','Takt aus Sampler importieren')+wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('new','add','Neues Projekt')+wide('help','help','Hilfe und Live-Tutorial')+
     '<p class="small">'+(backup?'Speicher nicht verfügbar. Sichere dein Projekt als Datei.':'Ein Entwurf wird lokal im Browser gespeichert. Für weitere Songs und vor einem Gerätewechsel bitte die Projektdatei sichern.')+'</p>');
 }
 function editSection(){
@@ -159,7 +160,13 @@ function editSection(){
   '<div class="row">'+btn('left','Nach links verschieben','','← Links','grow',sec?'':'disabled')+btn('right','Nach rechts verschieben','','Rechts →','grow',sec<song.sections.length-1?'':'disabled')+'</div>'+wide('bridge','transition','Übergang zum nächsten Teil hören')+(song.sections.length>1?btn('remove','Abschnitt löschen','trash','Abschnitt löschen','wide danger'):''))
 }
 function help(){
-  modalView('help','Dein erster Drop','<h3>1 · Hör dir den Song an</h3><p>Drück unten auf Play. Tippe oben auf „Aufbau“, um direkt dorthin zu springen. Die Uhr öffnet die Taktwahl. Über die schmale Übersicht kannst du direkt zu einer Stelle im Song springen.</p><h3>2 · Bau deinen Beat</h3><p>Wähle das farbige Feld für Kick im Drop. Die 16 Schritte unten bilden einen Takt. Tippe auf 1, 5, 9 und 13 für vier Kicks. Mit „Akzent“ betonst du einzelne Schläge. Bass und Lead haben eine Notenauswahl.</p><h3>Sounds aussuchen</h3><p>Tippe auf den Soundnamen über den Schritten. Die Bibliothek zeigt zuerst passende Sounds für diese Spur. Tippe auf einen Namen, um ihn anzuhören, oder auf „Im Beat“ für einen Vergleich im Takt. „Übernehmen“ wechselt den Klang für die ganze Spur. Mit dem Stern merkst du dir Favoriten. Unter „Import“ kannst du WAV oder MP3 bis 1 MB und 5 Sekunden laden.</p><h3>3 · Spiel mit der Pause</h3><p>Wähle den Break und tippe auf die gekreuzten Pfeile. Du hörst seinen letzten Takt und den ersten des nächsten Teils im Wechsel. Ein zweiter Tipp beendet die Vorschau.</p><h3>4 · Mach eine eigene Version</h3><p>Die zwei Quadrate kopieren einen Abschnitt. Über seinen Namen unter den Spuren kannst du ihn verschieben oder kürzen. Im Mixer steht M für Stumm und S für Solo.</p><h3>5 · Sichere deinen Song</h3><p>Über den Projektnamen lädst du einen Takt aus dem Sampler-Backup. Oben beim Pfeil kannst du den ganzen Song als WAV oder als bearbeitbare Projektdatei sichern.</p>'+mainBtn('close','Loslegen'))
+  modalView('help','Dein erster Beat',wide('tour','play','Live-Tutorial starten')+
+    '<h3>1 · Kick setzen</h3><p>Wähle die Spur „Kick“. Tippe im Raster auf 01, 05, 09 und 13. Drücke unten auf Play. Tippe erneut auf eine Zahl, um diesen Schlag zu entfernen.</p>'+
+    '<h3>2 · Snare und Hi-Hat ergänzen</h3><p>Setze die Snare auf 05 und 13. Für eine Hi-Hat zwischen den Kicks nimm 03, 07, 11 und 15. Ein Takt hat 16 Schritte. Mit „Akzent“ betonst du einzelne Schläge.</p>'+
+    '<h3>3 · Klang auswählen</h3><p>Tippe auf den Soundnamen über den Schritten. Höre Sounds einzeln oder „Im Beat“ an. „Übernehmen“ wechselt den Klang der Spur in allen Teilen. Der Stern speichert Favoriten. Unter „Import“ kannst du WAV oder MP3 bis 1 MB und 5 Sekunden laden.</p>'+
+    '<h3>4 · Bass und Melodie</h3><p>Wähle Bass oder Lead und öffne „Noten“. Wähle einen Ton, bestätige mit „Note setzen“ und tippe auf einen Schritt. Im Notenmenü kannst du zum normalen Raster zurückkehren.</p>'+
+    '<h3>5 · Teile anordnen</h3><p>Mit + fügst du einen leeren Teil hinzu. Die beiden Quadrate kopieren den aktuellen Teil. Tippe unter den Spuren auf den Namen, um die Länge oder Reihenfolge zu ändern. Mit den gekreuzten Pfeilen hörst du den Übergang zum nächsten Teil.</p>'+
+    '<h3>6 · Abmischen und sichern</h3><p>Im Mixer schaltet M eine Spur stumm. S spielt sie solo. Über den Songnamen öffnest du das Projektmenü. Der Pfeil oben sichert deinen Song als WAV oder als bearbeitbare Projektdatei mit Sounds.</p>'+mainBtn('close','Loslegen'))
 }
 async function action(b,event){
   if(loading)return;
@@ -174,7 +181,10 @@ async function action(b,event){
   case 'setBpm':$('#bpm').value=i;break;
   case 'saveTempo':{const bpm=readNum('bpm'),swing=readNum('swing');remember();song.bpm=bpm;song.swing=swing;closeSheet();changed();break}
   case 'track':select(sec,i);ZAudio.preview(i);break;
-  case 'clip':select(j,i);break;
+  case 'clip':select(j,i);
+    if($('#edit').getBoundingClientRect().bottom>$('#transport').getBoundingClientRect().top)
+      $('#edit').scrollIntoView({block:'nearest'});
+    break;
   case 'part':select(j,tr,true);break;
   case 'step':{
     const p=part().patterns[tr],h=part().pitches[tr];remember();
@@ -183,7 +193,7 @@ async function action(b,event){
     else{p[i]=p[i]?0:1;h[i]=0}
     changed();if(p[i]&&!playing)ZAudio.preview(tr,h[i]);break}
   case 'accent':accent=!accent;melody=false;renderEditor();if(accent)msg('Tippe auf Schritte, um sie zu betonen.');break;
-  case 'pitch':modalView(a,'Noten','<p>'+(track().sample?'Intervalle relativ zu deinem Sample':'Fis-Moll')+' · Ton vorhören und danach auf einen Schritt setzen.</p><div class="notes">'+notes.map((n,k)=>btn('note',keys[k],'',track().sample?'+'+n:keys[k],pitch===n?'active':'','data-i="'+n+'"')).join('')+'</div>'+mainBtn('useNote','Note setzen')+wide('endNote','steps','Zurück zu normalen Schritten'));break;
+  case 'pitch':modalView(a,'Noten','<p>'+(track().sample?'Intervalle relativ zu deinem Sample':'Fis-Moll')+' · Ton vorhören und danach auf einen Schritt setzen.</p><div class="notes">'+notes.map((n,k)=>btn('note',track().sample?'+'+n:keys[k],'',track().sample?'+'+n:keys[k],pitch===n?'active':'','data-i="'+n+'"')).join('')+'</div>'+mainBtn('useNote','Note setzen')+wide('endNote','steps','Zurück zu normalen Schritten'));break;
   case 'note':pitch=i;ZAudio.preview(tr,i);for(let n of $$('.notes button'))n.classList.toggle('active',n===b);break;
   case 'useNote':case 'endNote':melody=a==='useNote';accent=false;closeSheet();renderEditor();break;
   case 'preview':ZAudio.preview(tr,melody?pitch:0);break;
@@ -206,7 +216,12 @@ async function action(b,event){
   case 'mix':mixing=!mixing;draw();if(mixing&&$('#mix').getBoundingClientRect().bottom>$('#transport').getBoundingClientRect().top)window.scrollTo(0,document.documentElement.scrollHeight);break;
   case 'pan':pan=!pan;renderMixer();break;
   case 'solo':case 'mute':remember();song.tracks[i][a]=!song.tracks[i][a];changed();break;
-  case 'play':if(playing){stop(bridge?start(sec):ZAudio.position())}else{ZAudio.play(held);playing=true}draw();break;
+  case 'play':if(playing){stop(bridge?start(sec):ZAudio.position())}else{
+    ZAudio.play(held);playing=true;
+    const sections=song.loop===null?song.sections:[song.sections[song.loop]];
+    const audible=sections.some(s=>s.patterns.some((row,k)=>!mute(song.tracks[k])&&song.tracks[k].volume&&row.some(Boolean)));
+    if(!audible)msg(sections.some(s=>s.patterns.some(row=>row.some(Boolean)))?'Prüfe Stumm, Solo und Pegel im Mixer.':'Noch keine Schläge. Tippe auf die Zahlen im Raster.');
+  }draw();break;
   case 'reset':stop(song.loop===null?0:start(sec));draw();reveal(song.loop??0);break;
   case 'loop':if(bridge)stop();song.loop=song.loop===null?sec:null;if(song.loop!==null)held=start(sec);changed();msg(song.loop===null?'Song läuft in voller Länge':'Loop · '+part().name);break;
   case 'bridge':closeSheet();if(bridge){stop(start(sec))}else{stop();bridge=true;sync();ZAudio.play(0);playing=true;msg(part().name+' → '+song.sections[(sec+1)%song.sections.length].name+' · Übergang')}draw();break;
@@ -241,14 +256,31 @@ function variants(){
   const hit=(...a)=>seq().map((_,i)=>a.includes(i+1)?(i%4?1:2):0);
   return [['Gerade',hit(1,5,9,13)],['Offbeat',hit(3,7,11,15)],['Halbzeit',hit(5,13)],['Achtel',hit(1,3,5,7,9,11,13,15)],['Wirbel',hit(1,5,9,11,13,14,15,16)]]
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&ready)action(b,e).catch(error);else if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
+// The editor redraws its controls after edits. Keep keyboard focus on the
+// replacement control, without stealing focus from a dialog or a touch gesture.
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');
+  if(b&&ready){
+    const ref=!e.detail&&b.closest('#app')&&document.activeElement===b;
+    action(b,e).then(()=>{
+      if(!ref||b.isConnected||sheet.open||document.activeElement!==document.body)return;
+      const {a,i,j}=b.dataset;
+      $$('#app button[data-a]').find(el=>el.dataset.a===a&&el.dataset.i===i&&el.dataset.j===j&&el.offsetWidth)?.focus({preventScroll:true});
+    }).catch(error);
+  }else if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()
+});
 document.addEventListener('input',e=>{const b=e.target;if(!b.matches('[data-track]'))return;
   if(gesture!==b){remember();gesture=b;paintHead()}
-  const t=song.tracks[+b.dataset.track];t[pan?'pan':'volume']=+b.value/100;b.nextElementSibling.textContent=level(t);sync();clearTimeout(writing);writing=setTimeout(store,140)
+  const t=song.tracks[+b.dataset.track];t[pan?'pan':'volume']=+b.value/100;b.nextElementSibling.textContent=level(t);b.setAttribute('aria-valuetext',level(t));sync();clearTimeout(writing);writing=setTimeout(store,140)
 });
 document.addEventListener('change',e=>{if(e.target.matches('[data-track]')){gesture=null;store();transport()}});
-document.addEventListener('keydown',e=>{if(sheet.open||e.target.matches('input,textarea,select'))return;
-  if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('.play').click()}
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||sheet.open||e.target.matches('input,textarea,select')||e.target.closest('dialog'))return;
+  if(e.target.matches('.step')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const tiles=$$('.step'),i=tiles.indexOf(e.target),cols=getComputedStyle($('.stepgrid')).gridTemplateColumns.split(' ').length;
+    const next={ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i+cols,ArrowUp:i-cols,Home:0,End:15}[e.key];
+    if(next!==undefined){e.preventDefault();tiles[next]?.focus();return}
+  }
+  if(e.code==='Space'&&(!e.target.matches('button')||!e.target.matches(':focus-visible'))){e.preventDefault();if(!e.repeat)$('.play').click()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'[data-a=redo]':'[data-a=undo]').click()}
 });
 // Never write an idle tab's old snapshot over edits from another tab on exit.

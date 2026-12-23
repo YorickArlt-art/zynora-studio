@@ -13,7 +13,7 @@ window.ZAssets=(()=>{
    const timeout=setTimeout(cancel,18000);
    signal?.addEventListener('abort',cancel,{once:true});
    try{
-     const res=await fetch(url,{signal:request.signal,mode:'same-origin',cache:'force-cache'});
+     const res=await fetch(x.rev ? url+'?v='+encodeURIComponent(x.rev) : url,{signal:request.signal,mode:'same-origin',cache:'force-cache'});
      if(!res.ok||Number(res.headers.get('Content-Length'))>1048576)throw Error();
      const bytes=new Uint8Array(await res.arrayBuffer());
      if(bytes.length<4||bytes.length>1048576||!(bytes[0]===255&&(bytes[1]&224)===224||bytes[0]===73&&bytes[1]===68&&bytes[2]===51))throw Error();

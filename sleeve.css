@@ -355,3 +355,19 @@ body>main .inner[data-view=open] h1 span{
   .inner .studio-entry .launch-notice{margin:8px 0}
   .inner .studio-entry .open-tutorial-link{margin-top:0}
 }
+
+/* The same Z and waveform as the standalone studio icon. */
+.z-studio-mark{display:inline-block;width:40px;height:40px;border-radius:11px;background:#160f1d url(song-studio/icon.png) center/134% no-repeat;flex:none}
+.wordmark{gap:9px}
+body[data-z-violet] .wordmark b span{color:#d5c0fa}
+body[data-z-violet] #intro .solid-link{background:var(--signal);color:var(--zs-on-accent)}
+body[data-z-violet] #intro .solid-link:hover{background:#d6bfff}
+body[data-z-violet] #intro .learn-link{border-color:#786989}
+body[data-z-violet] #intro h1 span{color:#bd9afa}
+#record-preview .label-art{background:#170f21}
+.label-art .z-studio-mark{width:78%;height:auto;aspect-ratio:1;border-radius:50%}
+.sleeve>img{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
+@media(max-width:760px){.wordmark .z-studio-mark{width:35px;height:35px;border-radius:9px}}
+@media(max-width:360px){#mast .wordmark{font-size:17px;gap:6px}#mast .wordmark .z-studio-mark{width:30px;height:30px}}
+.sleeve::after{content:"";position:absolute;left:36.4%;top:63.2%;width:16.5%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);border-radius:50%;background:#160f1d url(song-studio/icon.png) center/127% no-repeat;pointer-events:none}
+#studio-dialog #studio-menu .choice-action{font-family:"DM Sans",system-ui,sans-serif}

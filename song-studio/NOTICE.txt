@@ -1,11 +1,16 @@
 ZYNORA Song Studio · Beta
 
-Die Herkunft der Klangdateien ist in sound-credits.csv aufgelistet.
-Die Angaben stammen aus den jeweiligen Originalsammlungen. Die zusätzlichen
-620 Sounds wurden unter CC0 1.0 bereitgestellt. Ausschnitte wurden bei Bedarf
-gekürzt, in der Lautstärke angeglichen, transponiert und in MP3 konvertiert.
+Die Herkunft aller 670 Sounds steht in sound-credits.csv. 664 Aufnahmen stammen
+aus externen CC0-Sammlungen. Bei Bedarf wurden Ausschnitte gekürzt, im Pegel
+angeglichen, gestimmt und in MP3 bzw. PCM für den Browser umgewandelt.
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Für das vorhandene ZYNORA-Material, insbesondere die Hardtekk Kick von
-Van Wiese, gelten die bisherigen Rechte. Siehe auch ../sounds/LICENSE.txt.
+Sechs weitere Aufnahmen stammen aus dem bereitgestellten Projektbestand
+(assets/factory-loops/provided-3.mp3 bis provided-8.mp3). Dazu gehört die
+Hardtekk Kick von Van Wiese. Für diese Aufnahmen gelten die bisherigen
+Nutzungsrechte. Sie werden hier nicht als CC0 ausgewiesen.
+
+Die Zuordnung des Sampler-Startsets steht in ../tools/build-factory-audio.mjs.
+Die Hörbeispiele auf der Website nutzen dieses Set. Das iOS-Stille-Signal
+dient ausschließlich der Audiowiedergabe im Browser.
 Die Schrift DM Sans steht unter der SIL Open Font License (dm-sans-OFL.txt).

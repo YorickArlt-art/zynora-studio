@@ -7,19 +7,30 @@ async function range(p,id,value){await p.locator('#zsc-'+id).evaluate((el,v)=>{e
 async function color(p,id,value){const hex=p.locator('#zsc-color-'+id+' + input');await hex.fill(value);await hex.dispatchEvent('change');await p.waitForTimeout(40);}
 async function group(p,text){const d=p.locator('.zsc-group').filter({has:p.locator('summary',{hasText:text})}).first();if(!await d.evaluate(e=>e.open))await d.locator('summary').click();return d;}
 try{
-for(const previous of ['new','3','custom']){
+for(const previous of ['new','old-default','3','custom']){
  const {p,c}=await setup();
  await c.addInitScript(previous=>{
   if(localStorage.getItem('warm-sand-test-seeded'))return;
   localStorage.setItem('warm-sand-test-seeded','1');localStorage.setItem('unrelated-project-sentinel','keep');
-  if(previous!=='new')localStorage.setItem('zynora-sampler-style-v1',previous);
+  if(previous==='old-default')localStorage.setItem('zynora-warm-sand-default-v1','1');
+  else if(previous!=='new')localStorage.setItem('zynora-sampler-style-v1',previous);
   if(previous==='custom')localStorage.setItem('zynora-custom-style-v1',JSON.stringify({version:1,config:{colors:{bg:'#010203',accent:'#abcdef'}}}));
  },previous);
  await p.goto('https://www.zynora-studio.com/');
+ if(previous==='old-default'){
+  await p.evaluate(()=>{
+   const {Config,key,customKey}=ZynoraThemeState;
+   localStorage.setItem(key,'custom');
+   localStorage.setItem(customKey,JSON.stringify({version:1,config:Config.warmSand()}));
+   localStorage.removeItem('zynora-violet-default-v1');
+  });
+  await p.reload();
+ }
  const state=()=>p.evaluate(()=>({id:ZynoraThemeState.selected,bg:ZynoraThemeState.config.colors.bg,accent:ZynoraThemeState.config.colors.accent,marker:localStorage.getItem('zynora-warm-sand-default-v1'),sentinel:localStorage.getItem('unrelated-project-sentinel')}));
- assert.deepEqual(await state(),{id:'custom',bg:'#f4eee5',accent:'#875b40',marker:'1',sentinel:'keep'});
+ const expected=previous==='custom'?{bg:'#010203',accent:'#abcdef'}:{bg:'#130f1b',accent:'#bf9cff'};
+ assert.deepEqual(await state(),{id:previous==='3'?'3':'custom',...expected,marker:'1',sentinel:'keep'});
  await p.locator('#site-appearance').click();await p.locator('#zs-settings[open]').waitFor();
- assert.equal(await p.locator('#zsc-color-bg').inputValue(),'#f4eee5');
+ if(previous!=='3')assert.equal(await p.locator('#zsc-color-bg').inputValue(),expected.bg);
  assert.equal(await p.locator('#studio-dialog').evaluate(e=>e.open),false);
  await p.locator('#zs-style-2').check();await p.locator('#zs-settings-close').click();await p.reload();
  assert.equal(await p.evaluate(()=>document.body.dataset.zsStyle),'2','Later preset choice persists after update: '+previous);
@@ -27,9 +38,9 @@ for(const previous of ['new','3','custom']){
  assert.equal((await state()).accent,'#773355','Later custom edits are not overwritten');
  await p.locator('#site-appearance').click();await p.locator('#zs-settings-close').click();await p.evaluate(()=>location.hash='open');await p.locator('#open-studio').click();await p.locator('#choose-sampler').waitFor({state:'visible'});
  assert.equal(await p.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--zs-accent').trim()),'#773355','Website and sampler agree');
- checks.push(previous+': gets Warm Sand once, retains future preset/custom choices, projects untouched');
+ checks.push(previous+': violet migration preserves preset/custom choices, projects untouched');
  await c.close();
 }
-const blocked=await setup();await blocked.c.addInitScript(()=>{localStorage.setItem('zynora-sampler-style-v1','3');Storage.prototype.setItem=function(){throw new DOMException('blocked','QuotaExceededError');};});await blocked.p.goto('https://www.zynora-studio.com/');await blocked.p.locator('#site-appearance').click();await blocked.p.locator('#zs-settings[open]').waitFor();assert.equal(await blocked.p.evaluate(()=>document.body.dataset.zsStyle),'custom');assert.equal(await blocked.p.locator('#zsc-color-bg').inputValue(),'#f4eee5');checks.push('Blocked storage still shows Warm Sand consistently for the session');
-assert.deepEqual(errors,[]);fs.writeFileSync(OUT+'/results.json',JSON.stringify({passed:true,checks,errors},null,2));console.log('WARM SAND DEFAULT TESTS PASSED',checks);
+const blocked=await setup();await blocked.c.addInitScript(()=>{localStorage.setItem('zynora-sampler-style-v1','3');Storage.prototype.setItem=function(){throw new DOMException('blocked','QuotaExceededError');};});await blocked.p.goto('https://www.zynora-studio.com/');await blocked.p.locator('#site-appearance').click();await blocked.p.locator('#zs-settings[open]').waitFor();assert.equal(await blocked.p.evaluate(()=>document.body.dataset.zsStyle),'3');checks.push('Blocked storage still honors the selected preset');
+assert.deepEqual(errors,[]);fs.writeFileSync(OUT+'/results.json',JSON.stringify({passed:true,checks,errors},null,2));console.log('VIOLET MIGRATION TESTS PASSED',checks);
 }finally{for(const c of contexts)await c.close();await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

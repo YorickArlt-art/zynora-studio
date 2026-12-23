@@ -4,6 +4,12 @@
 class ThemeConfig {
  static get key(){return 'zynora-custom-style-v1';}
  static defaults(){return {name:'Mein Style',background:'linear',stops:2,angle:135,centerX:70,centerY:20,midpoint:50,pattern:'none',patternOpacity:10,patternSize:24,panelOpacity:96,radius:10,shadow:0,glow:0,motion:false,speed:30,transitions:true,colors:{bg:'#090e0c',bg2:'#15452f',bg3:'#284d3d',panel:'#15231c',raised:'#23382b',ink:'#f0f6f0',muted:'#b6c9bd',line:'#40644d',accent:'#76da9c',onAccent:'#102018',selected:'#2e513b',selectedInk:'#e8f6ea',positive:'#9fdbb4',danger:'#ffb5b5',pattern:'#b6e6c7'}};}
+ static violet(){
+  const c=this.defaults();
+  c.name='Zynora Violet';c.background='solid';c.panelOpacity=100;c.radius=12;
+  Object.assign(c.colors,{bg:'#130f1b',bg2:'#20182c',bg3:'#362447',panel:'#201a2a',raised:'#2e263c',ink:'#f6f2fd',muted:'#c0b9cf',line:'#51465f',accent:'#bf9cff',onAccent:'#1d102c',selected:'#42305d',selectedInk:'#f1e7ff',positive:'#8fdfc9',danger:'#ff999e',pattern:'#c5a1ff'});
+  return c;
+ }
  static warmSand(){const c=this.defaults();c.name='Warmer Sand';Object.assign(c.colors,{bg:'#f4eee5',bg2:'#ead3bb',bg3:'#edded6',panel:'#fcf8f1',raised:'#e4d9cd',ink:'#302b28',muted:'#6c5f54',line:'#b9a898',accent:'#875b40',onAccent:'#ffffff',selected:'#ead7c5',selectedInk:'#573a28',positive:'#416b51',danger:'#9a303c',pattern:'#8a6b54'});return c;}
  static normalize(raw,strict=false){
   const base=this.defaults();if(!raw||typeof raw!=='object'||Array.isArray(raw)){if(strict)throw Error('Invalid style');return base;}
@@ -32,23 +38,29 @@ function customVariables(config){const c=ThemeConfig.normalize(config),a=c.color
  '3':{bg:'#303941',panel:'#39434c',raised:'#424c55',ink:'#f0f2f0',muted:'#c0c9ce',line:'#56636d',accent:'#c4b4e3','on-accent':'#252130',selected:'#5b506f','selected-ink':'#f0eaf8',positive:'#b2d7bf',danger:'#ffb2b5',scheme:'dark'}
  };
  const common={'background-image':'none',pattern:'none','pattern-opacity':0,'pattern-size':'24px 24px',radius:'12px',shadow:'none',glow:'none',transition:'140ms',speed:'30s','wave-shade':'rgba(35,70,60,.12)'};
- let selected='custom',config=ThemeConfig.warmSand();
+ let selected='custom',config=ThemeConfig.violet();
  function read(){
-  selected='custom';config=ThemeConfig.warmSand();
+  selected='custom';config=ThemeConfig.violet();
   try{
-   // Apply this release once for existing visitors too; later choices stay untouched.
-   if(localStorage.getItem(migrationKey)!=='1'){
-    localStorage.setItem(customKey,JSON.stringify({version:1,config}));
-    localStorage.setItem(key,'custom');
+   const id=localStorage.getItem(key);
+   selected=presets[id]||id==='custom'?id:'custom';
+   const saved=JSON.parse(localStorage.getItem(customKey)||'null');
+   if(saved?.version===1)config=ThemeConfig.normalize(saved.config);
+   // Only migrate a pristine installation or the previous unedited factory theme.
+   const marker='zynora-violet-default-v1';
+   if(localStorage.getItem(marker)!=='1'){
+    if(selected==='custom'&&(!saved||JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()))){
+     config=ThemeConfig.violet();
+     localStorage.setItem(customKey,JSON.stringify({version:1,config}));
+     localStorage.setItem(key,'custom');
+    }
     localStorage.setItem(migrationKey,'1');
-    return;
+    localStorage.setItem(marker,'1');
    }
-   const id=localStorage.getItem(key);selected=presets[id]||id==='custom'?id:'custom';
-   const saved=JSON.parse(localStorage.getItem(customKey)||'null');config=saved?.version===1?ThemeConfig.normalize(saved.config):ThemeConfig.warmSand();
   }catch{}
  }
  function apply(id,raw){selected=presets[id]||id==='custom'?id:'custom';if(raw)config=ThemeConfig.normalize(raw);const vars=selected==='custom'?customVariables(config):{...common,...presets[selected]};for(const el of [document.documentElement,document.body].filter(Boolean)){el.dataset.zsStyle=selected;
-  el.toggleAttribute('data-warm-sand',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()));el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=vars.bg;}
+  el.toggleAttribute('data-z-violet',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.violet()));el.toggleAttribute('data-warm-sand',selected==='custom'&&JSON.stringify(config)===JSON.stringify(ThemeConfig.warmSand()));el.dataset.zsMotion=selected==='custom'&&config.motion&&config.background!=='solid'?'on':'off';for(const [name,value] of Object.entries(vars))el.style.setProperty('--zs-'+name,String(value));}const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=vars.bg;}
  window.ZynoraThemeState={Config:ThemeConfig,customVariables,apply,key,customKey,migrationKey,get selected(){return selected;},get config(){return ThemeConfig.normalize(config);}};
  read();apply(selected);
  document.addEventListener('DOMContentLoaded',()=>apply(selected),{once:true});

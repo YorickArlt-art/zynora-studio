@@ -32,3 +32,14 @@ dialog.phone-library[data-phone-ui] .ht-library #ht-sound-list{max-height:max(13
 dialog.phone-library[data-phone-ui] .ht-library #zb-note:empty{display:none}
 #ht-sound-list .zb-nav{position:sticky;top:0;background:var(--zs-panel,#171923);z-index:1}
 #ht-sound-list .zb-row{border-bottom-color:var(--zs-line,#443750)}
+#zb-compact[hidden]{display:none!important}
+@media(min-width:600px) and (max-width:760px){
+ dialog.phone-library[data-phone-ui][open]{display:block;position:fixed;box-sizing:border-box;width:min(550px,96vw);max-height:91dvh;overflow:auto;inset:0;margin:auto;padding:16px;border:1px solid var(--zs-line);border-radius:16px}
+ dialog.phone-library[open]::backdrop{background:#09071290}
+ dialog.phone-library[open] .ht-library{border:0;padding:0;background:none;width:100%}
+ dialog.phone-library[open] .ht-library :is(select,input){width:100%;font-size:16px}
+ dialog.phone-library[open] .ht-library :is(button,input,select){min-height:44px;border-radius:8px;padding:8px}
+ dialog.phone-library[open] .ht-sound-row{display:flex;gap:4px;padding-block:2px}
+ dialog.phone-library[open] .ht-sound-row button:last-child{flex:1;text-align:left}
+ dialog.phone-library[open] .ht-sound-row strong{display:block}
+}

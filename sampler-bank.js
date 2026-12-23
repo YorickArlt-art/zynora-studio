@@ -38,7 +38,7 @@ const groupName=g=>t(g,translations[g]||g);
 const pageSize=32;
 async function getSound(item,ctx,signal,api){
   if(item.native){
-    await import('./song-studio/sounds.js?v=8bea93f7b');
+    await import('./song-studio/sounds.js?v=05d12a9216');
     const raw=atob(window.ZSounds[names[item.default]]);
     const buffer=ctx.createBuffer(1,raw.length/2,44100);
     const channel=buffer.getChannelData(0);
@@ -49,7 +49,7 @@ async function getSound(item,ctx,signal,api){
     return {buffer,bytes:api.encode(buffer),type:'audio/wav'};
   }
   if(!/^audio\/[0-9a-f]{14}\.mp3$/.test(item.url))throw Error();
-  const response=await fetch('./song-studio/'+item.url,{mode:'same-origin',cache:'force-cache',signal});
+  const response=await fetch('./song-studio/'+item.url+(item.rev?'?v='+encodeURIComponent(item.rev):''),{mode:'same-origin',cache:'force-cache',signal});
   if(!response.ok)throw Error();
   const bytes=await response.arrayBuffer();
   if(!bytes.byteLength||bytes.byteLength>1048576)throw Error();
@@ -91,6 +91,27 @@ export function installBank(api){
   }
   language();
   window.addEventListener('zynora-language-change',language);
+  // The phone layer ends at 599 px, while the desktop rail starts at 761.
+  // Reuse the same library dialog in that interval, including after rotation.
+  const rail=list.closest('.ht-library'),compact=matchMedia('(min-width:600px) and (max-width:760px)');
+  const opener=element('button','Sounds ♫');opener.id='zb-compact';opener.hidden=true;
+  const padHeader=workspace.querySelector('[data-panel=perform] .ht-sectionhead');
+  padHeader.append(opener);
+  const dock=()=>{
+    opener.hidden=!compact.matches;
+    if(!compact.matches&&phone?.open&&!matchMedia('(max-width:599px)').matches)phone.close();
+    if(rail.closest('dialog.phone-library')&&!matchMedia('(max-width:599px)').matches)
+      workspace.querySelector('.ht-body').prepend(rail);
+  };
+  function openCompact(){
+    if(!compact.matches||!phone)return;
+    phone.querySelector(':scope > button:last-child').before(rail);
+    if(!phone.open)phone.showModal();
+  }
+  opener.onclick=openCompact;
+  compact.addEventListener('change',dock);
+  phone?.addEventListener('close',dock);
+  dock();
   const toggle=element('button'),note=element('div');
   toggle.id='zb-bank';note.id='zb-note';note.setAttribute('role','status');
   search.before(toggle);category.after(note);
@@ -163,6 +184,7 @@ export function installBank(api){
     toggle.textContent=bank?t('‹ Alle Sounds','‹ All sounds'):'Song Studio · '+entries.length+' Sounds';
     const mobile=element('button','Song Studio · '+entries.length+' Sounds');
     mobile.onclick=()=>{
+      openCompact();
       const dialog=list.closest('dialog.phone-library');
       if(!dialog)return;
       byId('ht-mobile-sound-list').hidden=true;
@@ -170,7 +192,7 @@ export function installBank(api){
       category.value='bank';search.value='';filter();
       if(!dialog.open)dialog.showModal();
     };
-    if(list.closest('dialog.phone-library'))byId('ht-mobile-sound-list').prepend(mobile);
+    if(phone)byId('ht-mobile-sound-list').prepend(mobile);
     if(!entries.length){toggle.textContent=t('Soundbibliothek laden','Load sound library');return}
     const q=search.value.toLowerCase().trim().split(/\s+/);
     const hits=entries.filter(item=>{
@@ -211,7 +233,7 @@ export function installBank(api){
     if(loading||entries.length)return;
     loading=true;
     try{
-      await import('./song-studio/library.js?v=a7674fa02');
+      await import('./song-studio/library.js?v=3c02eefe23');
       entries=window.ZLibrary;
       category.add(new Option('Song Studio · '+entries.length,'bank'));
       const groups=element('optgroup');groups.label='Song Studio';

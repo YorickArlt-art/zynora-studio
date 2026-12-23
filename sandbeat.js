@@ -1,7 +1,7 @@
 import {unlock, releaseRoute} from './preview-audio.js?v=1';
 
-// Four bars per pattern. RMS of the 175 BPM sampler export, loaded only on play.
-const heights = [14, 10, 14, 11, 13, 13, 11, 14, 9, 15, 10, 14, 12, 12, 13, 11, 14, 9, 15, 10, 14, 12, 12, 13, 10, 15, 9, 15, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 4, 2, 4, 3, 4, 4, 5, 13, 11, 14, 9, 15, 10, 14, 14, 12, 13, 10, 14, 9, 15, 13, 14, 12, 12, 14, 10, 15, 12, 15, 10, 13, 12, 12, 14, 12, 11, 1, 1, 1];
+// Four bars per pattern (02, 06, 07). RMS of the 175 BPM sample-based export.
+const heights = [15, 12, 16, 12, 15, 13, 14, 15, 12, 16, 12, 15, 12, 15, 13, 14, 15, 12, 16, 12, 15, 12, 14, 14, 13, 15, 12, 16, 8, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 4, 5, 5, 4, 5, 4, 5, 4, 6, 5, 7, 5, 6, 6, 7, 13, 14, 15, 12, 16, 12, 15, 14, 14, 14, 14, 15, 12, 16, 14, 15, 12, 14, 14, 13, 15, 14, 16, 12, 15, 12, 14, 14, 15, 13, 5, 5, 3];
 const cues = [...document.querySelectorAll('.cue-points button')];
 const sectionLength = 16 * 60 / 175;
 let selected;
@@ -126,7 +126,7 @@ async function play(from = offset) {
     const context = await unlock();
     if (token !== request) return;
     // Decode once so every jump works even without HTTP byte-range support.
-    decoded ??= fetch('assets/audio/druckwelle.mp3').then(response => {
+    decoded ??= fetch('assets/audio/druckwelle.mp3?v=external-1').then(response => {
       if (!response.ok) throw new Error('Preview unavailable');
       return response.arrayBuffer();
     }).then(data => context.decodeAudioData(data));

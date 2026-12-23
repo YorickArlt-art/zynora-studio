@@ -396,3 +396,42 @@ dialog button.wide{overflow-wrap:anywhere}
 
 #boot{position:fixed;inset:0;z-index:100;background:#101014;color:#eee;display:grid;place-content:center;justify-items:center;gap:14px}
 #boot a{padding:12px;color:#cbb6ff}
+
+/* Indicate the four beats in a bar, even before a sound has been placed. */
+.clip:not(.filled){background-image:linear-gradient(to right,#ffffff0d 1px,transparent 1px);background-size:25% 100%}
+.clip:not(.filled):after{width:12px;background:#ffffff25}
+.clip.sel:not(.filled){background-color:color-mix(in srgb,var(--c) 16%,#141419)}
+.clip:has(.clipHint):after{display:none}
+.clip .clipHint{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:12px;font-weight:650}
+.clip .clipHint svg{width:15px;height:15px}
+.track{white-space:nowrap}
+#sheet [data-a=tour]{background:var(--ac);color:#17131e;justify-content:center;min-height:50px}
+#sheet [data-a=tour] svg{color:inherit}
+#sheet [data-a=tour] ~ h3{margin-top:20px}
+.step:focus-visible,.clip:focus-visible,.part:focus-visible,.track:focus-visible{outline-offset:-3px}
+#transport .mode{font-size:11px}
+@media(min-width:570px){.clip .clipHint{font-size:14px}}
+@media(max-width:359px){.clip .clipHint{font-size:11px}.track{padding-right:1px}}
+/* On short phone screens both rows of steps remain above the transport. */
+@media(max-width:549px) and (max-height:640px){
+  :root{--lane:30px}
+  .labels,.column{grid-template-rows:32px repeat(6,var(--lane))}
+  #needle{top:32px;height:calc(100% - 32px)}
+  .track{margin-block:1px}
+  header,#heading{padding-block:2px}
+  #tools{margin-block:2px}
+  .panelHead{margin-bottom:5px}
+  .controls{margin-top:4px}
+  .desk>section{padding:9px}
+}
+@media(max-width:549px) and (max-height:610px){
+  :root{--lane:29px}
+  header{padding-block:0}
+  header button,.backStudio,#heading button,#tools button,.controls button,.panelHead button{min-height:36px}
+  .backStudio{height:36px}
+  .step{min-height:40px;padding-block:6px}
+  .desk>section{padding-block:6px}
+  footer{padding-block:3px calc(3px + var(--bottom-inset))}
+  footer .play{height:45px}
+  footer button{height:44px}
+}
