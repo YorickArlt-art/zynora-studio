@@ -73,7 +73,7 @@ const widths=process.argv.slice(2).map(Number);
   {
    await click('[data-pattern="07"]');
    await loc('#record-preview.is-playing').waitFor();
-   assert.equal(await p.evaluate(()=>window.previewOffsets[0]),32*60/175,'cold start at Drop');
+   assert.equal(await p.evaluate(()=>window.previewOffsets[0]),64*60/175,'cold start at Drop');
    await click('#preview-toggle');
    await click('[data-pattern="02"]');
    await p.waitForFunction(()=>window.previewOffsets.length===2);
@@ -81,7 +81,7 @@ const widths=process.argv.slice(2).map(Number);
    assert.equal(await loc('#preview-toggle').getAttribute('aria-pressed'),'true');
    await click('[data-pattern="06"]');
    await p.waitForFunction(()=>window.previewOffsets.length===3);
-   assert.equal(await p.evaluate(()=>window.previewOffsets[2]),16*60/175,'build-up starts on bar five');
+   assert.equal(await p.evaluate(()=>window.previewOffsets[2]),32*60/175,'build-up starts on bar nine');
   }
   await nav('tutorial');await checkLayout('tutorial');
   assert.equal(await loc('#preview-toggle').getAttribute('aria-pressed'),'false');
@@ -121,6 +121,28 @@ const widths=process.argv.slice(2).map(Number);
   assert.deepEqual(await p.evaluate(()=>window.padOffsets),[0]);
   await click('#open-studio');await loc('#choose-sampler:enabled').waitFor();
   await click('#choose-sampler');await loc('.zp-open').waitFor();
+  await click('#zp-new');await loc('#ht-pads:visible').waitFor();
+  if(phone){
+   await click('[data-phone-nav="tools"]');
+   await p.locator('.phone-tool-items button').filter({hasText:'Projekte'}).click();
+  }
+  await loc('#ht-starter').selectOption('hardtekk');
+  await click(phone?'[data-phone-proxy="ht-load-starter"]':'#ht-load-starter');
+  await p.waitForFunction(()=>!document.querySelector('#ht-load-starter').disabled);
+  const saved=await p.evaluate(async()=>{
+   const link=document.querySelector('#ht-download');
+   link.addEventListener('click',e=>e.preventDefault(),{once:true});
+   await document.querySelector('#ht-backup').onclick();
+   const {project}=await (await fetch(link.href)).json();
+   return {bpm:project.bpm,first:project.parts[0].sound,
+    bars:project.chain.map(i=>project.patterns[i].length/16),
+    clips:project.parts.filter(part=>part.sound.startsWith('import-bank-'))
+     .map(part=>!!project.samples[part.sound]?.base64)};
+  });
+  assert.equal(saved.bpm,175);
+  assert.equal(saved.first,'factory-0');
+  assert.deepEqual(saved.bars,[8,8,16]);
+  assert.ok(saved.clips.length>0&&saved.clips.every(Boolean),'Bank sounds travel with the preset');
   assert.deepEqual(errors,[]);await p.close();console.log(width+'px passed');
  }
  }finally{await browser.close()}

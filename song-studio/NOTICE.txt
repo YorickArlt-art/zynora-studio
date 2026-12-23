@@ -11,6 +11,9 @@ Hardtekk Kick von Van Wiese. Für diese Aufnahmen gelten die bisherigen
 Nutzungsrechte. Sie werden hier nicht als CC0 ausgewiesen.
 
 Die Zuordnung des Sampler-Startsets steht in ../tools/build-factory-audio.mjs.
-Die Hörbeispiele auf der Website nutzen dieses Set. Das iOS-Stille-Signal
+„Druckwelle“ nutzt dieses Set und sieben Sounds aus der Bibliothek.
+Ihre IDs stehen in ../sampler-audio.js bei arrangeDruckwelle. Die drei
+Abschnitte der Vorschau entsprechen den Patterns 02, 06 und 07.
+Das iOS-Stille-Signal
 dient ausschließlich der Audiowiedergabe im Browser.
 Die Schrift DM Sans steht unter der SIL Open Font License (dm-sans-OFL.txt).

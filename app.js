@@ -1,4 +1,4 @@
-import {audioBridge,installAudio} from './sampler-audio.js?v=8d9a7bbc5a';
+import {audioBridge,installAudio} from './sampler-audio.js?v=ec6f0310fb';
 import {samplerBridge,installBank} from './sampler-bank.js?v=ab000d4003';
 import {initRecording} from './recording.js?v=1';
 import {showTutorial} from './tutorial.js?v=4';

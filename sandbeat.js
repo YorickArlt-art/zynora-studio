@@ -1,9 +1,9 @@
 import {unlock, releaseRoute} from './preview-audio.js?v=1';
 
-// Four bars per pattern (02, 06, 07). RMS of the 175 BPM sample-based export.
-const heights = [14, 15, 15, 14, 15, 14, 15, 14, 14, 15, 14, 15, 14, 15, 14, 16, 14, 14, 15, 14, 15, 14, 16, 14, 15, 14, 14, 15, 14, 15, 11, 7, 13, 14, 7, 9, 15, 12, 8, 12, 15, 8, 9, 15, 14, 9, 9, 10, 9, 10, 9, 10, 10, 12, 12, 10, 3, 13, 16, 14, 14, 15, 15, 15, 14, 16, 14, 16, 15, 14, 15, 14, 15, 15, 16, 14, 15, 15, 14, 15, 15, 15, 15, 16, 14, 15, 13, 2, 2, 2];
+// The sampler plays 02 (8 bars), 06 (8 bars), 07 (16 bars) at 175 BPM.
+const heights = [15, 16, 14, 16, 15, 15, 15, 16, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 15, 11, 9, 7, 9, 8, 9, 10, 11, 13, 12, 10, 13, 14, 15, 15, 15, 15, 14, 15, 15, 14, 13, 11, 13, 15, 16, 15, 16, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 15, 15, 15, 15, 15, 13, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 3, 2];
 const cues = [...document.querySelectorAll('.cue-points button')];
-const sectionLength = 16 * 60 / 175;
+const cueSeconds = [0, 8, 16].map(bar => bar * 4 * 60 / 175);
 let selected;
 const preview = document.querySelector('#record-preview');
 const toggle = document.querySelector('#preview-toggle');
@@ -12,7 +12,7 @@ const wave = document.querySelector('#preview-wave');
 const vinyl = document.querySelector('#preview-vinyl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const duration = 17.214;
+const duration = 44.5;
 const bars = document.createElementNS(wave.namespaceURI, 'path');
 bars.setAttribute('d', heights.map((h, i) => `M${5 * i + 2.5} ${18 - h}v${2 * h}`).join(''));
 bars.setAttribute('stroke-width', '2.8');
@@ -60,7 +60,7 @@ function motor(on) {
 function display() {
   const pos = position();
   const seconds = Math.floor(pos || Boolean(source) ? pos : duration);
-  const index = !source ? -1 : Math.min(2, Math.floor(pos / sectionLength));
+  const index = !source ? -1 : pos >= cueSeconds[2] ? 2 : pos >= cueSeconds[1] ? 1 : 0;
   if (index !== selected) {
     selected = index;
     cues.forEach((cue, i) => cue.setAttribute('aria-pressed', String(i === index)));
@@ -126,7 +126,7 @@ async function play(from = offset) {
     const context = await unlock();
     if (token !== request) return;
     // Decode once so every jump works even without HTTP byte-range support.
-    decoded ??= fetch('assets/audio/druckwelle.mp3?v=b46d3997c4').then(response => {
+    decoded ??= fetch('assets/audio/druckwelle.mp3?v=c71f0fa277').then(response => {
       if (!response.ok) throw new Error('Preview unavailable');
       return response.arrayBuffer();
     }).then(data => context.decodeAudioData(data));
@@ -154,7 +154,7 @@ toggle.addEventListener('click', () => source || loading ? stop(true) : play());
 cues.forEach((cue, index) => {
   cue.addEventListener('click', () => {
     if (source && selected === index) stop(true);
-    else play(index * sectionLength);
+    else play(cueSeconds[index]);
   });
 });
 
