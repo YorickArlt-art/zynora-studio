@@ -364,6 +364,67 @@ body[data-z-violet] #intro .solid-link{background:var(--signal);color:var(--zs-o
 body[data-z-violet] #intro .solid-link:hover{background:#d6bfff}
 body[data-z-violet] #intro .learn-link{border-color:#786989}
 body[data-z-violet] #intro h1 span{color:#bd9afa}
+
+/* The public site has a black canvas. Leave editor and user palette tokens intact. */
+html[data-z-violet],body[data-z-violet]{background:#000;--paper:#000}
+.stage-light{display:none}
+@media screen and (forced-colors:none){
+  body[data-z-violet]>.stage-light{
+    display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+  }
+  .stage-light::before,.stage-light::after{
+    content:"";position:absolute;width:min(78vw,970px);height:min(84vh,860px);
+    transform-origin:50% 65%;
+  }
+  .stage-light::before{
+    left:max(-28%,50% - 1040px);top:3%;transform:skewX(-18deg);
+    background:
+      radial-gradient(ellipse 20% 39% at 45% 48%,#8052ff30,transparent),
+      radial-gradient(ellipse 42% 34% at 55% 61%,#621bd933,transparent),
+      radial-gradient(ellipse 12% 43% at 63% 46%,#a57aff14,transparent);
+  }
+  .stage-light::after{
+    right:max(-16%,50% - 945px);top:1%;transform:skewX(16deg);
+    background:
+      radial-gradient(ellipse 28% 42% at 56% 48%,#8353ff45,transparent),
+      radial-gradient(ellipse 39% 25% at 46% 55%,#5f29de38,transparent),
+      radial-gradient(ellipse 11% 44% at 67% 46%,#985bff24,transparent);
+  }
+  @media(max-width:760px){
+    .stage-light::before,.stage-light::after{width:116vw;height:64vh}
+    .stage-light::before{left:-51%;top:0}
+    .stage-light::after{right:-41%;top:31%}
+  }
+  @supports (-webkit-text-fill-color:transparent) and ((background-clip:text) or (-webkit-background-clip:text)){
+    body[data-z-violet] #intro h1 span{
+      background-image:repeating-linear-gradient(90deg,#9b72ff 0%,#c097ff 11%,#f2dcff 18%,#cea5ff 24%,#a888ff 34%,#9b72ff 50%);
+      background-size:200% 100%;background-position:0 50%;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    @media(prefers-reduced-motion:no-preference){
+      body[data-z-violet] #intro h1 span{animation:sampler-shine 4.8s linear infinite}
+    }
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .stage-light::before{animation:light-rise 9s ease-in-out infinite alternate}
+    .stage-light::after{animation:light-sway 12s -3s ease-in-out infinite alternate}
+    body[data-z-violet]:is(.motion-paused,.modal-open) :is(.stage-light,#intro h1 span){--light-state:paused}
+    .stage-light::before,.stage-light::after,body[data-z-violet] #intro h1 span{animation-play-state:var(--light-state,running)}
+  }
+}
+@keyframes sampler-shine{to{background-position:-100% 50%}}
+@keyframes light-rise{
+  0%{transform:translate(-5%,4%) skewX(-17deg) scaleY(.88);opacity:.69}
+  44%{transform:translate(4%,-5%) skewX(-28deg) scaleY(1.09);opacity:1}
+  71%{transform:translate(0,-2%) skewX(-19deg) scaleY(.94);opacity:.77}
+  100%{transform:translate(6%,-8%) skewX(-12deg) scaleY(1.16);opacity:.95}
+}
+@keyframes light-sway{
+  0%{transform:translate(2%,6%) skewX(15deg) scaleY(.85);opacity:.78}
+  37%{transform:translate(-5%,-3%) skewX(4deg) scaleY(1.14);opacity:1}
+  67%{transform:translate(3%,1%) skewX(-11deg) scaleY(.98);opacity:.65}
+  100%{transform:translate(-3%,-6%) skewX(11deg) scaleY(1.1);opacity:.9}
+}
 #record-preview .label-art{background:#170f21}
 .label-art .z-studio-mark{width:78%;height:auto;aspect-ratio:1;border-radius:50%}
 .sleeve>img{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
