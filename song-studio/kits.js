@@ -11,7 +11,7 @@ const soundSets=(()=>{
  let session=null;
  async function build(index,signal){
    const next=soundPreview.copy();
-   await Promise.all(next.tracks.map(async(t,i)=>{
+   await Promise.all(next.tracks.slice(0,6).map(async(t,i)=>{
      const x=ZLibrary.find(x=>x.name===kits[index][i+1]&&x.track===i);
      if(!x)throw Error('Sound nicht gefunden: '+kits[index][i+1]);
      delete t.sample;delete t.sampleName;delete t.sampleId;
@@ -21,7 +21,7 @@ const soundSets=(()=>{
  }
  function open(){
    session={...soundPreview.begin(),index:-1};
-   modalView('sets','Soundsets','<p>Hör dir die Sets im Demo-Drop an. „Übernehmen“ tauscht alle sechs Sounds. Deine Schritte, Noten und der Mix bleiben erhalten.</p><div id="kitlist">'+kits.map((k,i)=>btn('trykit',k[0]+' vorhören','play','<span><b>'+k[0]+'</b><small>'+k.slice(1).map(esc).join(' · ')+'</small></span>','wide kit','data-i="'+i+'"')).join('')+'</div><div class="applyKit">'+mainBtn('takekit','Set übernehmen')+'</div>');
+   modalView('sets','Soundsets','<p>Hör dir die Sets im Demo-Drop an. „Übernehmen“ tauscht die Sounds der sechs Grundspuren. Deine Schritte, Noten und der Mix bleiben erhalten.</p><div id="kitlist">'+kits.map((k,i)=>btn('trykit',k[0]+' vorhören','play','<span><b>'+k[0]+'</b><small>'+k.slice(1).map(esc).join(' · ')+'</small></span>','wide kit','data-i="'+i+'"')).join('')+'</div><div class="applyKit">'+mainBtn('takekit','Set übernehmen')+'</div>');
    $('[data-a=takekit]').disabled=true;
  }
  function paint(index,sounding){
@@ -51,7 +51,7 @@ const soundSets=(()=>{
        remember();song=updated;store();closeSheet();await finish();msg(kits[index][0]+' · sechs Sounds geladen');return
      }
      const tmp=ZAudio.demo();
-     tmp.tracks=updated.tracks.map((t,i)=>({...t,mute:false,solo:false,volume:tmp.tracks[i].volume,pan:0}));
+     tmp.tracks=updated.tracks.slice(0,6).map((t,i)=>({...t,mute:false,solo:false,volume:tmp.tracks[i].volume,pan:0}));
      const s=tmp.sections[2];s.patterns[5][0]=1;s.bars=1;tmp.sections=[s];tmp.loop=0;
      await ZAudio.init(tmp);
      if(!latest())return;

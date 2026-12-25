@@ -68,7 +68,14 @@ const origin='https://www.zynora-studio.com';
   await click('#z-song-launch');await click('#z-coach .z-forward');
   await p.waitForSelector('.step[data-z-focus]');
   assert.equal(await p.locator('.step[data-z-focus]').count(),4);
-  await click('#z-coach .z-end');assert.ok(await empty());
+  for(let i=1;i<17;i++){
+    await p.waitForSelector('#z-coach .z-which');
+    assert.equal(await p.locator('#z-coach .z-which').textContent(),'LIVE · '+(i+1)+' / 17');
+    assert.ok(await p.locator('[data-z-focus]:visible').count()>=1,'guide target '+i);
+    await click('#z-coach .z-forward');
+  }
+  assert.ok(await empty());
+  assert.equal(await p.locator('#z-coach').count(),0);
   await p.evaluate(()=>{song=ZAudio.demo();store()});
   await p.reload();await p.waitForSelector('.step');assert.ok(await empty());
   await p.evaluate(()=>{song=ZAudio.demo();song.sections[0].patterns[0][1]=1;store()});

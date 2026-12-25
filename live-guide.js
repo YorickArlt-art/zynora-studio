@@ -24,8 +24,16 @@ const songSteps=[
  ['Zwischen die Kicks','Aktiviere 03, 07, 11 und 15 auf der Hi-Hat. So erklingt sie immer zwischen zwei Kicks.',beats([2,6,10,14])],
  ['Sounds vergleichen','Tippe auf den Soundnamen. Höre einen Klang an und wähle „Übernehmen“. Das ändert die ganze Spur. Mit × behältst du den bisherigen Klang.','.voice'],
  ['Einen zweiten Teil bauen','Die zwei Quadrate kopieren den Abschnitt. Ändere in der Kopie ein paar Schritte. Über den Abschnittsnamen legst du Länge und Namen fest.','[data-a=duplicate]'],
- ['Lautstärke und Stummschalten','Im Mixer passt du die Lautstärke an. M schaltet eine Spur stumm. S spielt sie solo. Erneut tippen hebt das auf.', '#mix .mixer:first-of-type, #mix .mixer:nth-child(2), [data-a=mix]'],
- ['Song sichern','Der Pfeil oben öffnet den Export. WAV ist zum Anhören da. Mit der Projektdatei kannst du später weiterarbeiten. Dein Entwurf bleibt in diesem Browser.','[data-a=share]']
+ ['Spuren im Rack','Im Rack liegen die Spuren untereinander. Setze zwei Snares auf 05 und 13. Mit „Alle 16“ siehst du einen ganzen Takt auf einmal.','[data-a=rack]', 'rack'],
+ ['Bass und Melodie','Wähle die Bass-Spur und tippe in der Piano Roll auf das Raster. Links hörst du die Töne vor. Ein Schritt spielt einen Ton pro Spur.','[data-a=piano]', 'piano'],
+ ['Mehr Platz zum Zeichnen','Mit den vier Ecken vergrößerst du den Editor. Tippe erneut darauf, um die Zeitleiste zurückzuholen.','[data-a=focus]', 'piano'],
+ ['Live einspielen','Der rote Punkt startet die Aufnahme der Pads. Spiele auf den farbigen Feldern. Ein weiterer Tipp auf den Punkt beendet die Aufnahme. Alle Treffer rasten im 16er-Raster ein.','[data-a=record]', 'pads'],
+ ['Eigene Sounds aufnehmen','Mit dem Mikrofon nimmst du einen kurzen Klang auf oder lädst eine Datei. Wähle den Ausschnitt und höre ihn vor. Erst mit „Übernehmen“ ersetzt du den Sound der Spur.','[data-a=mic]', 'steps'],
+ ['Weitere Spuren','„+ Spur“ legt einen neuen Kanal an. Über die drei Punkte im Editor kannst du ihn umbenennen. Bis zu zwölf Spuren sind möglich.','[data-a=addTrack]', 'steps'],
+ ['Clips anordnen','Ziehe einen gefüllten Clip auf ein freies Feld. Halte ihn am Handy vorher kurz gedrückt. Die Schere teilt einen Abschnitt in zwei unabhängig bearbeitbare Teile.','[data-a=split]'],
+ ['Lautstärke und Stummschalten','Im Mixer passt du die Lautstärke an. M schaltet eine Spur stumm. S spielt sie solo. Erneut tippen hebt das auf.', '#mix .mixer:first-child, [data-a=mix]', 'mix'],
+ ['Effekte pro Spur','Über FX wählst du einen Kanal. Drive verzerrt, Tiefpass dämpft die Höhen und Delay erzeugt ein Echo. Mit dem Ein- und Ausschalter vergleichst du den Effekt.','[data-fx="0"]', 'mix'],
+ ['Song sichern','Der Pfeil oben öffnet den Export. WAV enthält den Mix, MIDI überträgt die Noten. In der Projektdatei bleiben alle Sounds und Einstellungen erhalten.','[data-a=share]']
 ];
 function beats(indices){return indices.map(i=>'.step[data-i="'+i+'"]').join(',')}
 const row='#ht-grid > .ht-grid-row:nth-child(2)';
@@ -69,13 +77,17 @@ function stepInfo(){
        selector='.track[data-i="'+track+'"]';
        body='Wähle zuerst '+(track===0?'Kick':'Hi-Hat')+' links in der Spurliste.';
      }else if(!show('.step')){
-       selector='[data-a=mix]';body='Tippe auf Steps, um das Raster einzublenden.';
+       selector='[data-a=steps]';body='Tippe auf Steps, um das Raster einzublenden.';
      }else{
        const active=live(selector).filter(el=>el.getAttribute('aria-pressed')==='true').length;
        if(active===4)body='Alle vier Schläge sind gesetzt. Du kannst jetzt weitergehen.';
        else title+=' · '+active+'/4';
      }
-   }else if(index===7&&show('#mix .mixer'))selector='#mix .mixer:nth-child(2)';
+   }else if(index===7&&show('.zr-fit'))selector='.zr-fit';
+   else if(index===8)selector='.track[data-i="3"]';
+   else if(index===14&&show('#mix .mixer'))selector='#mix .mixer:first-child';
+   else if(index===15&&show('#mix .mcRack'))selector='#mix [data-param=drive]';
+   else if(index===15&&show('[data-a=mix]')&&!show('[data-fx]'))selector='[data-a=mix]';
  }else{
    if(show('.phone-library[open]')){
      title=t('Sounds vergleichen','Compare sounds');
@@ -162,12 +174,14 @@ function paint(scroll=false){
 }
 function update(){if(index>=0&&!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
 function go(next){
- if(next>=(song?9:8)){end();return}
+ if(next>=(song?songSteps.length:8)){end();return}
  index=Math.max(0,next);collapsed=false;
  if(song){
    const sheet=q('#sheet[open]');
    if(sheet)sheet.close();
-   if(index<7&&!show('.step'))show('[data-a=mix]')?.click();
+   if(q('#app.focused')&&index!==9)show('[data-a=focus]')?.click();
+   const tab=songSteps[index][3]||(index<7?'steps':null);
+   if(tab)show('[data-a='+tab+']:not([aria-pressed=true])')?.click();
  }else{
    for(const d of live('.phone-library[open],.phone-sheet[open],#ht-help-dialog[open]'))d.close();
    const tab=index<=1||index===6?'perform':index>=3&&index<=4?'steps':null;

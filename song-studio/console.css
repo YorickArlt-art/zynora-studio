@@ -1,0 +1,101 @@
+/* Each channel keeps the same width when extra tracks are added. */
+#mix{container-type:size;min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#555064 transparent}
+#mix .mcConsole,#mix .mcRack{height:100%;display:flex;flex-direction:column;min-height:226px;gap:6px;container-type:inline-size}
+#mix .mcTop,#mix .mcBottom{display:flex;align-items:center;gap:11px;flex-shrink:0;min-width:0}
+#mix .mcTop h3{font-size:15px;letter-spacing:-.3px}
+#mix .mcMain{display:grid;gap:3px;flex:1}
+#mix button{min-height:0;min-width:0;line-height:1;text-align:center;padding:0;gap:4px;white-space:nowrap;letter-spacing:-.12px}
+#mix .mcModes{display:flex;align-items:stretch;background:#0d0e1499;border:1px solid #ffffff0d;gap:2px;border-radius:8px;padding:2px}
+#mix .mcModes button{padding:0 10px;height:28px;font-size:12px;border-radius:5px;color:#b1aebe}
+#mix .mcModes [aria-pressed=true]{background:#373442;color:#f5efff;box-shadow:inset 0 1px #ffffff0e}
+#mix .mcStrips{position:relative;flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(43px,1fr);gap:4px;min-height:186px;overflow:auto hidden;scrollbar-width:thin;scrollbar-color:#534c61 transparent;padding:1px}
+#mix .mcStrip{display:grid;grid-template-rows:24px minmax(44px,1fr) 18px repeat(3,clamp(28px,13%,42px));gap:3px;align-items:stretch;min-height:0}
+#mix .mcName{font-weight:680;min-width:0;line-height:1.2;color:var(--mc);font-size:12px}
+#mix .mcThrow{position:relative;background:#0d0e14ad;border-radius:6px;box-shadow:inset 0 1px 3px #0005}
+#mix .mcThrow::before{content:"";position:absolute;inset:8px 18% 8px 12%;background:repeating-linear-gradient(#ffffff25 0 1px,transparent 1px 10%);border-bottom:1px solid #ffffff25}
+#mix .mcSlot{position:absolute;left:42%;inset-block:8px;width:4px;transform:translateX(-50%);border-radius:1px;background:#060608;box-shadow:0 0 0 1px #181821}
+#mix .mcSlot b{position:absolute;inset:auto 0 0;bottom:0;height:var(--mc-value);background:var(--mc);opacity:.68}
+#mix .mcSlot i{position:absolute;bottom:var(--mc-value);left:2px;transform:translate(-50%,50%);height:13px;width:23px;background:#c7c5d3;border-radius:3px;box-shadow:inset 0 2px #f4f4fa,inset 0 -2px #8e8d9f,0 1px 4px #0008}
+#mix .mcSlot i::after{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:#161823}
+#mix .mcThrow:active i,#mix .mcThrow:focus-within i{background:var(--mc)}
+#mix .mcThrow:focus-within{outline:2px solid var(--mc);outline-offset:-1px}
+#mix .mcThrow input[type=range]{appearance:none;position:absolute;opacity:0;inset:0;width:100%;height:100%;writing-mode:vertical-lr;direction:rtl;margin:0;cursor:ns-resize;touch-action:none}
+#mix .mcThrow input::-webkit-slider-thumb{appearance:none;width:100%;height:16px}
+#mix .mcThrow input::-moz-range-thumb{width:100%;height:16px;border:none}
+#mix .mcValue{color:#d0cedd;font-size:11px;font-weight:600;letter-spacing:-.12px;text-align:center;line-height:18px}
+#mix .mcPan .mcThrow::before{background:linear-gradient(transparent 49%,var(--mc) 49% 51%,transparent 51%);border:0}
+#mix .mcPan .mcSlot b{bottom:min(50%,var(--mc-value));height:calc(max(50%,var(--mc-value)) - min(50%,var(--mc-value)))}
+#mix .mcMeter{display:block;position:absolute;right:8%;top:6%;overflow:hidden;width:4px;height:88%;background:#27272f;mask-image:repeating-linear-gradient(to top,#000 0 3px,transparent 3px 4px)}
+#mix .mcMeter i{display:block;background:var(--mc);transform:scaleY(0);transform-origin:left bottom;width:100%;height:100%}
+#mix .mcMain .mcMeter{position:static;width:100%;height:4px;mask-image:repeating-linear-gradient(to right,#000 0 3px,transparent 3px 4px);background:#41404c}
+#mix .mcMain i{background:var(--mc,#74e5b7);transform:scaleX(0)}
+#mix .mcMuted :is(.mcThrow,.mcValue,.mcName){opacity:.56}
+#mix .mcButton{border-radius:5px;background:#ffffff0b;box-shadow:inset 0 1px #ffffff08;color:#c5c3d0;font-weight:660;font-size:12px}
+#mix .mcButton[data-a=solo][aria-pressed=true]{color:#17131e;background:#ffd078}
+#mix .mcButton[data-a=mute][aria-pressed=true]{background:#ff948b}
+#mix .mcFxKey{color:#c3becf;font-size:11px}
+#mix .mcFxKey i{width:5px;height:5px;background:#61606e;border-radius:50%}
+#mix .mcFxKey i.lit{background:var(--mc);box-shadow:0 0 5px color-mix(in srgb,var(--mc) 43%,transparent)}
+#mix .mcFxKey:has(.lit){color:var(--mc);background:color-mix(in srgb,var(--mc) 12%,transparent)}
+#mix .mcStrip button:focus-visible,#mix .mcModes button:focus-visible{outline-offset:-2px}
+#mix .mcRack{gap:4px}
+#mix .mcRack button{padding:0 11px;background:#ffffff09;color:#dddbe6;font-size:12px;min-height:35px;border-radius:7px;flex-shrink:0}
+#mix .mcRack .mcTop b{flex:1;font-size:15px;font-weight:700;color:var(--mc);text-align:center}
+#mix .mcRack svg{width:17px;height:17px}
+#mix .mcRack [data-console=back]{padding-left:6px}
+#mix .mcRack .mcPower[aria-pressed=true]{background:color-mix(in srgb,var(--mc) 17%,transparent);color:var(--mc)}
+#mix .mcRack:has(.mcPower[aria-pressed=false]) .mcEffect{opacity:.68}
+#mix .mcEffect{position:relative;display:grid;flex:1;grid-template-columns:22px 1fr auto;align-content:center;align-items:center;min-height:44px;font-size:13px}
+#mix .mcEffect svg,#mix .mcEffect .mcValue{color:var(--mc)}
+#mix .mcEffect .mcValue{font-size:13px}
+#mix .mcEffect input{appearance:none;grid-column:1/-1;background:transparent;height:28px;touch-action:pan-y}
+#mix .mcEffect input::-webkit-slider-runnable-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--mc) var(--mc-value),#41404c var(--mc-value))}
+#mix .mcEffect input::-webkit-slider-thumb{appearance:none;border:none;height:15px;width:15px;border-radius:50%;background:#f3f2f8;box-shadow:0 2px 6px #0005;margin-top:-5.5px}
+#mix .mcEffect input::-moz-range-track{border-radius:4px;height:4px;background:#41404c}
+#mix .mcEffect input::-moz-range-progress{height:4px;background:var(--mc)}
+#mix .mcEffect input::-moz-range-thumb{border:none;height:15px;width:15px;border-radius:50%;background:#f3f2f8}
+@media(hover:hover){
+  #mix .mcButton:hover,#mix .mcRack button:hover{background:#ffffff1a}
+}
+@container(max-width:290px){
+  #mix .mcTop,#mix .mcBottom{gap:7px}
+  #mix .mcModes button,#mix .mcRack button{padding-inline:7px}
+  #mix .mcStrips{grid-auto-columns:minmax(39px,1fr);gap:3px}
+  #mix .mcName{font-size:11px}
+  #mix .mcSlot i{width:20px}
+}
+@container(min-width:420px){
+  #mix .mcStrips{gap:7px}
+  #mix .mcName,#mix .mcButton{font-size:13px}
+  #mix .mcSlot i{width:27px}
+}
+/* Dock the insert controls beneath the faders on tall panels. */
+#mix .mcStack{display:grid;height:100%;grid-template-rows:minmax(0,1fr) clamp(234px,37%,310px);gap:10px}
+#mix .mcStack .mcRack{border-top:1px solid #ffffff14;padding-top:10px}
+#mix .mcStack .mcTop{gap:9px}
+#mix .mcStamp{font-size:13px;font-weight:750;width:34px;height:34px;color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent);border-radius:8px;display:grid;place-items:center;flex:none}
+#mix .mcStack .mcPower{margin-left:auto}
+#mix .mcStack .mcTop small{display:block;color:var(--mute);font-size:11px}
+#mix .mcStack .mcFxKey[aria-pressed=true]{background:color-mix(in srgb,var(--mc) 17%,transparent);box-shadow:inset 0 0 0 1px var(--mc);color:var(--mc)}
+@container (max-height:225px){
+  #mix .mcConsole,#mix .mcRack{min-height:0;gap:3px}
+  #mix .mcStrips{min-height:0}
+  #mix .mcStrip{grid-template-rows:20px minmax(38px,1fr) 16px repeat(3,25px);gap:2px}
+  #mix .mcModes button{height:25px}
+  #mix .mcRack button{min-height:30px}
+  #mix .mcEffect{min-height:35px}
+  #mix .mcEffect input{height:21px}
+}
+@container (max-height:198px){
+  #mix .mcConsole,#mix .mcRack{min-height:149px}
+  #mix .mcStrip{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:18px minmax(36px,1fr) 14px repeat(2,22px);gap:1px 2px}
+  #mix .mcStrip :is(.mcThrow,.mcValue,.mcName,.mcFxKey){grid-column:span 2}
+  #mix .mcModes button{height:22px}
+  #mix .mcValue{line-height:14px}
+  #mix .mcThrow input[type=range]{min-height:0}
+  #mix .mcButton{font-size:11px}
+  #mix .mcEffect{min-height:23px;grid-template-columns:20px 82px minmax(0,1fr) 52px;font-size:12px}
+  #mix .mcEffect input{grid-column:3;grid-row:1;height:24px}
+  #mix .mcEffect .mcValue{grid-column:4;text-align:right;font-size:11px}
+  #mix .mcRack button{min-height:28px}
+}

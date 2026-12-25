@@ -79,10 +79,10 @@ const browserUI=(()=>{
  function open(){
   const item=byId.get(current());
   status={...soundPreview.begin(),filter:'track',pick:item,mode:false};
-  const base=src.find(x=>x.default===tr);
+  const base=src.find(x=>x.default===roleIndex(track()));
 
   modalView('picker','Sounds','<div class="pickerTop"><label class="find">'+icon('search')+'<input type="search" id="soundQuery" autocomplete="off" placeholder="Sound oder Paket suchen" aria-label="Alle Sounds durchsuchen"></label>'+btn('sample','Eigene WAV oder MP3 laden','upload','Import','loadSample')+'</div>'+
-    '<div class="filters">'+tpl(esc(track().name),'track')+tpl('Alle','all')+tpl('ZYNORA','native')+tpl(icon('star')+' Favoriten','star')+'</div>'+
+    '<div class="filters">'+tpl(esc(ZAudio.demo().tracks[roleIndex(track())].name),'track')+tpl('Alle','all')+tpl('ZYNORA','native')+tpl(icon('star')+' Favoriten','star')+'</div>'+
     '<div class="order"><select aria-label="Kategorie" id="groups"></select><span id="matches"></span></div>'+
     '<div id="results"></div><div class="bottomAudio"><div class="auditor"><button id="listenMode">'+icon('loop')+' Im Beat</button><button id="commitSound"></button></div><div class="picked" id="picked"></div></div>');
   sheet.classList.add('soundSheet');sheet.style.setProperty('--tone',colors[tr]);sheet.setAttribute('aria-label','Klang für '+track().name);
@@ -112,7 +112,7 @@ const browserUI=(()=>{
   const area=q('#results'),menu=q('#groups'),st=status;
   const search=clean(q('#soundQuery').value).split(/\s+/).filter(Boolean);
   for(const b of sheet.querySelectorAll('.scope')){const on=st.filter===b.dataset.filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
-  let filtered=list.filter(x=>(st.filter==='all'||st.filter==='star'&&starred.has(x.id)||st.filter==='native'&&x.native||st.filter==='track'&&x.track===tr)&&search.every(w=>x.terms.includes(w)));
+  let filtered=list.filter(x=>(st.filter==='all'||st.filter==='star'&&starred.has(x.id)||st.filter==='native'&&x.native||st.filter==='track'&&x.track===roleIndex(track()))&&search.every(w=>x.terms.includes(w)));
   if(groups){
    const cats=[...new Set(filtered.map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'de'));
    menu.innerHTML='<option value="">Alle Kategorien</option>'+cats.map(g=>'<option>'+esc(g)+'</option>').join('');
@@ -156,7 +156,7 @@ const browserUI=(()=>{
  }
  async function updateTrack(t,x,signal){
    delete t.sample;delete t.sampleName;delete t.sampleId;
-   if(x.default!==tr){
+   if(x.default!==roleIndex(t)){
      t.sample=x.default!=null?wrapBase(x):await ZAssets.get(x,signal);
      t.sampleName=x.name;t.sampleId=x.id;
    }

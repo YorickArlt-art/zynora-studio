@@ -1,0 +1,236 @@
+/* A single scrollport keeps the sticky scale and track controls locked to
+   the same pixels as the arrangement, including on inertial touch scroll. */
+#arr {
+  --zt-side:clamp(93px,21vw,155px);
+  --zt-head:48px;
+  position:relative;
+  min-width:0;
+  min-height:0;
+  background:#14141a;
+  border:1px solid var(--line);
+  border-radius:12px;
+  isolation:isolate;
+}
+#arr #roll {
+  position:absolute;
+  inset:0;
+  overflow:auto;
+  border-radius:inherit;
+  overscroll-behavior:contain;
+  scroll-padding:var(--zt-head) 0 0 var(--zt-side);
+  scrollbar-color:#565564 #14141a;
+  scrollbar-width:thin;
+}
+#arr .zt-grid {
+  display:grid;
+  grid-template-columns:var(--zt-side) minmax(0,1fr);
+  grid-template-rows:var(--zt-head) auto;
+  text-align:left;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  --zt-background:#1b1b22;
+}
+#arr button {
+  border-radius:0;
+  min-height:0;
+  gap:0;
+  padding:0;
+  margin:0;
+  transition:background-color .12s;
+  outline-offset:-2px;
+}
+#arr button:active {transform:none}
+#arr .zt-corner, #arr .zt-top, #arr .zt-labels {
+  position:sticky;
+  background:var(--zt-background);
+  z-index:4;
+}
+#arr .zt-corner, #arr .zt-top {top:0;box-shadow:inset 0 -1px var(--line)}
+#arr .zt-corner, #arr .zt-labels {left:0;box-shadow:inset -1px 0 var(--line)}
+#arr .zt-corner {z-index:6;border-bottom:1px solid var(--line)}
+#arr .zt-labels {z-index:3}
+#arr .zt-add {
+  height:100%;
+  width:100%;
+  gap:4px;
+  color:var(--ac);
+  font-size:13px;
+}
+#arr .zt-add svg {width:17px}
+#arr .zt-parts, #arr .zt-beats {display:flex;width:100%;height:50%}
+#arr .part {
+  position:relative;
+  min-width:0;
+  justify-content:flex-start;
+  box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line);
+  color:#b5b4c3;
+  font-size:12px;
+}
+#arr .part span {position:sticky;left:var(--zt-side);padding-inline:7px}
+#arr .part.sel {
+  background:color-mix(in srgb,var(--ac) 14%,#18181e);
+  color:var(--ac);
+}
+#arr .part.looped {box-shadow:inset 0 2px var(--ac)}
+#arr .zt-beats {
+  position:relative;
+  justify-content:flex-start;
+  font:600 10.5px/1 DM,system-ui,sans-serif;
+  color:#adaebb;
+  cursor:crosshair;
+  overflow:hidden;
+}
+#arr .zt-beats span {
+  flex:1;
+  text-align:left;
+  height:100%;
+  padding:4px 0 0 8px;
+  background:linear-gradient(to right,#51515e 1px,transparent 1px) left bottom / 25% 4px repeat-x;
+  box-shadow:inset 1px 0 #42414d;
+}
+#arr .zt-labels .track {
+  display:flex;
+  justify-content:flex-start;
+  width:100%;
+  height:var(--zt-row);
+  gap:7px;
+  padding-inline:9px;
+  text-align:left;
+  font-size:13px;
+  line-height:1.25;
+  border-bottom:1px solid #303039;
+}
+#arr .track.sel {
+  background:color-mix(in srgb,var(--c) 12%,transparent);
+  color:var(--c);
+  box-shadow:inset 3px 0 var(--c);
+}
+#arr .track svg {flex:none;width:18px;height:18px;color:var(--c)}
+#arr .track>span {min-width:0}
+#arr .track b {display:block;font-weight:660}
+#arr .track small {display:none;font-size:11px;font-weight:510;margin-top:1px}
+#arr .zt-large.zt-tall .track small {display:block}
+#arr .track em {margin-left:auto;font:750 10px/1 DM,system-ui,sans-serif;color:var(--c)}
+#arr .track.off>span, #arr .track.off svg {opacity:.55}
+#arr .matrix {
+  display:flex;
+  position:relative;
+  min-width:0;
+  overflow:clip;
+  isolation:isolate;
+  --beat:linear-gradient(to right,#ffffff0b 1px,transparent 1px) 0 0 / calc(var(--zt-unit)/4) 100%;
+  --bar:linear-gradient(to right,#ffffff11 1px,transparent 1px) 0 0 / var(--zt-unit) 100%;
+  --shade:linear-gradient(to right,#ffffff04 50%,transparent 50%) 0 0 / calc(var(--zt-unit)*2) 100%;
+  background:var(--bar),var(--beat),var(--shade);
+}
+#arr .zt-detailed .matrix {
+  background:var(--bar), var(--beat), var(--shade),
+    linear-gradient(to right,#ffffff05 1px,transparent 1px) 0 0 / calc(var(--zt-unit)/16) 100%;
+}
+#arr .column {display:flex;flex-direction:column;min-width:0;box-shadow:inset -1px 0 #ffffff17}
+#arr .column .clip {
+  width:100%;
+  height:var(--zt-row);
+  position:relative;
+  display:block;
+  overflow:clip;
+  color:var(--c);
+  background:none;
+  box-shadow:inset 0 -1px #ffffff10;
+}
+#arr .clip::before {
+  content:"";
+  position:absolute;
+  inset:2px 1px;
+  border-radius:5px;
+}
+#arr .clip.sel:not(.filled)::before, #arr .clip.zt-drop::before {
+  background-color:color-mix(in srgb,var(--c) 11%,transparent);
+  border:1px dashed color-mix(in srgb,var(--c) 80%,transparent);
+}
+#arr .clip .clipHint {
+  position:sticky;
+  left:calc(var(--zt-side) + 12px);
+  display:flex;
+  width:max-content;
+  white-space:nowrap;
+  gap:6px;
+  font-size:12px;
+  font-weight:600;
+  align-items:center;
+  pointer-events:none;
+}
+#arr .clip .clipHint svg {width:15px;height:15px}
+#arr .clip.filled {cursor:grab}
+#arr .clip.filled::before {
+  background:linear-gradient(to right,#0003 1px,transparent 1px) -1px 0 / var(--zt-unit) 100%,
+    linear-gradient(180deg,var(--c) 3px,color-mix(in srgb,var(--c) 75%,#191921) 3px);
+}
+#arr .clip.filled.sel::before {box-shadow:inset 0 0 0 2px #fff}
+#arr .clip.filled>svg {
+  position:absolute;
+  top:20%;
+  left:3px;
+  width:calc(100% - 4px);
+  height:64%;
+  fill:color-mix(in srgb,var(--c) 18%,#050510);
+  opacity:.92;
+  pointer-events:none;
+}
+#arr .clip.filled.off {opacity:.36}
+#arr .clip.zt-source {opacity:.6;cursor:copy}
+#arr .clip.zt-drop::before {background:color-mix(in srgb,var(--c) 48%,transparent);border:2px solid var(--c)}
+.zt-badge {
+  position:fixed;
+  z-index:15;
+  pointer-events:none;
+  top:0;
+  left:0;
+  padding:7px 12px;
+  color:#130f1b;
+  background:var(--ac);
+  box-shadow:0 3px 14px #0005;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+}
+#arr #needle, #arr .zt-marker {
+  pointer-events:none;
+  position:absolute;
+  top:0;
+  left:0;
+  width:2px;
+  height:100%;
+  background:#ece7fb;
+  opacity:.6;
+  will-change:transform;
+}
+#arr .zt-marker {
+  clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);
+  width:10px;
+  height:11px;
+  top:auto;
+  bottom:0;
+  left:-4px;
+}
+#arr .zt-running #needle, #arr .zt-running .zt-marker {opacity:1;background:white}
+#arr .zt-running #needle {box-shadow:0 0 5px #0008}
+@media (hover:hover) {
+  #arr .track:hover, #arr .part:hover, #arr .zt-add:hover, #arr .zt-beats span:hover {background-color:#ffffff0b}
+  #arr .clip:not(.filled):not(.sel):not(.zt-drop):hover::before {background:color-mix(in srgb,var(--c) 11%,transparent)}
+}
+@media (pointer:coarse) {
+  #arr #roll {scrollbar-width:none}
+  #arr #roll::-webkit-scrollbar {display:none}
+}
+@media (max-width:369px), (max-height:500px) {
+  #arr {--zt-side:81px}
+  #arr .zt-labels .track {font-size:12px;padding-inline:6px;gap:4px}
+  #arr .track svg {width:16px}
+}
+@media (min-width:760px) and (min-height:501px) {
+  #arr .track svg {width:20px;height:20px}
+  #arr .zt-labels .track {font-size:14px;gap:10px;padding-inline:14px}
+  #arr .part {font-size:13px}
+}

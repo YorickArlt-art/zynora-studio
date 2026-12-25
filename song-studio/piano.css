@@ -1,0 +1,111 @@
+/* The host receives its height from the studio panel. Keys and ruler stay
+   attached to the notes while scrolling and use the exact same track widths. */
+.zpiano {
+  --p-key:42px;--p-row:26px;--p-head:22px;--p-color:var(--c,var(--ac));
+  display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;
+  flex:1;gap:6px;isolation:isolate;container-type:inline-size;
+}
+.zpiano button{min-height:0;padding:0;gap:0;position:relative;transition:none;touch-action:manipulation}
+.zpiano button:active{transform:none}
+.zpiano button:focus-visible{outline-offset:-2px;z-index:3}
+.zpiano .zp-screen{
+  position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;
+  background:#16161d;border-radius:8px;isolation:isolate;scrollbar-width:thin;
+  scrollbar-color:#46434f transparent;user-select:none;-webkit-user-select:none;
+}
+.zpiano .zp-screen::-webkit-scrollbar{width:5px;height:5px}
+.zpiano .zp-screen::-webkit-scrollbar-thumb{background:#46434f;border-radius:8px}
+.zpiano .zp-screen::-webkit-scrollbar-corner{background:#16161d}
+.zpiano .zp-board{position:relative;min-width:100%;width:100%}
+.zpiano.zp-zoom{--p-row:36px;--p-head:28px}
+.zpiano.zp-zoom .zp-board{width:max(584px,calc(200% - var(--p-key)))}
+.zpiano .zp-head,.zpiano .zp-line{
+  display:grid;grid-template-columns:var(--p-key) repeat(16,minmax(0,1fr));
+  height:var(--p-row);
+}
+.zpiano .zp-head{position:sticky;top:0;z-index:4;height:var(--p-head);background:#121219}
+.zpiano .zp-head>*{font-size:10px;font-weight:600;line-height:1;color:#9594a4;border-radius:0}
+.zpiano .zp-head>span{
+  display:grid;place-items:center;position:sticky;left:0;z-index:5;
+  background:#24242e;color:#b1b1c1;letter-spacing:.35px;
+}
+.zpiano .zp-head :nth-child(4n+2){color:#e6e3ef}
+.zpiano .zp-head .zp-used::after{
+  content:'';position:absolute;bottom:1px;left:16%;right:16%;border-radius:1px;
+  height:2px;background:var(--p-color);
+}
+.zpiano .zp-head .zp-current{color:#15151b;background:var(--p-color)}
+.zpiano .zp-line{background:#22222b}
+.zpiano .zp-black{background:#191920}
+.zpiano .zp-zero{background:color-mix(in srgb,var(--p-color) 8%,#1b1b24)}
+.zpiano .zp-key{
+  position:sticky;left:0;z-index:2;background:#d0d0dc;color:#21212b;
+  border-radius:0 3px 3px 0;box-shadow:inset 0 -1px #626271;
+  font-size:11px;line-height:1;font-weight:650;
+}
+.zpiano.zp-tonal .zp-key{justify-content:space-between;padding-inline:5px;letter-spacing:-.3px}
+.zpiano.zp-tonal .zp-key span{font-size:9px;font-weight:550;opacity:.85}
+.zpiano .zp-black .zp-key{background:#121219;color:#d9d8e6;box-shadow:inset -5px 0 #343440}
+.zpiano .zp-zero .zp-key,.zpiano .zp-line .zp-key.zp-heard{color:#111117;background:var(--p-color);box-shadow:none}
+.zpiano .zp-key.zp-heard{filter:brightness(1.2)}
+.zpiano .zp-cell{
+  cursor:crosshair;border-radius:0;color:var(--p-color);
+  box-shadow:inset 1px 0 #ffffff0f,inset 0 -1px #10101678;
+}
+.zpiano .zp-cell:nth-child(4n+2){box-shadow:inset 1px 0 #ffffff30,inset 0 -1px #10101678;background:#ffffff04}
+.zpiano .zp-cell:nth-child(2){box-shadow:inset 0 -1px #10101678}
+.zpiano .zp-on::before{
+  content:'';position:absolute;inset:2px 1px 3px 2px;background:var(--p-color);
+  border-radius:3px;box-shadow:inset 0 1px #ffffff38,inset 0 -2px #10071c3a;
+}
+.zpiano .zp-hot::before{background:color-mix(in srgb,var(--p-color) 60%,white)}
+.zpiano .zp-hot::after{
+  content:'';width:5px;height:5px;transform:rotate(45deg);background:#17131e;z-index:1;
+}
+.zpiano[data-mode=erase] .zp-on{cursor:pointer}
+.zpiano .zp-play{
+  position:absolute;inset:var(--p-head) 0 0 var(--p-key);pointer-events:none;z-index:1;
+}
+.zpiano .zp-play i{position:absolute;inset-block:0;left:0;width:6.25%;background:#ffffff12;box-shadow:inset 2px 0 #fffd}
+.zpiano .zp-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.zpiano .zp-tools div{display:flex;background:#111117;border-radius:8px;padding:2px}
+.zpiano .zp-tools div:nth-child(2){margin-left:auto}
+.zpiano .zp-tools button{
+  height:32px;min-width:33px;padding:0 6px;gap:4px;
+  font-size:12px;color:#c4c3ce;border-radius:6px;white-space:nowrap;
+}
+.zpiano .zp-tools svg{width:16px;height:16px}
+.zpiano .zp-tools button[aria-pressed=true]{color:var(--p-color);background:color-mix(in srgb,var(--p-color) 17%,#15151b)}
+.zpiano .zp-tools [data-zp=zoom]{background:#2c2c37;height:36px}
+.zpiano.zp-zoom [data-zp=zoom]{color:var(--p-color)}
+.zpiano .zp-tools div:nth-child(2) svg{width:13px}
+.zpiano .zp-tools div:nth-child(2) button{gap:1px}
+.zpiano .zp-tools div:nth-child(2) button+button:before{
+  content:'';position:absolute;left:0;height:45%;width:1px;background:#ffffff29;
+}
+@container(max-width:420px){
+  .zpiano .zp-tools [aria-pressed=false] span{display:none}
+}
+@container(max-width:289px){
+  .zpiano .zp-tools div:first-child span{display:none}
+  .zpiano .zp-tools{gap:3px}
+  .zpiano .zp-tools button{min-width:31px}
+  .zpiano .zp-head>*{font-size:9px}
+}
+@container(min-width:500px){
+  .zpiano .zp-tools button{padding-inline:10px;gap:6px;min-width:40px}
+  .zpiano .zp-head>*{font-size:11px}
+  .zpiano .zp-tools div:nth-child(2) button{min-width:42px}
+}
+@media(min-width:900px) and (pointer:fine){
+  .zpiano{--p-row:22px;--p-key:50px}
+}
+@media(max-height:650px){
+  .zpiano{--p-row:23px;--p-head:19px;gap:3px}
+  .zpiano .zp-tools button{height:28px}
+  .zpiano .zp-tools [data-zp=zoom]{height:32px}
+}
+@media(hover:hover){
+  .zpiano .zp-line .zp-cell:hover,.zpiano .zp-tools button:enabled:hover{background:#ffffff10}
+  .zpiano[data-mode=erase] .zp-on:hover::before{opacity:.42}
+}

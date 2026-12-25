@@ -1,4 +1,4 @@
-/* Zynora Song Studio — local prototype. Loads after sounds.js.
+/* Zynora Song Studio. Loads after sounds.js.
    Time is expressed in 4/4 bars. Events are scheduled against the audio clock.
    The same instrument graph, note interpreter and mix feed playback and WAV. */
 (() => {
@@ -9,7 +9,7 @@
   const levels = {kick:1.28, snare:.88, hat:.58, bass:.92, lead:.66, fx:.58};
   const bank = new Map(), imports = new Map();
   let song, ctx, live, decoder, route, releaseTimer, timer, clock, playing = false, held = 0;
-  let initId = 0;
+  let initId = 0, clickEnabled = false;
 
   // x = hit, X = accent. Each trigger corresponds to a real editable step.
   function demo() {
@@ -119,26 +119,82 @@
     if(ctx.state!=='running') ctx.resume().catch(()=>{});
   }
   const limiter=Float32Array.from({length:4097},(_,i)=>.85*Math.tanh(2.85*(i/2048-1)));
+  const driveCurve=Float32Array.from({length:4097},(_,i)=>.78*Math.tanh(5.5*(i/2048-1)));
+  function analyser(context,source,channel=0){
+    const node=context.createAnalyser();
+    node.fftSize=2048;
+    source.connect(node,channel);
+    return node;
+  }
+  // Meter taps exist only in the realtime graph. Peak amplitudes are read on
+  // demand at display rate, with a single shared buffer for every channel.
+  const samples=new Float32Array(2048);
+  function peak(node){
+    if(!node)return 0;
+    node.getFloatTimeDomainData(samples);
+    let value=0;
+    for(let i=0;i<samples.length;i++)value=Math.max(value,Math.abs(samples[i]));
+    return value;
+  }
+  function readPeaks(out){
+    for(let i=0;i<out.length-2;i++)out[i]=peak(live?.lanes[i]?.meter);
+    out[out.length-2]=peak(live?.left);
+    out[out.length-1]=peak(live?.right);
+  }
+  function metronome(enabled){
+    clickEnabled=!!enabled;
+    live?.click.gain.setTargetAtTime(clickEnabled?1:0,ctx.currentTime,.002);
+  }
+  function clickBeat(g,at,first){
+    const src=g.context.createBufferSource(), gain=g.context.createGain();
+    src.buffer=g.hat;
+    src.playbackRate.value=first?1.62:.88;
+    const end=at+(first ? .042 : .031);
+    gain.gain.setValueAtTime(first ? .48 : .31,at);
+    gain.gain.exponentialRampToValueAtTime(.0001,end);
+    src.connect(gain).connect(g.click);
+    src.start(at);src.stop(end);
+    const item={src,at};
+    g.voices.add(item);
+    src.onended=()=>g.voices.delete(item);
+  }
   function graph(context,s) {
     const sum=context.createGain(), sat=context.createWaveShaper(), output=context.createGain();
     sum.gain.value=.5;
     sat.curve=limiter; sat.oversample='2x';
     sum.connect(sat).connect(output).connect(context.destination);
-    const lanes=s.tracks.map((t,i)=>{
+    const lanes=s.tracks.map(()=>{
       const input=context.createGain(), vol=context.createGain();
       const pan=context.createStereoPanner();
-      input.connect(vol).connect(pan).connect(sum);
-      // A quiet dotted-eighth slap gives the lead space without muddying the kick.
-      let delay;
-      if(t.sound==='lead') {
-        delay=context.createDelay(2);
-        const wet=context.createGain();
-        wet.gain.value=.19;
-        input.connect(delay).connect(wet).connect(vol);
-      }
-      return {input,vol,pan,delay};
+      // Parallel paths keep the dry signal uncoloured and allow click-free
+      // bypass while a note is ringing. The send follows the insert effects.
+      const clean=context.createGain(), shape=context.createWaveShaper();
+      const drive=context.createGain(), bus=context.createGain();
+      shape.curve=driveCurve;
+      input.connect(clean).connect(bus);
+      input.connect(shape).connect(drive).connect(bus);
+      const open=context.createGain(), filter=context.createBiquadFilter();
+      filter.type='lowpass'; filter.Q.value=-3;
+      const filtered=context.createGain(), out=context.createGain();
+      bus.connect(open).connect(out);
+      bus.connect(filter).connect(filtered).connect(out);
+      const delay=context.createDelay(1), wet=context.createGain();
+      out.connect(delay).connect(wet).connect(vol);
+      out.connect(vol).connect(pan).connect(sum);
+      const meter=context===ctx?analyser(context,pan):null;
+      return {input,vol,pan,delay,clean,drive,open,filter,filtered,wet,meter};
     });
     const g={context,output,lanes,voices:new Set()};
+    if(context===ctx){
+      const stereo=context.createChannelSplitter(2);
+      output.connect(stereo);
+      g.left=analyser(context,stereo,0);
+      g.right=analyser(context,stereo,1);
+      g.click=context.createGain();
+      g.click.gain.value=clickEnabled?1:0;
+      g.click.connect(sum);
+      g.hat=sample(context,{sound:'hat'});
+    }
     mix(g,s,true);
     return g;
   }
@@ -155,7 +211,16 @@
       const active=!t.mute && (!solo||t.solo);
       p(lane.vol.gain,active ? clamp(t.volume,0,1)*Math.SQRT2 : 0);
       p(lane.pan.pan,clamp(t.pan,-1,1));
-      if(lane.delay) p(lane.delay.delayTime,45/s.bpm);
+      const drive=t.fxBypass?0:clamp(t.drive,0,1);
+      const cutoff=t.fxBypass?20000:clamp(t.cutoff??20000,60,20000);
+      const delay=t.fxBypass?0:clamp(t.delay??(t.sound==='lead' ? .19 : 0),0,1);
+      p(lane.clean.gain,1-drive);
+      p(lane.drive.gain,drive);
+      p(lane.filter.frequency,Math.min(g.context.sampleRate*.49,cutoff));
+      p(lane.open.gain,cutoff===20000?1:0);
+      p(lane.filtered.gain,cutoff===20000?0:1);
+      p(lane.delay.delayTime,45/s.bpm);
+      p(lane.wet.gain,delay);
     });
   }
   function trigger(g,i,t,at,velocity,offset,bpm,audition=false) {
@@ -222,6 +287,9 @@
   }
   function step(g,s,m,index,at){
     const bar=Math.floor(index/16), cell=index%16;
+    // Schedule into a separate monitor bus so a switch also affects beats
+    // already in the look-ahead window and the click is never written to WAV.
+    if(g.click&&cell%4===0)clickBeat(g,at,cell===0);
     let part=m.start.length-1;
     while(part && m.start[part]>bar) part--;
     const sec=s.sections[part];
@@ -273,6 +341,10 @@
   function setSong(next) {
     song=next;
     const m=meter(song);
+    if(live&&live.lanes.length!==song.tracks.length){
+      if(playing)return play(position());
+      retire(live);live=null;
+    }
     if(live) mix(live,song);
     if(!playing) {held=fit(m,held);return}
     const now=ctx.currentTime;
@@ -293,6 +365,7 @@
     unlock();
     live??=graph(ctx,song);
     const duration=trigger(live,trackIndex,song.tracks[trackIndex],ctx.currentTime+.004,2,pitch,song.bpm,true);
+    if(!playing) window.ZConsole?.audition(duration);
     if(!playing) releaseTimer=setTimeout(()=>{if(!playing)route?.pause()},(duration+1)*1000);
   }
   async function wav() {
@@ -319,5 +392,5 @@
     }
     return new Blob([v.buffer],{type:'audio/wav'});
   }
-  window.ZAudio={unlock,demo,init,play,stop,setSong,position,preview,wav};
+  window.ZAudio={unlock,demo,init,play,stop,setSong,position,preview,wav,metronome,readPeaks};
 })();

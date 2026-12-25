@@ -1,0 +1,33 @@
+.roleGrid,.trimCells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.roleGrid button{min-height:70px;text-align:left;justify-content:flex-start;gap:12px}
+.roleGrid button svg{color:var(--c)}
+.roleGrid button small{display:block;font-weight:450;margin-top:3px}
+#recorder canvas{display:block;width:100%;height:88px;border-radius:8px;background:#131318}
+#recorder output{float:right;color:var(--ink)}#recorder input[type=range]{display:block}
+#recorder #stopMic{color:#230c14;background:#ff7585}
+#recorder .row{margin-bottom:0}
+.padBar{height:5px;flex-shrink:0;display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.padBar i{border-radius:1px;background:color-mix(in srgb,var(--ac) calc(var(--level) * 100%),#3a3944)}
+.padBar i.now{background:#fff}
+.padRack{flex:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(43px,1fr);gap:6px;min-height:min-content;touch-action:none}
+.livePad{padding:5px 9px;min-height:0;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:3px 6px;text-align:left;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#16161a);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);transition:none;touch-action:none;-webkit-touch-callout:none}
+.livePad strong{font-size:14px}
+.livePad svg{width:18px;height:18px}
+.livePad small{grid-column:span 2;font-size:10px;font-weight:700;color:inherit;opacity:.76;line-height:1}
+.livePad kbd{float:right;font:inherit}
+.livePad.pulse{box-shadow:inset 0 -3px var(--c)}
+.livePad.muted{opacity:.5}
+.livePad.hitPad,.livePad:active{color:#15151b;background:var(--c);transform:scale(.975)}
+.padHint{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;min-height:22px;color:#c8c6d6}
+.padHint b{color:#f3efff}.padHint i{display:inline-block;width:10px;height:10px;background:#ff6574;border-radius:8px}
+.padHint .ell{margin-left:auto;color:var(--mute)}
+#app:has(.recording) .padHint b{color:#ff7585}
+@media(pointer:coarse){.livePad kbd{display:none}}
+@media(max-width:550px),(max-height:630px){
+  .livePad{padding:4px 7px;gap:3px}.livePad strong{font-size:12px}
+  .padRack[style*="4"] .livePad{grid-template-columns:1fr}
+  .padRack[style*="4"] .livePad svg{display:none}
+  .padRack[style*="4"] .livePad small{grid-column:auto}
+}
+@media(max-width:359px){.roleGrid button{padding-inline:7px;gap:5px}.livePad svg{width:14px}.livePad strong{font-size:11px}}
+@media(max-height:700px){.padRack{gap:4px}}
