@@ -50,7 +50,7 @@ function schedule(now) {
 async function sync() {
   if (document.hidden || Date.now() > deadline + 86400000) return;
   try {
-    const response = await fetch('song-studio/?clock=' + Date.now(), {method:'HEAD', cache:'no-store', credentials:'omit'});
+    const response = await fetch('song-studio/index.html?clock=' + Date.now(), {method:'HEAD', cache:'no-store', credentials:'omit'});
     const stamp = Date.parse(response.headers.get('Date'));
     if (response.ok && Number.isFinite(stamp)) schedule(stamp);
   } catch { /* The local timer stays active offline. */ }

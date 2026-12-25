@@ -88,7 +88,7 @@ const widths=process.argv.slice(2).map(Number);
   assert.equal(await p.locator('#lessons a[download]').count(),11);
   assert.match(await loc('#course-title').textContent(),/Mein erster Hardtekk-Beat/);
   const practice = 'tutorial/Mein-erster-Hardtekk-Beat';
-  const links = await p.locator('.course-files a[download]').evaluateAll(items => items.map(a => a.getAttribute('href')));
+  const links = await p.locator('.course-files:visible a[download]').evaluateAll(items => items.map(a => a.getAttribute('href')));
   assert.deepEqual(links, ['.json','.pdf','.wav'].map(ext => practice + ext));
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, links[0]), 'utf8')).project.name, 'Mein erster Hardtekk-Beat');
   assert.equal(await loc('#lesson-file').getAttribute('download'), 'Mein-erster-Hardtekk-Beat-01.mp4');
