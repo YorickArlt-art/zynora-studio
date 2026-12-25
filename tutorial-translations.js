@@ -12,7 +12,33 @@ export const lessons = [
   ['WAV-Export, Backup und Design', 'WAV export, backups and design', '1:04']
 ];
 
+export const studioLessons = [
+  ['Projekt anlegen und Tempo einstellen', 'Create a project and set the tempo', '0:44'],
+  ['Die erste Kick im Step-Sequencer', 'Your first kick in the step sequencer', '0:44'],
+  ['Sounds suchen und vergleichen', 'Find and compare sounds', '0:49'],
+  ['Snare und Hi-Hat im Rack', 'Snare and hi-hat in the rack', '0:55'],
+  ['Bass in der Piano Roll', 'Bass in the piano roll', '0:55'],
+  ['Aus einem Loop wird ein Song', 'Turn a loop into a song', '0:55'],
+  ['Clips teilen und kopieren', 'Split and copy clips', '0:55'],
+  ['Live-Pads und Mikrofon', 'Live pads and microphone', '0:55'],
+  ['Mixer und Effekte', 'Mixer and effects', '0:55'],
+  ['Projekte sichern und laden', 'Save and load projects', '0:55'],
+  ['WAV und MIDI exportieren', 'Export WAV and MIDI', '0:49']
+];
+
 export const tutorialPairs = [
+  ...studioLessons,
+  ['Song Studio', 'Song Studio'],
+  ['Dein erster Song', 'Your first song'],
+  ['Tutorial auswählen', 'Choose a tutorial'],
+  ['11 Kapitel · 9:31 Min. · Deutsch · Ohne Sprecherstimme', '11 chapters · 9:31 min · German text · No narration'],
+  ['Wähle Sampler oder Song Studio. In beiden Kursen findest du je elf Videos und Übungsprojekte.', 'Choose Sampler or Song Studio. Follow 11 videos per course and try the practice projects.'],
+  ['Spiel mit dem Song aus den Videos', 'Try the song from the videos'],
+  ['Lade den Loop aus Kapitel 5 oder den fertigen Song herunter. Tippe im Song Studio auf den Songnamen und dann auf „Projektdatei öffnen“. Sichere vorher deinen Entwurf.', 'Download the loop from chapter 5 or the finished song. In Song Studio, tap the song name and choose “Projektdatei öffnen”. Save your draft first.'],
+  ['Loop aus Kapitel 5', 'Loop from chapter 5'],
+  ['Fertiger Song', 'Finished song'],
+  ['Noten und Tempo', 'Notes and tempo'],
+  ['Zum Song Studio', 'Go to Song Studio'],
   ...lessons,
   ['Video abspielen','Play video'],
   ['Deine Aufnahme','Your recording'],

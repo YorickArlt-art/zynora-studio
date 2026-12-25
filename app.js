@@ -1,10 +1,10 @@
 import {audioBridge,installAudio} from './sampler-audio.js?v=ec6f0310fb';
 import {samplerBridge,installBank} from './sampler-bank.js?v=ab000d4003';
 import {initRecording} from './recording.js?v=1';
-import {showTutorial} from './tutorial.js?v=4';
-import {createBetaAccess} from './beta-access.js?v=f1b24803a7';
+import {showTutorial} from './tutorial.js?v=studio-course1';
+import {createBetaAccess} from './beta-access.js?v=studio-course1';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
-import {translate} from './i18n.js?v=76b377f71b';
+import {translate} from './i18n.js?v=studio-course1';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
 import {config} from './config.js?v=20261107-music1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

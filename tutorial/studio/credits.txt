@@ -1,0 +1,15 @@
+Zynora Studio · Dein erster Song
+
+Die Videos zeigen „Druckwelle“ im Song Studio. Die Hörbeispiele sind
+Aufnahmen und Exporte aus dem Studio. Die Hintergrundmusik stammt aus
+der Zynora-Vorschau „Druckwelle“. Das Mikrofonbeispiel verwendet einen
+Klatscher aus der lokalen Bibliothek (Body Clap, SFZ Instruments, CC0).
+Quellen der Sounds und Hinweise zu den Rechten:
+https://www.zynora-studio.com/song-studio/NOTICE.txt
+https://www.zynora-studio.com/song-studio/sound-credits.csv
+
+Kurze Übergangs- und Klickgeräusche:
+Mixkit 1490, 2577 · Mixkit Sound Effects Free License
+https://mixkit.co/license/
+
+Schriften: DM Sans und Anton · SIL Open Font License
