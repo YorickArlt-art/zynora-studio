@@ -20,6 +20,7 @@ const root=path.resolve(__dirname,'..'),origin='https://www.zynora-studio.com';
       const hit=q=>touch?p.locator(q).tap():p.locator(q).click();
       const cell=(i,k)=>'.zr-pad[data-lane="'+i+'"][data-col="'+k+'"]';
       const row=i=>p.evaluate(i=>part().patterns[i],i);
+      await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
       await p.goto(origin+'/song-studio/');
       await hit('[data-a=rack]');
       assert.equal(await p.locator('.zr-pad').count(),96);

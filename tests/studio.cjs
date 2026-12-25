@@ -34,6 +34,7 @@ const origin='https://www.zynora-studio.com';
   });
   const click=sel=>p.locator(sel).first().click();
   const menu=()=>p.waitForSelector('#studio-menu:visible');
+  await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
   await p.goto(origin+'/#open');
   await click('#open-studio');await menu();
   await click('#choose-sampler');await p.waitForSelector('#zp-library:visible');

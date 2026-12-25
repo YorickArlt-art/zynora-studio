@@ -26,6 +26,7 @@ const origin='https://www.zynora-studio.com';
       for(const sample of values)energy+=sample*sample;
       return energy;
     });
+    await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
     await p.goto(origin+'/song-studio/');
     await p.waitForSelector('#boot',{state:'detached'});
     await p.evaluate(()=>{part().bars=1;part().patterns[0].fill(1);sync();draw()});

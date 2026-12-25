@@ -27,6 +27,7 @@ const root=path.resolve(__dirname,'..'),origin='https://www.zynora-studio.com';
     const act=(a,attrs='')=>tap('[data-a="'+a+'"]'+attrs);
     const until=test=>p.waitForFunction(test);
     const info=()=>p.evaluate(()=>[song.tracks.length,song.sections.map(s=>s.bars),tr,sec]);
+    await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
     await p.goto(origin+'/song-studio/');
     await p.waitForSelector('.step');
     await act('step','[data-i="0"]');

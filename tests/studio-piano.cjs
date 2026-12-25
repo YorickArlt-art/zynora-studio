@@ -27,6 +27,7 @@ const root=path.resolve(__dirname,'..'),origin='https://www.zynora-studio.com';
     const tap=q=>p.locator(q).tap();
     const cell=(i,n)=>'.zp-cell[data-step="'+i+'"][data-pitch="'+n+'"]';
     const bar=()=>p.evaluate(()=>[part().patterns[0].slice(0,3),part().pitches[0].slice(0,3)]);
+    await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
     await p.goto(origin+'/song-studio/');
     await tap('[data-a=piano]');
     await tap(cell(0,0));await tap(cell(2,1));

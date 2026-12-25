@@ -5,10 +5,42 @@
 <link rel="stylesheet" href="piano.css?v=014f452504">
 <link rel="stylesheet" href="performance.css?v=f12150b2f4">
 <link rel="stylesheet" href="rack.css?v=f1a12dd663">
-<script type="module" src="../live-guide.js?v=42f9b74102"></script></head>
+<link rel="stylesheet" href="release.css?v=bd6e631b48">
+<script defer src="release.js?v=bd6d9be6f6"></script></head>
 <body>
-<noscript>Bitte aktiviere JavaScript, um Song Studio zu öffnen.</noscript>
-<div id="boot" role="status">Song Studio wird geladen … <a href="../#studio">Zurück zur Auswahl</a></div>
+<div id="boot" role="status"><span>Song Studio wird geladen …</span><noscript>Bitte aktiviere JavaScript, um Song Studio zu öffnen.</noscript> <a href="../#studio">Zurück zur Auswahl</a></div>
+<div id="release" hidden role="main" aria-labelledby="release-title">
+  <div class="release-nav">
+    <a id="release-back" href="../#studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <span data-en="Studio selection">Studio-Auswahl</span>
+    </a>
+    <div class="release-brand"><img src="icon.png" alt="" width="34" height="34"><b>Zynora</b> Studio</div>
+  </div>
+  <div class="release-stage">
+    <div class="release-art" aria-hidden="true">
+      <div class="release-wave"></div>
+      <div class="release-disc">
+        <div class="release-vinyl"></div>
+        <div class="release-label"><img src="icon.png" alt=""></div>
+      </div>
+    </div>
+    <h1 id="release-title">Song <em>Studio</em></h1>
+    <p class="release-intro" data-en="Opens in">Öffnet in</p>
+    <div class="release-clock" role="timer" aria-live="off" aria-atomic="true">
+      <div><b id="release-hours">00</b><span data-en="Hours">Stunden</span></div>
+      <i aria-hidden="true"></i>
+      <div><b id="release-minutes">00</b><span data-en="Minutes">Minuten</span></div>
+      <i aria-hidden="true"></i>
+      <div><b id="release-seconds">00</b><span data-en="Seconds">Sekunden</span></div>
+    </div>
+    <div class="release-when">
+      <time datetime="2026-12-26T00:00:00+01:00"><span data-en="26 December 2026">26. Dezember 2026</span><i aria-hidden="true"></i><span data-en="00:00 CET">00:00 Uhr MEZ</span></time>
+      <p data-en="Song Studio will open automatically.">Das Song Studio öffnet sich automatisch.</p>
+    </div>
+  </div>
+</div>
+<template id="studio-template">
 <div id="app">
 <header>
 <a class="backStudio" href="../#studio" aria-label="Zurück zur Studio-Auswahl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></a>
@@ -29,7 +61,7 @@
 </div>
 <dialog id="sheet" aria-labelledby="modalHeading"></dialog><div id="msg" role="status"></div>
 <input type="file" id="file" hidden accept=".json,application/json"><input type="file" id="sample" hidden accept=".mp3,.wav,audio/mpeg,audio/wav">
-<script src="sounds.js?v=05d12a9216"></script><script src="library.js?v=3c02eefe23"></script><script src="engine.js?v=15412adf58"></script><script src="adapter.js?v=a42bcff74a"></script><script src="ui.js?v=bdbba049b7"></script><script src="actions.js?v=e20412be2a"></script>
+<script src="sounds.js?v=05d12a9216"></script><script src="library.js?v=3c02eefe23"></script><script src="engine.js?v=15412adf58"></script><script src="adapter.js?v=a42bcff74a"></script><script src="ui.js?v=bdbba049b7"></script><script src="actions.js?v=84cb71b632"></script>
 <script src="picker.js?v=d533ce3653"></script><script src="kits.js?v=9211dc3852"></script>
 <script src="timeline.js?v=7b46fa525d"></script>
 <script src="console.js?v=31fcf503ba"></script>
@@ -39,4 +71,6 @@
 <script src="midi.js?v=8862666126"></script>
 <script src="rack.js?v=d65c680f30"></script>
 <script src="projects.js?v=f97564f906"></script>
+<script type="module" src="../live-guide.js?v=42f9b74102"></script>
+</template>
 </body></html>

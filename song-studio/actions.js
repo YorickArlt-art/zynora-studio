@@ -344,7 +344,7 @@ document.addEventListener('click',e=>{
     }).catch(error);
   }else if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()
 });
-document.addEventListener('keydown',e=>{if(e.defaultPrevented||sheet.open||e.target.matches('input,textarea,select')||e.target.closest('dialog'))return;
+document.addEventListener('keydown',e=>{if(!ready||e.defaultPrevented||sheet.open||e.target.matches('input,textarea,select')||e.target.closest('dialog'))return;
   if(e.key==='Escape'&&focused){focused=false;draw(true);return}
   if(e.target.matches('.step')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     const tiles=$$('.step'),i=tiles.indexOf(e.target),cols=getComputedStyle($('.stepgrid')).gridTemplateColumns.split(' ').length;
@@ -359,7 +359,7 @@ function flushPending(){if(ready&&writing)store()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushPending()});
 window.addEventListener('pagehide',()=>{if(ready){if(browserUI.active())closeSheet();stop();flushPending();draw()}});
 // A cached draft may resolve before the sound picker and sets are loaded.
-document.addEventListener('DOMContentLoaded',async()=>{
+document.addEventListener('zynora-studio-ready',async()=>{
   try{
     let v=await restore();
     if(!v)v=JSON.parse(localStorage.getItem(fallbackKey));

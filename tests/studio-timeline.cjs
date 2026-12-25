@@ -12,10 +12,11 @@ async function exercise(browser,width,mobile) {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
-    const file=path.resolve(root,'.'+url.pathname);
+    const file=path.resolve(root,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
     if(url.origin!==origin||!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.abort();
     return route.fulfill({path:file});
   });
+  await page.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
   await page.goto(origin+'/song-studio/index.html');
   const el=sel=>page.locator(sel);
   const click=sel=>el(sel).click();
