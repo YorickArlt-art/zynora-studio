@@ -69,11 +69,7 @@ function stop() {
   for (const source of active) source.stop();
   active.clear();
 }
-function preload() {
-  if (location.hash === '#open') loadBank().catch(() => {});
-}
-window.addEventListener('hashchange', () => { stop(); preload(); });
+window.addEventListener('hashchange', stop);
 window.addEventListener('zynora-studio-open', stop);
 window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-preload();

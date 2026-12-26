@@ -36,7 +36,7 @@ for(const previous of ['new','old-default','3','custom']){
  assert.equal(await p.evaluate(()=>document.body.dataset.zsStyle),'2','Later preset choice persists after update: '+previous);
  await p.locator('#site-appearance').click();await p.locator('#zs-style-custom').check();await group(p,'Farben & Oberflächen');await color(p,'accent','#773355');await p.locator('#zs-settings-close').click();await p.reload();
  assert.equal((await state()).accent,'#773355','Later custom edits are not overwritten');
- await p.locator('#site-appearance').click();await p.locator('#zs-settings-close').click();await p.evaluate(()=>location.hash='open');await p.locator('#open-studio').click();await p.locator('#choose-sampler').waitFor({state:'visible'});
+ await p.locator('#site-appearance').click();await p.locator('#zs-settings-close').click();await p.evaluate(()=>location.hash='studio');await p.locator('#choose-sampler').waitFor({state:'visible'});
  assert.equal(await p.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--zs-accent').trim()),'#773355','Website and sampler agree');
  checks.push(previous+': violet migration preserves preset/custom choices, projects untouched');
  await c.close();

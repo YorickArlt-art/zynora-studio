@@ -41,8 +41,10 @@ const widths=process.argv.slice(2).map(Number);
     const problems=[];
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('overflow '+document.documentElement.scrollWidth+' / '+innerWidth);
     const rects=[];
-    for(const s of ['.wordmark','#menu-toggle','.locale','#site-appearance',...['home','open','tutorial','profile'].map(x=>'[data-page="'+x+'"]')]){
-     const e=document.querySelector('.header '+s);if(!e)continue;
+    const picker=document.querySelector('#studio-dialog[open]');
+    const controls=picker?['.studio-header h2','#zs-settings-opener','.studio-header .dialog-close']:['.wordmark','#menu-toggle','.locale','#site-appearance',...['home','studio','tutorial','profile'].map(x=>'[data-page="'+x+'"]')];
+    for(const s of controls){
+     const e=picker?picker.querySelector(s):document.querySelector('.header '+s);if(!e)continue;
      const b=e.getBoundingClientRect();if(!b.width||!b.height)continue;
      if(b.left< -1||b.right>innerWidth+1||b.top< -1||b.bottom>innerHeight+1)problems.push(s+' outside header');
      for(const [j,c] of rects)if(Math.min(b.right,c.right)-Math.max(b.left,c.left)>2&&Math.min(b.bottom,c.bottom)-Math.max(b.top,c.top)>2)problems.push(s+' overlaps '+j);
@@ -112,14 +114,18 @@ const widths=process.argv.slice(2).map(Number);
   await p.emulateMedia({reducedMotion:'no-preference'});
   assert.deepEqual(await stage(),['sampler-shine','light-rise','#226c63']);
   await p.emulateMedia({reducedMotion:'reduce'});
-  await nav('profile');await loc('#profile-guest').waitFor();await nav('open');await checkLayout('open');
+  await nav('profile');await loc('#profile-guest').waitFor();await nav('home');await checkLayout('kit');
   assert.equal(await p.locator('.kit-pads button').count(),8);
   assert.equal((await loc('.kit-pads button').textContent()).trim(),'Hardtekk Kick');
   const pad=loc('.kit-pads button');
   if(phone)await pad.tap();else await pad.click();
   await p.waitForFunction(()=>window.padOffsets.length>0);
   assert.deepEqual(await p.evaluate(()=>window.padOffsets),[0]);
-  await click('#open-studio');await loc('#choose-sampler:enabled').waitFor();
+  if(phone)await click('#menu-toggle');
+  await click('#main-nav [data-page="studio"]');await loc('#choose-sampler:enabled:not([aria-busy])').waitFor();
+  assert.equal(new URL(p.url()).hash,'#studio');
+  if(phone)assert.equal(await loc('#menu-toggle').getAttribute('aria-expanded'),'false');
+  await checkLayout('studio');
   await click('#choose-sampler');await loc('.zp-open').waitFor();
   await click('#zp-new');await loc('#ht-pads:visible').waitFor();
   if(phone){

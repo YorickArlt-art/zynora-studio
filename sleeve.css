@@ -217,15 +217,7 @@ body>main .inner .panel{border-color:var(--rule);box-shadow:none}
 body>main .inner .panel h2{letter-spacing:-.045em;font-weight:650;line-height:1.1}
 body>main .inner .panel p{font-size:15px;line-height:1.55}
 body>main .inner .button{gap:12px;font-size:14px}
-.inner .studio-entry:after,.inner .profile-guest:after{display:none}
-.inner .open-layout{align-items:start;gap:clamp(26px,4vw,60px);margin-top:32px}
-.inner .studio-entry{position:relative;top:auto;margin:0;padding:clamp(24px,3vw,40px)}
-.inner .studio-entry h2{margin:0 0 20px;font-size:36px}
-.inner .studio-entry .beta-version{position:absolute;top:24px;right:24px;margin:0}
-.inner .studio-entry #open-studio{width:100%;font-size:16px;margin-block:24px 12px}
-.inner .studio-entry #open-studio:after{content:"→";font-size:20px;line-height:1}
-.inner .studio-entry #studio-unavailable{font-size:14px;background:none;border:0;padding:0;color:var(--secondary)}
-.open-tutorial-link{display:inline-flex;min-height:44px;align-items:center;font-weight:650;margin-top:8px}
+.inner .profile-guest:after{display:none}
 .inner .product-preview,.inner .sampler-preview{border-color:var(--rule)}
 body[data-zs-style]>main .community-page .panel.community-card{background:none!important;border:0;border-top:1px solid var(--rule);border-radius:0;padding:20px 14px 20px 0}
 .community-page .community-grid{gap:clamp(20px,3vw,48px)}
@@ -248,12 +240,8 @@ body[data-warm-sand] .course .lesson-actions a{background:var(--type);color:var(
   #style-update .style-demo-transport i{padding-inline:7px}
 }
 @media(max-width:900px){
-  .inner .open-layout{grid-template-columns:1fr}
-  .inner .studio-entry{grid-row:1}
 }
 @media(max-width:760px){
-  .inner .studio-entry h2{font-size:28px}
-  .inner .studio-entry .beta-version{top:22px;right:16px}
   .community-page .community-card .card-heading-row{margin-bottom:10px}
   .inner .product-showcase .muted{font-size:13px}
 }
@@ -299,9 +287,24 @@ body[data-warm-sand] .lesson-list a{color:var(--type)}
 .cue-points button small{color:var(--secondary);font:11px var(--mono)}
 .cue-points button[aria-pressed=true]{box-shadow:inset 0 -3px var(--signal)}
 .cue-points button:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--signal) 9%,transparent)}
-.kit-demo{padding-block:18px;border-top:2px solid currentColor}
+.kit-demo{display:grid;grid-template-columns:1fr 1.5fr;gap:6%;align-items:center;padding-block:clamp(28px,5vw,68px);border-top:1px solid var(--rule)}
+.kit-demo .solid-link{margin-top:20px;gap:12px;border-radius:7px;background:var(--signal);color:var(--zs-on-accent)}
+.kit-demo .kit-pads{margin:0}
+.kit-demo .kit-pads button{aspect-ratio:auto;min-height:clamp(90px,9vw,120px)}
+@media(max-width:850px){.kit-demo{grid-template-columns:1fr;gap:20px}}
+#studio-dialog #studio-menu:has(#choose-sampler[aria-busy]) #studio-menu-status::before{background:currentColor}
+#studio-dialog[data-entering-sampler] #studio-choices{display:grid;place-items:center;min-height:44px;min-width:40px;padding:0;background:none;color:inherit;border:0}
+#studio-dialog #studio-menu #studio-retry:not([hidden]){display:flex;margin:14px auto}
+#studio-dialog[data-entering-sampler] #studio-menu:not([hidden]) .studio-menu-grid,
+#studio-dialog[data-entering-sampler] #studio-menu-title{display:none!important}
+#studio-dialog[data-entering-sampler] #studio-menu-status{margin:25vh auto 0;justify-content:center;text-align:center}
+#studio-dialog[data-entering-sampler] #studio-menu:has(#choose-sampler[aria-busy]) #studio-menu-status::before{width:18px;height:18px;background:none;border:2px solid currentColor;border-right-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+  #studio-dialog[data-entering-sampler] #studio-menu-status::before{animation:kit-spin .8s linear infinite}
+}
+@keyframes kit-spin{to{transform:rotate(1turn)}}
 .kit-demo h2{font-size:clamp(27px,2.4vw,36px);line-height:1.1;letter-spacing:-.045em}
-.kit-demo p,.inner .preset-help p{font-size:16px;line-height:1.45;color:var(--secondary);margin-top:10px}
+.kit-demo p{font-size:16px;line-height:1.45;color:var(--secondary);margin-top:10px}
 .kit-pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 12px}
 .kit-pads button{
   display:flex;flex-direction:column;justify-content:space-between;align-items:start;
@@ -321,9 +324,6 @@ body[data-warm-sand] .lesson-list a{color:var(--type)}
   .cue-points{width:95%}
   .cue-points button{font-size:13px;gap:5px}
 }
-@media(max-width:900px){
-  .inner .open-layout .studio-entry{order:-1}
-}
 @media(max-width:760px){
   #intro.hero{padding:24px 0 30px!important;gap:36px!important}
   #intro h1,#intro h1 span{font-size:min(19.2vw,103px)!important}
@@ -339,30 +339,12 @@ body[data-warm-sand] .lesson-list a{color:var(--type)}
   .kit-pads button{aspect-ratio:1.8}
   .cue-points button{font-size:12px}
 }
-body>main .inner[data-view=open] h1,body>main .inner[data-view=open] h1 span{
-  font:400 clamp(50px,6.1vw,88px)/1.04 Anton,Impact,sans-serif;
-  text-transform:uppercase;letter-spacing:-.02em;
-}
-body>main .inner[data-view=open] h1 span{
-  display:inline-block;color:var(--signal);transform:skewX(-9deg)
-}
-.inner .studio-entry #open-studio{border-radius:7px}
-@media(max-width:760px){
-  body>main .inner[data-view=open]{padding-top:24px}
-  .inner[data-view=open] .open-layout{margin-top:22px}
-  .inner .studio-entry #open-studio{margin-block:12px 4px}
-  .inner .studio-entry{padding:18px 20px}
-  .inner .studio-entry .beta-version{top:18px}
-  .inner .studio-entry .launch-notice{margin:8px 0}
-  .inner .studio-entry .open-tutorial-link{margin-top:0}
-}
-
 /* The same Z and waveform as the standalone studio icon. */
 .z-studio-mark{display:inline-block;width:40px;height:40px;border-radius:11px;background:#160f1d url(song-studio/icon.png) center/134% no-repeat;flex:none}
 .wordmark{gap:9px}
 /* The public stage follows the selected palette without changing saved editor colors. */
 html[data-z-black],body[data-z-black]{background:#000;--paper:#000}
-body[data-zs-style] :is(#intro,.studio-entry,#studio-menu){
+body[data-zs-style] :is(#intro,.kit-demo,#studio-menu){
   --zs-accent:var(--zs-stage-button);--zs-on-accent:var(--zs-stage-button-ink);
   --signal:var(--zs-accent);--accent:var(--zs-accent);
 }

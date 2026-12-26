@@ -2,9 +2,9 @@ import {audioBridge,installAudio} from './sampler-audio.js?v=ec6f0310fb';
 import {samplerBridge,installBank} from './sampler-bank.js?v=ab000d4003';
 import {initRecording} from './recording.js?v=1';
 import {showTutorial} from './tutorial.js?v=multi1';
-import {createBetaAccess} from './beta-access.js?v=multi1';
+import {createBetaAccess} from './beta-access.js?v=nav1';
 import {discordAuthorization} from './discord-auth.js?v=20261107-music1';
-import {translate} from './i18n.js?v=multi1';
+import {translate} from './i18n.js?v=nav1';
 import {requestNecessaryStorage} from './storage-notice.js?v=20261107-music1';
 import {config} from './config.js?v=20261107-music1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -31,7 +31,7 @@ $('#home-style-chip').onclick=event=>{
 // The separately deployed sampler still assigns a legacy lock notice on this element.
 // Keep normal link navigation, including open-in-new-tab, for the standalone beta.
 $('#choose-songstudio').addEventListener('click',event=>event.stopImmediatePropagation(),true);
-$('#choose-tutorial').onclick=()=>{if(studio.open)closeDialog(studio);location.hash='tutorial';};
+$('#choose-tutorial').onclick=()=>{location.hash='tutorial';};
 $('#menu-toggle').onclick=()=>{const expanded=$('.menu-shell').classList.toggle('expanded');$('#menu-toggle').setAttribute('aria-expanded',String(expanded));};
 // The compact menu is only used below the desktop breakpoint.
 const desktopNavigation=matchMedia('(min-width:1024px)');
@@ -46,17 +46,23 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let pageAnimations=[];
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');revealObserver.unobserve(entry.target);}}),{threshold:.08});
 function observeContent(view){if(reduceMotion.matches)return;view.querySelectorAll('.feature,.journey,.future,.legal>h2,.data-processing>h2').forEach((element,index)=>{element.classList.add('reveal','pending');element.style.transitionDelay=Math.min(index%3*65,130)+'ms';revealObserver.observe(element);});}
-function route(){const hash=location.hash.slice(1)||'home';const dataLink=['privacy','verarbeitung-von-daten','provider-details'].includes(hash);if(hash==='style-update'){
+let displayedHash;
+function route(){
+ if(appRoute())return;
+ const hash=location.hash.slice(1)||'home';
+ if(hash===displayedHash)return;
+ displayedHash=hash;
+ const dataLink=['privacy','verarbeitung-von-daten','provider-details'].includes(hash);if(hash==='style-update'){
   if($('[data-view="home"]').hidden){history.replaceState(null,'','#home');route();}
   requestAnimationFrame(()=>$('#style-update').scrollIntoView({block:'start'}));
   return;
 }
 const retired=['music','download'].includes(hash)||hash.startsWith('artist/');
 if(retired)history.replaceState(null,'','#tutorial');
-const page=hash==='studio'?'open':dataLink?'impressum':retired||hash.startsWith('tutorial/')?'tutorial':hash;
+const page=dataLink?'impressum':retired||hash.startsWith('tutorial/')?'tutorial':hash;
 showTutorial(page==='tutorial');
-const view=$$('main > [data-view]').find(v=>v.dataset.view===page);if(!view)return;pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];$$('main > [data-view]').forEach(v=>v.hidden=v!==view);$$('[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page){a.setAttribute('aria-current','page');$('#active-page').textContent=a.querySelector('span').textContent;}else a.removeAttribute('aria-current');});$('.menu-shell').classList.remove('expanded');$('#menu-toggle').setAttribute('aria-expanded','false');document.title=`${translate({home:'Aus Ideen wird Sound.',open:'Zynora Studio öffnen',tutorial:'Tutorial',profile:'Mein Profil',support:'Support',applications:'Bewerbungen',impressum:'Impressum & Verarbeitung von Daten'}[page])} — ZYNORA Studio`;if(!reduceMotion.matches&&!dataLink){const targets=page==='home'?$$('.intro-text,#record-preview'):Array.from(view.children).slice(0,5);targets.forEach((target,index)=>{pageAnimations.push(target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:index*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});}observeContent(view);if(dataLink){requestAnimationFrame(()=>$(hash==='provider-details'?'#provider-details':'#verarbeitung-von-daten').scrollIntoView({behavior:'instant',block:'start'}));}else window.scrollTo({top:0,behavior:'instant'});}
-window.addEventListener('hashchange',route);route();
+const view=$$('main > [data-view]').find(v=>v.dataset.view===page);if(!view)return;pageAnimations.forEach(animation=>animation.cancel());pageAnimations=[];$$('main > [data-view]').forEach(v=>v.hidden=v!==view);$$('[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page){a.setAttribute('aria-current','page');$('#active-page').textContent=a.querySelector('span').textContent;}else a.removeAttribute('aria-current');});$('.menu-shell').classList.remove('expanded');$('#menu-toggle').setAttribute('aria-expanded','false');document.title=`${translate({home:'Aus Ideen wird Sound.',tutorial:'Tutorial',profile:'Mein Profil',support:'Support',applications:'Bewerbungen',impressum:'Impressum & Verarbeitung von Daten'}[page])} — ZYNORA Studio`;if(!reduceMotion.matches&&!dataLink){const targets=page==='home'?$$('.intro-text,#record-preview'):Array.from(view.children).slice(0,5);targets.forEach((target,index)=>{pageAnimations.push(target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,delay:index*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});}observeContent(view);if(dataLink){requestAnimationFrame(()=>$(hash==='provider-details'?'#provider-details':'#verarbeitung-von-daten').scrollIntoView({behavior:'instant',block:'start'}));}else window.scrollTo({top:0,behavior:'instant'});}
+window.addEventListener('hashchange',route);
 async function loadProfile(){if(!client||!user)return;const {data,error}=await client.from('nx_profiles').select('id,username,display_name,avatar_path').eq('id',user.id).maybeSingle();if(error)throw error;profile=data;if(!profile){const name=(user.user_metadata?.username||user.user_metadata?.preferred_username||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24);$('#profile-username').value=name;$('#profile-display').value=(user.user_metadata?.display_name||user.user_metadata?.full_name||name).slice(0,60);}else{$('#profile-username').value=profile.username;$('#profile-display').value=profile.display_name;$('#profile-greeting').dataset.userContent='true';$('#profile-greeting').textContent=profile.display_name||profile.username;}}
 async function updateSession(next){if(user?.id!==next?.user?.id)betaAccess.reset();deletion=null;$('#account-deletion').hidden=true;user=next?.user||null;window.dispatchEvent(new CustomEvent('zynora-auth-change'));if(user)$('#profile-greeting').dataset.userContent='true';else delete $('#profile-greeting').dataset.userContent;profile=null;$('#profile-guest').hidden=!!user;$('#profile-form').hidden=!user;$('#profile-greeting').textContent=user?(user.user_metadata?.username||'kreativer Kopf.'):'kreativer Kopf.';$('#profile-email').textContent=user?.email||'';$$('[data-access-note]').forEach(e=>e.hidden=!!user);if(!user){$('#profile-username').value='';$('#profile-display').value='';return;}try{await betaAccess.refresh();await refreshDeletion();if(!deletion)await loadProfile();}catch(e){message($('#profile-status'),humanError(e),true);}}
 async function ensureAccess(action){try{if(!client){toast('Kontoverbindung noch nicht verfügbar. Bitte lade die Seite erneut.');return false;}const {data,error}=await client.auth.getUser();if(error||!data.user){pendingAction=action;openAuth();return false;}if(!data.user.email_confirmed_at){toast('Bitte bestätige zuerst deine E-Mail-Adresse.');return false;}user=data.user;if(!profile){await loadProfile();if(!profile){pendingAction=action;location.hash='profile';message($('#profile-status'),'Wähle zuerst deinen einmaligen Benutzernamen und speichere dein Profil.');return false;}}return true;}catch(error){toast(humanError(error));return false;}}
@@ -83,21 +89,63 @@ async function openSiteAppearance(){
 }
 window.addEventListener('zynora-open-site-appearance',openSiteAppearance);
 queueMicrotask(openSiteAppearance);
-const betaAccess=createBetaAccess({getClient:()=>client,getUser:()=>user,onDenied:()=>{studioModule?.stop();if(studio.open&&$('#studio-menu').hidden)closeDialog(studio);}});
-// The chooser owns its URL. Keep the dialog in the browser's normal top layer.
-// Fullscreen is only requested by the explicit fullscreen control.
-const menu=$('#studio-menu'), samplerChoice=$('#choose-sampler');
-let openVersion=0;
+const betaAccess=createBetaAccess({onDenied:()=>{
+ studioModule?.stop();
+ if(studio.open&&menu.hidden)closeDialog(studio);
+}});
+
+// The picker fills the browser viewport. Only the player's explicit control
+// requests native fullscreen, which changes Android's handling of Back.
+const menu=$('#studio-menu'), samplerChoice=$('#choose-sampler'), workspace=$('#sampler-workspace');
+const menuStatus=$('#studio-menu-status'), retry=$('#studio-retry');
+let openVersion=0, samplerReady=false;
+
+function pushPicker(){
+ history.pushState({studioDepth:1},'','#studio');
+}
+function pushSampler(){
+ history.pushState({studioDepth:2},'','#sampler');
+}
+function appRoute(){
+ return ['#studio','#sampler','#open'].includes(location.hash);
+}
+// Give direct links and pre-redesign bookmarks the same parents as a tap
+// from Home. Restoring an existing entry never creates a second picker.
+function normalizeStudio(){
+ if(!appRoute()||history.state?.studioDepth)return;
+ const direct=location.hash==='#sampler'||history.state?.sampler;
+ history.replaceState(null,'','#home');
+ pushPicker();
+ if(direct)pushSampler();
+}
+for(const link of $$('main a[href="#studio"], #main-nav a[href="#studio"], main a[href="#sampler"], main a[href="song-studio/"]')){
+ link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  // A direct Song Studio shortcut leaves this document. Keep the picker as
+  // its parent for both browser Back and the arrow in the project library.
+  pushPicker();
+  if(link.getAttribute('href')==='song-studio/')return;
+  event.preventDefault();
+  if(link.hash==='#sampler')pushSampler();
+  syncStudio();
+ });
+}
+
 async function startStudio(){
- if(studio.open)return;
  const version=++openVersion;
- menu.hidden=false;$('#sampler-workspace').hidden=true;$('#songstudio-development').hidden=true;
- samplerChoice.disabled=true;
- $('#studio-menu-status').textContent=translate('Loading sounds and saved projects …');
- studio.showModal();studio.scrollTop=0;
- window.dispatchEvent(new CustomEvent('zynora-studio-open'));
- document.body.classList.add('modal-open');
- const current=()=>version===openVersion&&studio.open;
+ samplerReady=false;
+ menu.hidden=false;workspace.hidden=true;$('#songstudio-development').hidden=true;
+ samplerChoice.disabled=false;
+ samplerChoice.setAttribute('aria-busy','true');
+ retry.hidden=true;
+ menuStatus.textContent=translate('Loading sounds and saved projects …');
+ if(!studio.open){
+  studio.showModal();
+  window.dispatchEvent(new CustomEvent('zynora-studio-open'));
+  document.body.classList.add('modal-open');
+ }
+ studio.scrollTop=0;
+ const current=()=>version===openVersion&&studio.open&&appRoute();
  try{
   if(!user&&client){
    const {data,error}=await client.auth.getSession();
@@ -106,52 +154,100 @@ async function startStudio(){
   if(!current())return;
   const identity=user?.id||getGuestStudioIdentity();
   await ensureStudioModule();
-  if(!current()||(user?.id||identity)!==identity)return;
+  if(!current())return;
+  if(user?.id&&user.id!==identity)return startStudio();
   await studioModule.open(identity);
-  if(current())$('#studio-menu-status').textContent=translate('Sampler ready.');
+  if(!current())return;
+  samplerReady=true;
+  samplerChoice.removeAttribute('aria-busy');
+  menuStatus.textContent=translate('Sampler ready.');
+  syncStudio();
  }catch(error){
   if(current()){
+   studio.removeAttribute('data-entering-sampler');
+   samplerChoice.removeAttribute('aria-busy');
    samplerChoice.disabled=true;
-   $('#studio-menu-status').textContent=translate('Sampler unavailable. Reopen the studio to retry.');
+   menuStatus.textContent=translate('Could not load the sampler.');
+   retry.hidden=false;
   }
  }
 }
+retry.onclick=()=>{studio.toggleAttribute('data-entering-sampler',location.hash==='#sampler');startStudio()};
+
+// The separately loaded sampler owns project loading and saving. Record a
+// project only once the editor is actually visible, never on a failed tap.
+const projectEntry=new MutationObserver(()=>{
+ if(workspace.hidden||!studio.open||location.hash!=='#sampler'||!samplerReady)return;
+ const id=studioModule?.samplerAPI.session?.id;
+ if(!id||history.state?.samplerProject===id)return;
+ const entry={studioDepth:3,samplerProject:id};
+ if(history.state?.samplerProject)history.replaceState(entry,'');
+ else history.pushState(entry,'');
+});
+projectEntry.observe(workspace,{attributes:true,attributeFilter:['hidden']});
+function restoreProject(){
+ const id=history.state?.samplerProject;
+ if(!id||!studio.open||location.hash!=='#sampler'||!$('#zp-library:not([hidden])'))return;
+ const button=$$('#zp-grid [data-project-id]').find(b=>b.dataset.projectId===id);
+ if(button)button.click();
+ else history.back(); // e.g. a project removed in a different tab
+}
+window.addEventListener('zynora-sampler-ready',()=>{
+ // Switching projects or loading a preset inside the editor changes the
+ // active ID without hiding the workspace. Keep Forward and reload in sync.
+ const projects=$('#ht-projects'), library=$('#zp-library');
+ if(projects)projectEntry.observe(projects,{childList:true});
+ if(library)new MutationObserver(restoreProject).observe(library,{attributes:true,attributeFilter:['hidden']});
+});
 function syncStudio(){
- if(location.hash!=='#studio'){
+ if(!appRoute()){
   if(studio.open)closeDialog(studio);
   return;
  }
- if(!studio.open)startStudio();
- else if(menu.hidden){
-  studioModule?.samplerAPI.showMenu();
-  samplerChoice.focus({preventScroll:true});
- }
+ normalizeStudio();
+ const sampler=location.hash==='#sampler';
+ studio.toggleAttribute('data-entering-sampler',sampler&&(!studio.open||(!samplerReady&&retry.hidden)));
+ if(!studio.open){startStudio();return;}
+ if(!samplerReady)return;
+ if(!sampler){
+  if(menu.hidden){
+   studioModule.samplerAPI.showMenu();
+   samplerChoice.focus({preventScroll:true});
+  }
+ }else if(!menu.hidden)samplerChoice.click();
+ else if(!workspace.hidden&&!history.state?.samplerProject)$('#zp-editor-back').onclick();
+ else restoreProject();
 }
 window.addEventListener('popstate',syncStudio);
 window.addEventListener('hashchange',syncStudio);
 window.addEventListener('pageshow',e=>{if(e.persisted)syncStudio()});
-samplerChoice.addEventListener('click',()=>{
- if(!samplerChoice.disabled && !history.state?.sampler)
-  history.pushState({sampler:true},'','#studio');
+samplerChoice.addEventListener('click',event=>{
+ if(location.hash==='#studio')pushSampler();
+ if(!samplerReady){
+  // Remember taps while the module downloads. Only launch if the user
+  // is still on the Sampler route when it finishes.
+  event.stopImmediatePropagation();
+  syncStudio();
+ }
 },true);
-function backToChoices(){
- if(history.state?.sampler)history.back();
- else syncStudio();
-}
+studio.addEventListener('click',event=>{
+ if(location.hash!=='#sampler')return;
+ const target=event.target.closest('#zp-editor-back,#ht-menu,#zp-load-back,#studio-choices');
+ if(!target)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ history.back();
+},true);
 studio.addEventListener('cancel',e=>{
- if(menu.hidden){e.preventDefault();backToChoices()}
+ e.preventDefault();
+ history.back();
 });
-$('#studio-choices').onclick=backToChoices;
-$('#open-studio').onclick=()=>{
- if(location.hash!=='#studio')history.pushState(null,'','#studio');
- startStudio();
-};
 studio.addEventListener('close',()=>{
  if(studio.open)return;
  ++openVersion;
- if(location.hash==='#studio')history.replaceState(null,'','#open');
+ samplerReady=false;
  studioModule?.stop();studioModule?.flush().catch(()=>{});
  if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
+ if(appRoute()&&history.state?.studioDepth)history.go(-history.state.studioDepth);
 });
 function getGuestStudioIdentity(){
  try{
@@ -203,6 +299,7 @@ function finishDiscordSignIn(){try{if(sessionStorage.getItem('zynora-oauth-pendi
 async function init(){try{if(!globalThis.supabase?.createClient)throw Error('Die Kontobibliothek konnte nicht geladen werden.');client=globalThis.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{await updateSession(session);if(event==='SIGNED_IN')finishDiscordSignIn();if(event==='SIGNED_OUT'){studioModule?.stop();if(studio.open)closeDialog(studio);}},0);});const {data,error}=await client.auth.getSession();if(error)throw error;await updateSession(data.session);finishDiscordSignIn();if(oauthFailed){try{sessionStorage.removeItem('zynora-oauth-pending');}catch{}history.replaceState(null,'',location.pathname+'#profile');route();await openAuth('login');message($('#auth-status'),'Die Discord-Anmeldung wurde abgebrochen oder ist fehlgeschlagen. Bitte versuche es erneut oder melde dich per E-Mail an.',true);}}catch(error){message($('#profile-status'),humanError(error),true);toast('Kontoverbindung derzeit nicht verfügbar.');}}
 $('#studio-fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('Dein Browser unterstützt hier keinen Vollbildmodus.'));else toast('Dein Browser unterstützt hier keinen Vollbildmodus.');};
 init();
+route();
 syncStudio();
 
 initRecording({getUser:()=>user,requestLogin:()=>openAuth('login')});

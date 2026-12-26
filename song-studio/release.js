@@ -12,14 +12,22 @@
     release.querySelectorAll('[data-en]').forEach(label => label.textContent = label.dataset.en);
   }
 
-  document.getElementById('release-back').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  // The countdown and project list have the same parent. A real Back
+  // preserves both the picker's history and the page that opened it.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('#release-back, #song-projects [data-project-action="back"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     const nav = window.navigation;
     const previous = nav?.entries?.()[nav.currentEntry.index-1]?.url;
-    const chooser = event.currentTarget.href;
-    if (previous === chooser) history.back();
-    else location.replace(chooser);
+    const parent = new URL(link.href);
+    // Older mobile browsers omit the Navigation API and referrers omit hashes.
+    const from = previous || (!nav && history.length > 1 && document.referrer);
+    const prior = from && new URL(from);
+    if (prior && prior.origin === parent.origin && prior.pathname === parent.pathname &&
+        (!previous || prior.hash === parent.hash)) history.back();
+    else location.replace(link.href);
   });
 
   // Keep the editor, keyboard handlers and stored songs untouched until launch.

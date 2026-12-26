@@ -60,7 +60,7 @@ async function tab(browser,{touch=false,reduce=false,serverTime=null}={}){
     await p.clock.setFixedTime(new Date(launch+60_000));
     await p.goto(origin+'/#studio');
     // Check the picker after the sampler bundle has inserted its own toolbar and styles.
-    await p.locator('#choose-sampler:enabled').waitFor();
+    await p.locator('#choose-sampler:enabled:not([aria-busy])').waitFor();
     await p.evaluate(()=>document.fonts.ready);
     for(const [width,height] of [[320,568],[390,665],[568,320],[844,390],[768,1024],[1440,900]]){
       await p.setViewportSize({width,height});

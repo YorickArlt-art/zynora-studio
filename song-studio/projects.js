@@ -221,15 +221,6 @@ window.ZProjects=(()=>{
     if(!button||opening)return;
     const {projectAction,id}=button.dataset;
     switch(projectAction){
-    case 'back':{
-      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
-      event.preventDefault();
-      const nav=window.navigation;
-      const prior=nav?.entries?.()[nav.currentEntry.index-1]?.url;
-      if(prior&&new URL(prior).origin===location.origin&&new URL(prior).hash==='#studio')history.back();
-      else location.replace(button.href);
-      break;
-    }
     case 'import':fileOpen('file');break;
     case 'new':{
       const slot=button.dataset.slot;
