@@ -90,7 +90,7 @@
   overflow:hidden;
 }
 .sn-title {display:flex;align-items:center;gap:9px;letter-spacing:-.04em;font-size:clamp(18px,1.8vw,25px);font-weight:710}
-.sn-title .z-studio-mark {width:1.35em;height:1.35em;border-radius:6px}
+.sn-title img {width:clamp(54px,5vw,76px);height:auto;aspect-ratio:1;border-radius:10px;margin-right:4px}
 .sn-title small {font:600 13px var(--mono);letter-spacing:0;color:#dac4ff;margin-left:auto}
 .sn-timeline {--labels:clamp(66px,6.2vw,86px);position:relative;margin-top:14px}
 .sn-parts,.sn-lane {

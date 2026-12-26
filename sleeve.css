@@ -72,7 +72,8 @@ html[lang=de] #mast .locale span:before{content:"DE"}
 .learn-link:hover{background:var(--zs-raised)}
 #record-preview{width:100%;min-width:0;position:relative;color:var(--type);--accent:var(--signal)}
 .sleeve{width:95%;position:relative;aspect-ratio:1.43;margin-left:2%;isolation:isolate}
-.sleeve img{width:70%;height:auto;position:relative;transform:rotate(-6deg);box-shadow:0 1px 2px #24110675,0 6px 9px -5px #2610004f,1px 19px 24px -11px #44200643,1px 30px 54px -21px #3c26072e;outline:1px solid #34100020;outline-offset:-1px}
+/* The sleeve is decorative artwork for the player. */
+.sleeve-art{display:block;width:70%;aspect-ratio:1;background:url(assets/druckwelle.webp) center/cover no-repeat;position:relative;transform:rotate(-6deg);box-shadow:0 1px 2px #24110675,0 6px 9px -5px #2610004f,1px 19px 24px -11px #44200643,1px 30px 54px -21px #3c26072e;outline:1px solid #34100020;outline-offset:-1px}
 .disc{position:absolute;width:68%;aspect-ratio:1;top:0;right:0;transform:rotate(8deg);border-radius:50%;box-shadow:1px 2px 3px #0006,3px 15px 20px -9px #24100760;transition:translate .65s cubic-bezier(.19,1,.22,1)}
 #preview-vinyl{border-radius:50%;height:100%;background:
   radial-gradient(circle,transparent 0 34%,#0009 34.3%,transparent 34.9% 36.5%,#0008 36.8%,transparent 37.3% 45%,#0007 45.4%,transparent 46% 55%,#0007 55.4%,transparent 56% 66.8%,#111 67%,#1e1e1e 69%,#080808 70%),
@@ -445,8 +446,8 @@ body[data-zs-style] #intro h1 span{color:var(--zs-stage-ink)}
 }
 #record-preview .label-art{background:#170f21}
 .label-art .z-studio-mark{width:78%;height:auto;aspect-ratio:1;border-radius:50%}
-.sleeve>img{filter:url(#sleeve-tone)}
-body[data-z-violet] .sleeve>img{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
+.sleeve-art{filter:url(#sleeve-tone)}
+body[data-z-violet] .sleeve-art{filter:hue-rotate(248deg) saturate(.72) brightness(1.13)}
 @media(max-width:760px){.wordmark .z-studio-mark{width:35px;height:35px;border-radius:9px}}
 @media(max-width:360px){#mast .wordmark{font-size:17px;gap:6px}#mast .wordmark .z-studio-mark{width:30px;height:30px}}
 .sleeve::after{content:"";position:absolute;left:36.4%;top:63.2%;width:16.5%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);border-radius:50%;background:#160f1d url(song-studio/icon.png) center/127% no-repeat;pointer-events:none}

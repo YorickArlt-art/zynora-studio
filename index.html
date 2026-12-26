@@ -1,9 +1,39 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="Make Hardtekk in your browser with Zynora Studio. Try the 175 BPM set, play 16 pads, program a drop and export your track as WAV."><title>ZYNORA Studio — Hardtekk sampler in your browser</title><link rel="icon" href="song-studio/icon.png" type="image/png"><link rel="stylesheet" href="style.css?v=20261108-music-limit3"><link rel="stylesheet" href="tutorial.css?v=studio-course1"><link rel="stylesheet" href="layout-fixes.css?v=20261108-header-bar3"><link rel="stylesheet" href="release-1.2.css?v=20261116-2"><link rel="stylesheet" href="desktop-layout.css?v=20261116-desktop1"><link rel="stylesheet" href="style-update.css?v=20261125-custom1"><link rel="stylesheet" href="site-appearance.css?v=20261125-site2"><script src="theme-state.js?v=3a8f12d85c"></script><script defer src="site-appearance.js?v=20261125-site1"></script><link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="Make Hardtekk in your browser with Zynora Studio. Try the 175 BPM set, play 16 pads, program a drop and export your track as WAV."><title>ZYNORA Studio — Hardtekk sampler in your browser</title>
+<link rel="canonical" href="https://www.zynora-studio.com/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zynora Studio">
+<meta property="og:url" content="https://www.zynora-studio.com/">
+<meta property="og:title" content="Zynora Studio — Hardtekk Sampler &amp; Song Studio">
+<meta property="og:description" content="Make Hardtekk beats, arrange tracks and export your mix in the browser.">
+<meta property="og:image" content="https://www.zynora-studio.com/assets/zynora-song-studio.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="Zynora Song Studio on a phone with six colorful tracks for drums, bass, lead and effects.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zynora-studio.com/assets/zynora-song-studio.jpg">
+<meta name="twitter:image:alt" content="Zynora Song Studio on a phone with six colorful tracks for drums, bass, lead and effects.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://www.zynora-studio.com/",
+  "name": "Zynora Studio",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.zynora-studio.com/assets/zynora-song-studio.jpg",
+    "width": 1254,
+    "height": 1254
+  }
+}
+</script>
+<link rel="icon" href="song-studio/icon.png" type="image/png"><link rel="stylesheet" href="style.css?v=20261108-music-limit3"><link rel="stylesheet" href="tutorial.css?v=studio-course1"><link rel="stylesheet" href="layout-fixes.css?v=20261108-header-bar3"><link rel="stylesheet" href="release-1.2.css?v=20261116-2"><link rel="stylesheet" href="desktop-layout.css?v=20261116-desktop1"><link rel="stylesheet" href="style-update.css?v=20261125-custom1"><link rel="stylesheet" href="site-appearance.css?v=20261125-site2"><script src="theme-state.js?v=3a8f12d85c"></script><script defer src="site-appearance.js?v=20261125-site1"></script><link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anton-display.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="sleeve.css?v=b36f52370a">
-<link rel="stylesheet" href="studio-news.css?v=1">
+<link rel="stylesheet" href="sleeve.css?v=studio-image1">
+<link rel="stylesheet" href="studio-news.css?v=studio-image1">
 <script type="module" src="studio-news.js?v=2"></script>
 <script type="module" src="kit-preview.js?v=b136a0b3f4"></script>
 <script type="module" src="sandbeat.js?v=a3cf45162e"></script><link rel="stylesheet" href="sampler-bank.css?v=adc7400523"><link rel="stylesheet" href="live-guide.css?v=c70335b3aa"><script type="module" src="live-guide.js?v=42f9b74102"></script></head>
@@ -59,7 +89,7 @@
   <div id="record-preview">
     <div class="sleeve" aria-hidden="true">
       <div class="disc"><div id="preview-vinyl"><div class="label-art"><span class="z-studio-mark" aria-hidden="true"></span><b>ZS—175</b></div></div></div>
-      <img src="assets/druckwelle.webp" width="480" height="480" alt="" fetchpriority="high">
+      <span class="sleeve-art"></span>
     </div>
     <div class="audition">
       <button type="button" id="preview-toggle" aria-label="Play Druckwelle">
@@ -94,7 +124,10 @@
     <p data-news="intro">Start fresh or bring in a bar from the sampler. Arrange up to twelve tracks from the intro to the last kick.</p>
   </div>
   <div class="sn-preview" aria-hidden="true">
-    <div class="sn-title"><span class="z-studio-mark"></span>Druckwelle <small>175 BPM</small></div>
+    <div class="sn-title">
+      <img src="assets/zynora-song-studio.jpg" width="1254" height="1254" alt="Zynora Song Studio on a phone with six colorful tracks for drums, bass, lead and effects." decoding="async" fetchpriority="low">
+      Hardtekk <small>175 BPM</small>
+    </div>
     <div class="sn-timeline">
       <div class="sn-parts"><span>Intro</span><span data-news="build">Build-up</span><span>Drop</span><span>Finale</span></div>
     </div>
