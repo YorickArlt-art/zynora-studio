@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" fill="none">
+  <defs>
+    <linearGradient id="frame" x2=".28" y2="1">
+      <stop stop-color="#b5abe7"/><stop offset=".24" stop-color="#605990"/><stop offset="1" stop-color="#201e35"/>
+    </linearGradient>
+    <linearGradient id="base" x2=".8" y2=".6">
+      <stop stop-color="#373150"/><stop offset="1" stop-color="#171625"/>
+    </linearGradient>
+    <pattern id="grid" width="72" height="50" patternUnits="userSpaceOnUse" x="17" y="39">
+      <path d="M.5 0v50h72" stroke="#8475a9" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M36 0v50" stroke="#948ed4" stroke-opacity=".2"/>
+    </pattern>
+    <pattern id="ruler" width="72" height="12" patternUnits="userSpaceOnUse" x="17" y="27">
+      <path d="M1 0v12m18-6v6m18-6v6m18-6v6" stroke="#ada9cf" stroke-width="2"/>
+    </pattern>
+    <path id="kick" d="M0 0v30M4 2v26M8 5v20M12 9v12m4-10v8m4-6v4m4-3v2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    <g id="drums"><use href="#kick"/><use href="#kick" x="34"/><use href="#kick" x="68"/><use href="#kick" x="102"/></g>
+    <g id="wave" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+      <path d="M0 13v4M4 10v10M8 11v8M12 6v18M16 8v14M20 2v26M24 7v16M28 0v30M32 6v18M36 9v12M40 11v8M44 4v22M48 6v18M52 10v10M56 13v4M60 11v8M64 9v12M68 12v6M72 12v6M76 10v10M80 5v20M84 9v12M88 4v22M92 2v26M96 7v16M100 8v14M104 10v10M108 12v6M112 9v12M116 11v8M120 12v6M124 14v2"/>
+    </g>
+    <g id="notes" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+      <path d="M0 25h18m8-11h8m7-8h14m14 10h10m6 0h8m9-13h16m6 11h10"/>
+    </g>
+    <rect id="clip" width="139" height="41" rx="7" fill="currentColor"/>
+  </defs>
+  <rect x="1" y="1" width="358" height="338" rx="22" fill="url(#frame)"/>
+  <rect x="5" y="5" width="350" height="330" rx="19" fill="url(#base)"/>
+  <rect x="15" y="39" width="330" height="285" fill="url(#grid)"/>
+  <rect x="15" y="27" width="330" height="12" fill="url(#ruler)"/>
+  <g fill="#e1dcf8" font-family="sans-serif" font-size="12" font-weight="600">
+    <text x="21" y="24">1</text><text x="93" y="24">2</text><text x="165" y="24">3</text><text x="237" y="24">4</text><text x="309" y="24">5</text>
+  </g>
+  <g transform="translate(20 44)">
+    <use href="#clip" color="#c7a6ff"/><use href="#clip" x="144" color="#bb8fff"/>
+    <use href="#drums" x="7" y="5" color="#543080"/><use href="#drums" x="151" y="5" color="#543080"/>
+    <use href="#clip" x="72" y="50" color="#ff8781"/><use href="#wave" x="79" y="55" color="#92294b"/>
+    <rect x="216" y="50" width="100" height="41" rx="7" fill="#ff8781"/>
+    <use href="#clip" y="100" color="#ffcb70"/><use href="#clip" x="144" y="100" color="#ffcb70"/>
+    <use href="#notes" x="7" y="105" color="#944a1b"/><use href="#notes" x="151" y="105" color="#944a1b"/>
+    <rect x="36" y="150" width="280" height="41" rx="7" fill="#63e8ce"/>
+    <use href="#wave" x="43" y="155" color="#11605a"/><use href="#wave" x="175" y="155" color="#11605a"/>
+    <use href="#clip" y="200" color="#72b3ff"/><use href="#clip" x="144" y="200" color="#72b3ff"/>
+    <use href="#notes" x="7" y="205" color="#244081"/><use href="#notes" x="151" y="205" color="#244081"/>
+    <use href="#clip" x="72" y="250" color="#ff77c7"/><use href="#drums" x="80" y="255" color="#9d265d"/>
+  </g>
+  <path d="M130 32v284" stroke="#100a35" stroke-opacity=".3" stroke-width="8"/>
+  <path d="M130 32v284" stroke="white" stroke-width="4"/>
+  <path d="M119 20h22l-11 17Z" fill="white"/>
+</svg>

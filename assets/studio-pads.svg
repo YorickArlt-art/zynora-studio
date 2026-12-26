@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="376" viewBox="0 0 336 376" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".28" y2="1">
+      <stop stop-color="#b39fd7"/><stop offset=".14" stop-color="#645780"/><stop offset="1" stop-color="#191324"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".92" y2=".6">
+      <stop stop-color="#514762"/><stop offset=".4" stop-color="#302a40"/><stop offset="1" stop-color="#161423"/>
+    </linearGradient>
+    <linearGradient id="pad" x2=".34" y2="1">
+      <stop stop-color="#625977"/><stop offset=".3" stop-color="#48425a"/><stop offset="1" stop-color="#2f2a40"/>
+    </linearGradient>
+    <linearGradient id="lit" x2=".21" y2="1">
+      <stop stop-color="#fff3ff"/><stop offset=".15" stop-color="#e4cbff"/><stop offset="1" stop-color="#b182ff"/>
+    </linearGradient>
+    <linearGradient id="purple" x2=".21" y2="1">
+      <stop stop-color="#c1a0ff"/><stop offset=".19" stop-color="#a674ff"/><stop offset="1" stop-color="#7739f3"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".18" y2=".88">
+      <stop stop-color="#776c8f"/><stop offset="1" stop-color="#252333"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#b776ff" stop-opacity=".85"/><stop offset="1" stop-color="#953dff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="key">
+      <rect x="-2" y="1" width="70" height="70" rx="13" fill="#100d1c"/>
+      <rect width="66" height="65" rx="11" fill="url(#pad)" stroke="#837598" stroke-width="1.5"/>
+      <path d="M9 55h9" stroke="#938aa8" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="active">
+      <rect x="-2" y="1" width="70" height="70" rx="13" fill="#6834c0"/>
+      <circle cx="33" cy="33" r="63" fill="url(#halo)"/>
+      <rect width="66" height="65" rx="11" fill="url(#lit)" stroke="#f0dfff" stroke-width="1.5"/>
+      <path d="M9 55h9" stroke="#815ad1" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="mid">
+      <rect x="-2" y="1" width="70" height="70" rx="13" fill="#42208d"/>
+      <rect width="66" height="65" rx="11" fill="url(#purple)" stroke="#c6a9ff" stroke-width="1.5"/>
+      <path d="M9 55h9" stroke="#5325ba" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="knob">
+      <path d="M-19 18a26 26 0 1 1 38 0" stroke="#c2b5dc" stroke-dasharray="2 7.3" stroke-width="4"/>
+      <circle cy="3" r="21" fill="#0c0a13"/>
+      <circle cy="-2" r="19" fill="url(#metal)" stroke="#968aa9" stroke-width="1.5"/>
+      <path d="M0 -20v12" stroke="#f2eaff" stroke-width="3.5"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="334" height="374" rx="28" fill="url(#rim)"/>
+  <rect x="5" y="5" width="326" height="364" rx="25" fill="url(#body)"/>
+  <rect x="22" y="24" width="87" height="26" rx="6" fill="#171224" stroke="#625777"/>
+  <path d="M33 37h7l4-7 6 15 7-11 5 5 6-10 7 15 6-10 6 4h11" stroke="#be8aff" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#knob" transform="translate(145 37) rotate(34)"/>
+  <use href="#knob" transform="translate(217 37) rotate(-23)"/>
+  <use href="#knob" transform="translate(289 37) rotate(66)"/>
+  <g transform="translate(22 72)">
+    <use href="#active"/><use href="#key" x="75"/><use href="#mid" x="150"/><use href="#key" x="225"/>
+    <use href="#key" y="75"/><use href="#mid" x="75" y="75"/><use href="#key" x="150" y="75"/><use href="#active" x="225" y="75"/>
+    <use href="#mid" y="150"/><use href="#key" x="75" y="150"/><use href="#active" x="150" y="150"/><use href="#key" x="225" y="150"/>
+    <use href="#key" y="225"/><use href="#active" x="75" y="225"/><use href="#key" x="150" y="225"/><use href="#mid" x="225" y="225"/>
+  </g>
+</svg>

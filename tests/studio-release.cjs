@@ -58,6 +58,22 @@ async function tab(browser,{touch=false,reduce=false,serverTime=null}={}){
     const p=menu.p;
     await p.clock.setFixedTime(new Date(launch+60_000));
     await p.goto(origin+'/#studio');
+    // Check the picker after the sampler bundle has inserted its own toolbar and styles.
+    await p.locator('#choose-sampler:enabled').waitFor();
+    await p.evaluate(()=>document.fonts.ready);
+    for(const [width,height] of [[320,568],[390,665],[568,320],[844,390],[768,1024],[1440,900]]){
+      await p.setViewportSize({width,height});
+      assert.ok(await p.evaluate(()=>{
+        const dialog=document.querySelector('#studio-dialog');
+        return dialog.scrollWidth<=dialog.clientWidth && ['choose-sampler','choose-songstudio','choose-tutorial'].every(id=>{
+          const el=document.getElementById(id);
+          const {x,y,width,height,right,bottom}=el.getBoundingClientRect();
+          return x>=0 && y>=0 && right<=innerWidth && bottom<=innerHeight && height>=44 &&
+            el.contains(document.elementFromPoint(x+width/2,y+height/2));
+        });
+      }),'all studio choices in view and tappable at '+width+'×'+height);
+    }
+    await p.setViewportSize({width:390,height:844});
     await p.locator('#choose-songstudio').click();
     await menu.countdown('01:02:03');
     await p.keyboard.press('Space');
