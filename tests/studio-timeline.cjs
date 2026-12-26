@@ -18,6 +18,8 @@ async function exercise(browser,width,mobile) {
   });
   await page.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
   await page.goto(origin+'/song-studio/index.html');
+  await page.locator('#song-project-new').click();
+  await page.waitForSelector('.step:visible');
   const el=sel=>page.locator(sel);
   const click=sel=>el(sel).click();
   const clip=(i,j)=>el('.clip[data-i="'+i+'"][data-j="'+j+'"]');

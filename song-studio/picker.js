@@ -40,16 +40,19 @@ const soundPreview=(()=>{
    return {...song,tracks:song.tracks.map(t=>({...t})),sections:song.sections.map(s=>({...s,patterns:s.patterns.map(row=>row.slice())}))}
  }
  function begin(){
-   const st={was:playing,bridge,pos:playing?ZAudio.position():held,held,gen:++generation};
+   const st={owner:ZProjects.current(),was:playing,bridge,pos:playing?ZAudio.position():held,held,gen:++generation};
    stop(bridge?start(sec):st.pos);draw();return st;
  }
  function next(st){
    st.request?.abort();st.request=new AbortController();return st.request.signal
  }
  async function restore(st){
-   st.request?.abort();ZAudio.stop();
+   st.request?.abort();
+   // A delayed close event must not restart a previous song in the library.
+   if(!ready||st.owner!==ZProjects.current())return;
+   ZAudio.stop();
    await ZAudio.init(song);
-   if(st.gen!==generation||sheet.open)return;
+   if(!ready||st.owner!==ZProjects.current()||st.gen!==generation||sheet.open)return;
    held=st.bridge?st.held:st.pos;
    if(st.was&&!document.hidden){
      bridge=st.bridge;sync();ZAudio.play(st.pos);playing=true

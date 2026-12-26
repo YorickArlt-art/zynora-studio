@@ -41,6 +41,7 @@ async function tab(browser,{touch=false,reduce=false,serverTime=null}={}){
     assert.deepEqual(errors,[]);
   }
   async function editor(){
+    await p.locator('#song-project-new').click();
     await p.waitForSelector('.step:visible');
     assert.equal(await p.locator('#release').count(),0);
     assert.equal(await p.locator('#z-song-launch').count(),1);

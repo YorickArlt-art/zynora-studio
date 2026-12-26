@@ -1,4 +1,4 @@
-import {lessons as samplerLessons, studioLessons} from './tutorial-translations.js?v=studio-course1';
+import {lessons as samplerLessons, studioLessons} from './tutorial-translations.js?v=multi1';
 
 const film = document.querySelector('#lesson-film');
 const list = document.querySelector('#lessons');

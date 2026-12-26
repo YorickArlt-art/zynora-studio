@@ -34,7 +34,7 @@ export const tutorialPairs = [
   ['11 Kapitel · 9:31 Min. · Deutsch · Ohne Sprecherstimme', '11 chapters · 9:31 min · German text · No narration'],
   ['Wähle Sampler oder Song Studio. In beiden Kursen findest du je elf Videos und Übungsprojekte.', 'Choose Sampler or Song Studio. Follow 11 videos per course and try the practice projects.'],
   ['Spiel mit dem Song aus den Videos', 'Try the song from the videos'],
-  ['Lade den Loop aus Kapitel 5 oder den fertigen Song herunter. Tippe im Song Studio auf den Songnamen und dann auf „Projektdatei öffnen“. Sichere vorher deinen Entwurf.', 'Download the loop from chapter 5 or the finished song. In Song Studio, tap the song name and choose “Projektdatei öffnen”. Save your draft first.'],
+  ['Lade den Loop aus Kapitel 5 oder den fertigen Song herunter. Tippe in „Deine Projekte“ auf „Importieren“ und wähle die Datei. Sie öffnet sich als eigenes Projekt.', 'Download the loop from chapter 5 or the finished song. In Song Studio, select “Importieren” under “Deine Projekte” and choose the file. It opens as a separate project.'],
   ['Loop aus Kapitel 5', 'Loop from chapter 5'],
   ['Fertiger Song', 'Finished song'],
   ['Noten und Tempo', 'Notes and tempo'],

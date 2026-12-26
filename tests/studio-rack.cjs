@@ -22,6 +22,8 @@ const root=path.resolve(__dirname,'..'),origin='https://www.zynora-studio.com';
       const row=i=>p.evaluate(i=>part().patterns[i],i);
       await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
       await p.goto(origin+'/song-studio/');
+      await p.locator('#song-project-new').click();
+      await p.waitForSelector('.step:visible');
       await hit('[data-a=rack]');
       assert.equal(await p.locator('.zr-pad').count(),96);
       await hit(cell(0,0));await hit(cell(1,2));

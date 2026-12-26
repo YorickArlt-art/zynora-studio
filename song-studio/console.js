@@ -187,5 +187,9 @@
     }
     frame();
   }
-  window.ZConsole={render,update,audition};
+  function resetView(){
+    editing=selected=-1;moving=null;scroll=0;actual=displayed=null;
+    cancelAnimationFrame(previewFrame);
+  }
+  window.ZConsole={render,update,audition,resetView};
 })();

@@ -1,7 +1,6 @@
 'use strict';
 const sheet=$('#sheet'),wide=(a,k,title)=>btn(a,title,k,esc(title),'wide'),mainBtn=(a,title)=>btn(a,title,'',title,'main');
-let db,writing,backup=false,loadMode,previous,importer,modal='',ready=false,loading=false;
-const fallbackKey='zs-draft-v1';
+let writing,loadMode,previous,importer,modal='',ready=false,loading=false;
 function modalView(id,title,html){
   modal=id;sheet.innerHTML='<div class="row top"><h2 id="modalHeading">'+esc(title)+'</h2>'+btn('close','Schließen','x')+'</div>'+html+'<div role="alert" class="error"></div>';
   if(!sheet.open)sheet.showModal();sheet.scrollTop=0
@@ -11,43 +10,9 @@ const closeSheet=()=>sheet.close();
 sheet.addEventListener('close',()=>{
   if(!sheet.open){previous=importer=null;$('#sample').value='';$('#file').value=''}
 });
-function storageError(){
-  if(!backup)msg('Entwurf nicht gespeichert. Bitte das Projekt als Datei sichern.');
-  backup=true;
-}
 function store(){
   clearTimeout(writing);writing=null;
-  if(!db){
-    try{localStorage.setItem(fallbackKey,JSON.stringify(song));backup=false}catch{storageError()}
-    return;
-  }
-  try{
-    const tx=db.transaction('studio','readwrite');
-    tx.onabort=storageError;
-    tx.oncomplete=()=>{backup=false};
-    tx.objectStore('studio').put(song,'draft');
-  }catch{storageError()}
-}
-function restore(){
-  return new Promise(resolve=>{
-    let req;
-    try{req=indexedDB.open('zynora-song-lab',1)}catch{return resolve()}
-    req.onupgradeneeded=()=>req.result.createObjectStore('studio');
-    let blocked=false;
-    req.onerror=()=>resolve();
-    req.onblocked=()=>{blocked=true;resolve()};
-    req.onsuccess=()=>{
-      const connection=req.result;
-      if(blocked){connection.close();return}
-      connection.onversionchange=()=>{connection.close();db=null};
-      connection.onclose=()=>{db=null};
-      try{
-        const get=connection.transaction('studio').objectStore('studio').get('draft');
-        get.onsuccess=()=>{db=connection;resolve(get.result)};
-        get.onerror=()=>{connection.close();resolve()}
-      }catch{connection.close();resolve()}
-    }
-  })
+  if(ready)ZProjects.save(state().song);
 }
 // Labels are plain text across the timeline, mixer, sound picker and exported songs.
 function trackTitle(input){
@@ -116,9 +81,12 @@ async function historyStep(from,to){
   if(same){if(bridge)stop();song=last.song;if(last.tr!==tr){melody=false;accent=false;pitch=0}tr=last.tr;sec=last.sec;changed(true)}
   else try{await load(last,false)}catch(e){to.pop();from.push(last);paintHead();throw e}
 }
-function download(blob,ext){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=song.name.replace(/[^\p{L}\p{N} -]/gu,'_')+ext;
+function download(blob,ext,name=song.name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name.replace(/[^\p{L}\p{N} -]/gu,'_')+ext;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function downloadProject(data){
+  download(new Blob([JSON.stringify({format:'zynora-song-1',song:data})],{type:'application/json'}),'.zynora.json',data.name);
 }
 function room(extra=0,n=0){
   if(total()+extra>96||song.sections.length+n>32)throw Error('Maximal 32 Teile und 96 Takte. Kürze zuerst einen Teil.')
@@ -138,9 +106,11 @@ function listBars(){
 }
 $('#file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
+  const owner=ZProjects.current();
   try{
     if(f.size>(loadMode==='sampler'?135:20)*1024*1024)throw Error('Diese Datei ist zu groß.');
     const text=await f.text();
+    if(owner!==ZProjects.current()||loading)return;
     if(loadMode==='sampler'){
       importer=ZImport.open(text);
       const h=importer.initial;
@@ -148,22 +118,27 @@ $('#file').onchange=async e=>{
       listBars();$('#impPattern').onchange=listBars
     }else{
       const data=JSON.parse(text);if(data.format!=='zynora-song-1')throw Error('Bitte eine Song-Studio-Projektdatei wählen.');
-      previous=validate(data.song);modalView('open','Projekt öffnen','<p>„'+esc(previous.name)+'“ statt des aktuellen Entwurfs öffnen? Sichere ihn vorher als Datei oder nutze danach Rückgängig.</p>'+wide('json','save','Aktuelles Projekt sichern')+mainBtn('open','Öffnen'))
+      previous=validate(data.song);
+      modalView('open','Projekt importieren','<p>„'+esc(previous.name)+'“ als eigenes Projekt öffnen? Alle bisherigen Songs bleiben erhalten.</p>'+mainBtn('open','Als neues Projekt öffnen'))
     }
   }catch(e){error(e)}
 };
 $('#sample').onchange=async e=>{
   let f=e.target.files[0];if(!f)return;
+  const owner=ZProjects.current();
   try{
     if(f.size>1048576||!/\.(wav|mp3)$/i.test(f.name))throw Error('Bitte WAV oder MP3 bis 1 MB wählen.');
     const url=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)});
+    if(owner!==ZProjects.current()||loading)return;
     const v=state();delete v.song.tracks[tr].sampleId;v.song.tracks[tr].sample=url;v.song.tracks[tr].sampleName=f.name.slice(0,-4).slice(0,54);await load(v);msg('Sound übernommen')
   }catch(e){error(e)}
 };
 function project(){
   modalView('project','Projekt',field('title','Songname',song.name,44)+mainBtn('rename','Namen speichern')+
-    wide('library','folder','Meine Songs')+wide('saveCopy','save','Kopie im Browser sichern')+wide('sets','musiclib','Sets für die sechs Grundspuren')+wide('sampler','steps','Takt aus Sampler importieren')+wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('new','add','Neues Projekt')+wide('help','help','Hilfe und Live-Tutorial')+
-    '<p class="small">'+(backup?'Speicher nicht verfügbar. Sichere dein Projekt als Datei.':'Dein Entwurf wird automatisch gespeichert. Für eine eigene Version wähle „Kopie im Browser sichern“. Für andere Geräte exportiere die Projektdatei.')+'</p>');
+    wide('library','folder','Deine Projekte')+wide('new','add','Neues Projekt')+wide('saveCopy','copy','Kopie erstellen')+
+    wide('sets','musiclib','Sets für die sechs Grundspuren')+wide('sampler','steps','Takt aus Sampler importieren')+
+    wide('json','save','Projekt als Datei sichern')+wide('file','folder','Projektdatei öffnen')+wide('help','help','Hilfe und Live-Tutorial')+
+    '<p class="small">'+esc(ZProjects.saveInfo())+'</p>');
 }
 function editSection(){
   modalView('section','Abschnitt',field('partName','Name',part().name)+num('bars','Wiederholungen des Takts',1,16,part().bars)+mainBtn('savePart','Übernehmen')+
@@ -192,8 +167,10 @@ async function action(b,event){
   case 'help':help();break;
   case 'undo':case 'redo':return a==='undo'?historyStep(undo,redo):historyStep(redo,undo);
   case 'project':project();break;
-  case 'saveCopy':case 'library':case 'pin':case 'recall':case 'forget':case 'eraseCopy':case 'openCopy':
-    return ZProjects.handle(a,i);
+  case 'library':case 'new':case 'replace':case 'saveCopy':case 'pin':case 'open':
+  case 'renameProject':case 'duplicateProject':case 'removeProject':case 'deleteProject':
+  case 'exportProject':case 'recoverSong':case 'discardSong':case 'confirmDiscard':
+    return ZProjects.handle(a);
   case 'rename':remember();song.name=$('#title').value.trim()||song.name;closeSheet();changed();break;
   case 'tempo':modalView(a,'Groove',num('bpm','Beats pro Minute',50,260,song.bpm)+'<div class="row">'+[128,150,175,190].map(v=>btn('setBpm',v+' BPM','',v,'grow','data-i="'+v+'"')).join('')+'</div>'+num('swing','Swing in Prozent · 0 bis 40',0,40,song.swing)+'<p class="small">Swing verzögert jeden zweiten Schritt. Bei 0 % spielt das Raster gerade.</p>'+mainBtn('saveTempo','Übernehmen'));break;
   case 'setBpm':$('#bpm').value=i;break;
@@ -271,16 +248,13 @@ async function action(b,event){
   case 'duplicate':case 'create':{
     const bars=a==='create'?readNum('bars'):part().bars;room(bars,1);
     sectionChange(()=>{const s=a==='create'?{bars,patterns:blank(),pitches:blank(),name:$('#partName').value.trim()||'Teil'}:clone(part());if(a==='duplicate')s.name=s.name.slice(0,17)+' II';song.sections.splice(++sec,0,s)});break}
-  case 'new':modalView(a,'Leerer Song','<p>Der aktuelle Entwurf wird ersetzt. Sichere ihn vorher, wenn du ihn behalten möchtest.</p>'+wide('saveCopy','save','Kopie im Browser sichern')+wide('json','save','Aktuelles Projekt sichern')+mainBtn('replace','Leeren Song starten'));break;
-  case 'replace':focused=false;view='steps';await load({song:emptySong(),sec:0,tr:0});break;
   case 'share':modalView(a,'Exportieren','<p>'+esc(song.name)+' · '+total()+' Takte · '+time(total()*240/song.bpm)+' min</p>'+wide('wav','bass','Ganzer Song als WAV')+wide('midi','piano','Spuren als MIDI · z. B. für FL Studio')+wide('json','save','Bearbeitbare Projektdatei')+'<p class="small">WAV enthält den Mix mit Effekten in Stereo (44,1 kHz, 16 Bit, bis 4 Minuten). MIDI überträgt Tempo und Noten. Weise den Spuren in deiner DAW eigene Sounds zu. Der Grundton ist MIDI 60 (C5 in FL Studio). Stumm und Solo gelten für beide Exporte.</p>');break;
   case 'midi':download(ZMidi.export(song),'.mid');break;
-  case 'json':download(new Blob([JSON.stringify({format:'zynora-song-1',song})],{type:'application/json'}),'.zynora.json');break;
+  case 'json':downloadProject(song);break;
   case 'wav':{
     stop();draw();b.disabled=true;b.textContent='Audio wird berechnet …';
     try{let blob=await ZAudio.wav();download(blob,'.wav');closeSheet();msg('WAV erstellt')}finally{b.disabled=false;b.textContent='Ganzer Song als WAV'}break}
   case 'file':case 'sampler':fileOpen(a);break;
-  case 'open':await load({song:previous,sec:previous.loop??0,tr:0});break;
   case 'import':{const v=importer.read({pattern:+$('#impPattern').value,bar:+$('#impBar').value});remember();part().patterns.splice(0,6,...v.patterns);part().pitches.splice(0,6,...blank(6));closeSheet();select(sec,0,true);changed(true);msg('Takt übernommen');break}
   }
 }
@@ -335,7 +309,7 @@ function variants(){
 // replacement control, without stealing focus from a dialog or a touch gesture.
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');
-  if(b&&ready){
+  if(b&&(ready||sheet.contains(b))){
     const ref=!e.detail&&b.closest('#app')&&document.activeElement===b;
     action(b,e).then(()=>{
       if(!ref||b.isConnected||sheet.open||document.activeElement!==document.body)return;
@@ -358,25 +332,3 @@ document.addEventListener('keydown',e=>{if(!ready||e.defaultPrevented||sheet.ope
 function flushPending(){if(ready&&writing)store()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushPending()});
 window.addEventListener('pagehide',()=>{if(ready){if(browserUI.active())closeSheet();stop();flushPending();draw()}});
-// A cached draft may resolve before the sound picker and sets are loaded.
-document.addEventListener('zynora-studio-ready',async()=>{
-  try{
-    let v=await restore();
-    if(!v)v=JSON.parse(localStorage.getItem(fallbackKey));
-    // Only skip an untouched copy of the old starter. Even a single edit is a real draft.
-    if(v && !(v.name==='Nachtschicht' && JSON.stringify(v)===JSON.stringify(ZAudio.demo()))){await ZAudio.init(validate(v));song=v;sec=v.loop??0;held=start(sec)}
-  }
-  catch{msg('Lokaler Entwurf nicht verfügbar. Ein leerer Song ist geöffnet.')}
-  await ZAudio.init(song);ready=true;draw(true);$('#boot')?.remove()
-},{once:true});
-
-document.querySelector('.backStudio')?.addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault();
-  flushPending();
-  const nav=window.navigation;
-  const previous=nav?.entries?.()[nav.currentEntry.index-1]?.url;
-  if(previous && new URL(previous).origin===location.origin && new URL(previous).hash==='#studio'){
-    history.back();
-  }else location.replace(e.currentTarget.href);
-});

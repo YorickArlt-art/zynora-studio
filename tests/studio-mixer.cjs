@@ -28,6 +28,8 @@ const origin='https://www.zynora-studio.com';
     });
     await p.clock.setFixedTime(new Date('2026-12-25T23:00:01Z'));
     await p.goto(origin+'/song-studio/');
+    await p.locator('#song-project-new').click();
+    await p.waitForSelector('.step:visible');
     await p.waitForSelector('#boot',{state:'detached'});
     await p.evaluate(()=>{part().bars=1;part().patterns[0].fill(1);sync();draw()});
     await click('[data-a=mix]');

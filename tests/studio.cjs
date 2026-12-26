@@ -63,7 +63,7 @@ const origin='https://www.zynora-studio.com';
   await click('#choose-sampler');await click('.zp-open');await p.waitForSelector('#ht-pads:visible');
   assert.equal(await p.locator('[data-pad="0"] strong').innerText(),'Haze');
   await p.goBack();await menu();
-  await click('#choose-songstudio');await p.waitForSelector('.step');
+  await click('#choose-songstudio');await click('#song-project-new');await p.waitForSelector('.step');
   const empty=()=>p.evaluate(()=>song.sections.length===1&&song.sections[0].patterns.flat().every(s=>!s));
   assert.ok(await empty());
   await click('#z-song-launch');await click('#z-coach .z-forward');
@@ -78,13 +78,15 @@ const origin='https://www.zynora-studio.com';
   assert.ok(await empty());
   assert.equal(await p.locator('#z-coach').count(),0);
   await p.evaluate(()=>{song=ZAudio.demo();store()});
-  await p.reload();await p.waitForSelector('.step');assert.ok(await empty());
+  // The legacy starter filter only applies to 'draft', not explicit projects.
+  await p.reload();await p.waitForSelector('.step');
+  assert.equal(await p.evaluate(()=>song.name),'Nachtschicht');
   await p.evaluate(()=>{song=ZAudio.demo();song.sections[0].patterns[0][1]=1;store()});
   await p.reload();await p.waitForSelector('.step');
   assert.equal(await p.evaluate(()=>song.sections[0].patterns[0][1]),1);
   await click('[data-a=project]');await click('[data-a=new]');await click('[data-a=replace]');
   await p.waitForSelector('#sheet[open]',{state:'hidden'});assert.ok(await empty());
-  await click('.backStudio');await menu();
+  await click('.backStudio');await click('[data-project-action=back]');await menu();
   assert.deepEqual(errors,[]);
   console.log('Studio navigation, bank pagination, preview, project persistence and draft migration passed.');
  }finally{await browser.close()}
