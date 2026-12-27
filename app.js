@@ -174,16 +174,21 @@ async function startStudio(){
 }
 retry.onclick=()=>{studio.toggleAttribute('data-entering-sampler',location.hash==='#sampler');startStudio()};
 
+function closePhoneSheets(){
+ for(const sheet of $$('dialog[data-phone-ui][open]'))closeDialog(sheet);
+}
 // The separately loaded sampler owns project loading and saving. Record a
 // project only once the editor is actually visible, never on a failed tap.
-const projectEntry=new MutationObserver(()=>{
- if(workspace.hidden||!studio.open||location.hash!=='#sampler'||!samplerReady)return;
+function rememberProject(){
+ if(workspace.hidden){closePhoneSheets();return;}
+ if(!studio.open||location.hash!=='#sampler'||!samplerReady)return;
  const id=studioModule?.samplerAPI.session?.id;
  if(!id||history.state?.samplerProject===id)return;
  const entry={studioDepth:3,samplerProject:id};
  if(history.state?.samplerProject)history.replaceState(entry,'');
  else history.pushState(entry,'');
-});
+}
+const projectEntry=new MutationObserver(rememberProject);
 projectEntry.observe(workspace,{attributes:true,attributeFilter:['hidden']});
 function restoreProject(){
  const id=history.state?.samplerProject;
@@ -218,7 +223,17 @@ function syncStudio(){
  else if(!workspace.hidden&&!history.state?.samplerProject)$('#zp-editor-back').onclick();
  else restoreProject();
 }
-window.addEventListener('popstate',syncStudio);
+window.addEventListener('popstate',event=>{
+ // Some Android browsers navigate instead of firing the modal's cancel
+ // event. Consume that first Back in the sheet, keeping the project open.
+ if(event.state?.studioDepth===2&&location.hash==='#sampler'&&!workspace.hidden&&
+    studio.open&&$('dialog[data-phone-ui][open]')){
+  closePhoneSheets();
+  rememberProject();
+  return;
+ }
+ syncStudio();
+});
 window.addEventListener('hashchange',syncStudio);
 window.addEventListener('pageshow',e=>{if(e.persisted)syncStudio()});
 samplerChoice.addEventListener('click',event=>{
@@ -243,6 +258,7 @@ studio.addEventListener('cancel',e=>{
 });
 studio.addEventListener('close',()=>{
  if(studio.open)return;
+ closePhoneSheets();
  ++openVersion;
  samplerReady=false;
  studioModule?.stop();studioModule?.flush().catch(()=>{});

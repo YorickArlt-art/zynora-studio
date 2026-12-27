@@ -120,6 +120,37 @@ async function run(browser){
   await visible('#zp-editor-back');
   const id=await p.evaluate(()=>history.state.samplerProject);
   assert.ok(id);
+  const tools='[data-phone-nav="tools"]';
+  const closed=async()=>{
+    await p.locator('dialog[data-phone-ui][open]').waitFor({state:'hidden'});
+    assert.ok(await p.locator('#sampler-workspace').isVisible());
+    assert.equal(await p.evaluate(()=>history.state.samplerProject),id);
+  };
+  await tap(tools);
+  await tap('.phone-sheet [aria-label="Schließen"]');
+  await closed();
+  await tap(tools);
+  await visible('.phone-sheet[open]');
+  await p.touchscreen.tap(22,25);
+  await closed();
+  await tap(tools);
+  await p.keyboard.press('Escape');
+  await closed();
+  // Browser Back can skip the native dialog cancel event on a phone.
+  await tap(tools);
+  await visible('.phone-sheet[open]');
+  await p.goBack();
+  await closed();
+  await p.goBack();
+  await sampler();
+  await p.goForward();
+  await visible('#zp-editor-back');
+  await tap(tools);
+  await tap('.phone-sheet-footer [data-project-back]');
+  await sampler();
+  assert.equal(await p.locator('dialog[data-phone-ui][open]').count(),0);
+  await p.goForward();
+  await visible('#zp-editor-back');
   await p.reload();
   await visible('#zp-editor-back');
   assert.equal(await p.evaluate(()=>history.state.samplerProject),id);
