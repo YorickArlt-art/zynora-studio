@@ -1,0 +1,647 @@
+/* Sampler only. The audio bundle injects its legacy theme styles after page load.
+   Keep the same tokens, and reuse Song Studio's instrument symbols and palette. */
+#studio-dialog, dialog[data-phone-ui] {
+  --sam-font:"DM Sans",system-ui,sans-serif;
+  --sam-edge:color-mix(in srgb,var(--zs-ink) 12%,transparent);
+  --sam-tile:color-mix(in srgb,var(--zs-panel) 65%,var(--zs-bg));
+  --sam-field:color-mix(in srgb,var(--zs-ink) 7%,var(--zs-panel));
+  --sam-kick:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-snare:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9c0-4 18-4 18 0v8c-1 4-17 4-18 0zM3 9c1 4 17 4 18 0M7 11v8m10-8v8M10 8l7-6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-hat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3v18M4 10Q12 4 20 10ZM3 14h18M8 21h8' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-bass:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 12h3l2-7 4 15 3-17 3 13 2-4h3' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-lead:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 18V6h6v12h6V6h6v12' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-fx:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10 4l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 2v6m-3-3h6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-sound:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-steps:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-loop:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18 2l4 4-4 4M2 11v-1q0-4 4-4h16M6 22l-4-4 4-4m16-1v1q0 4-4 4H2' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-mix:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 3v11m0 4v3M2 14h6v4H2zM12 3v3m0 4v11M9 6h6v4H9zM19 3v8m0 4v6m-3-10h6v4h-6z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-folder:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 19V5h7l3 3h10v11z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-tempo:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 20 9 4h6l6 16zM12 16l7-10M9 16h6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-play:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 4Q6 2 8 3l13 8q2 1 0 2L8 21Q6 22 6 20z' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-pause:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 4h4v16H6zM14 4h4v16h-4z' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-note:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 17V5l12-3v14M9 17a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0m12-1a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-roll:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 5h6v5H3zM11 5h4v5h-4zM3 14h3v5H3zM9 14h5v5H9zM17 14h4v5h-4zM18 5h3v5h-3z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-tune:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2M11 4v4h4V4zM6 10v4h4v-4zM14 16v4h4v-4z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-right:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-wave:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+  --sam-gear:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3l1-1h4l1 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>");
+}
+
+/* The sampler shares its dialog with the app picker. Style just the library and editor. */
+body #studio-dialog:has(#zp-library:not([hidden]), #sampler-workspace:not([hidden]) .ht-studio),
+body #studio-dialog #sampler-workspace .ht-studio, body dialog[data-phone-ui][open] {
+  font-family:var(--sam-font);
+  font-variant-numeric:tabular-nums;
+  -webkit-tap-highlight-color:transparent;
+}
+#studio-dialog #sampler-workspace :is(button,input,select,h3), #studio-dialog #zp-library :is(h2,button),
+body dialog[data-phone-ui][open] :is(button,h3,p) {font-family:var(--sam-font)}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) > .studio-header {
+  background:var(--sam-tile)!important;
+  padding:4px 12px;
+  padding-top:max(4px,env(safe-area-inset-top));
+  border-bottom:1px solid var(--sam-edge)!important;
+  gap:4px;
+  min-height:53px;
+}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) > .studio-header > div {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) .studio-header .z-studio-mark {
+  display:block;
+  flex:none;
+  width:31px;height:31px;border-radius:8px;
+}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) .studio-header .eyebrow {display:none}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) .studio-header h2 {
+  font:750 17px/1.1 var(--sam-font);
+  letter-spacing:-.045em;
+  white-space:nowrap;margin:0;
+}
+#studio-dialog:has(#zp-library:not([hidden]),#sampler-workspace:not([hidden]) .ht-studio) .studio-header button {
+  background:none!important;
+  border-color:transparent!important;
+  min-height:44px;
+}
+#studio-dialog .studio-header #zp-editor-back {
+  order:-1;
+  gap:3px;
+  color:var(--zs-accent)!important;
+  font:650 13px/1 var(--sam-font);
+  padding:0 10px 0 2px;
+}
+#studio-dialog .studio-header #zp-editor-back svg {width:22px;height:22px}
+#studio-dialog #zp-library #zp-library-title {letter-spacing:-.048em;font-weight:790;outline:none!important}
+#studio-dialog #zp-library .zp-card {overflow:visible}
+#studio-dialog #zp-library .zp-empty {border-color:color-mix(in srgb,var(--zs-ink) 22%,transparent)!important}
+#studio-dialog #zp-library .zp-number {background:var(--sam-field)!important;border-color:transparent!important;font:700 13px/1 var(--sam-font)}
+#studio-dialog #zp-library .zp-primary {border-radius:min(11px,var(--zs-radius))}
+#studio-dialog #zp-library .zp-card:not(.zp-empty) {border-color:var(--sam-edge)!important}
+#studio-dialog #zp-library .zp-card:is(.zp-current,:hover,:focus-within) {border-color:var(--zs-accent)!important}
+
+/* Instrument colours follow the assigned sound across pads, rows and strips. */
+#sampler-workspace [data-instrument] {--tone:var(--zs-accent);--symbol:var(--sam-wave)}
+#sampler-workspace [data-instrument=kick]  {--tone:#bca1ff;--symbol:var(--sam-kick)}
+#sampler-workspace [data-instrument=snare] {--tone:#ff856e;--symbol:var(--sam-snare)}
+#sampler-workspace [data-instrument=hat]   {--tone:#ffc65d;--symbol:var(--sam-hat)}
+#sampler-workspace [data-instrument=bass]  {--tone:#4bd9b0;--symbol:var(--sam-bass)}
+#sampler-workspace [data-instrument=lead]  {--tone:#69b9ff;--symbol:var(--sam-lead)}
+#sampler-workspace [data-instrument=fx]    {--tone:#ff77ac;--symbol:var(--sam-fx)}
+#sampler-workspace #ht-pads {gap:7px}
+#sampler-workspace #ht-pads .ht-pad {
+  --pad-tint:var(--tone,var(--zs-accent));
+  --pad-ink:color-mix(in srgb,var(--pad-tint) 78%,var(--zs-ink));
+  border:1px solid color-mix(in srgb,var(--pad-tint) 29%,var(--zs-bg))!important;
+  background:color-mix(in srgb,var(--pad-tint) 11%,var(--zs-bg))!important;
+  border-radius:var(--zs-radius,10px);
+  padding:10px 12px;
+  line-height:1.15;
+  -webkit-touch-callout:none;
+}
+@supports (color:light-dark(black,white)) {
+  #sampler-workspace #ht-pads .ht-pad {
+    color-scheme:var(--zs-scheme,dark);
+    --pad-ink:light-dark(color-mix(in srgb,var(--pad-tint) 32%,var(--zs-ink)),
+                         color-mix(in srgb,var(--pad-tint) 78%,var(--zs-ink)));
+  }
+}
+#sampler-workspace #ht-pads .ht-pad > span {
+  color:var(--pad-ink)!important;
+  font:650 12px/1.15 var(--sam-font);
+  font-variant-numeric:tabular-nums;
+}
+#sampler-workspace #ht-pads .ht-pad strong {
+  max-width:100%;
+  color:var(--zs-ink)!important;
+  font-weight:710;
+  line-height:1.13;
+  letter-spacing:-.022em;
+  overflow-wrap:anywhere;
+}
+#sampler-workspace #ht-pads .ht-pad small {font-weight:550;line-height:1}
+#sampler-workspace #ht-pads .ht-pad.selected {
+  background:color-mix(in srgb,var(--pad-tint) 24%,var(--zs-bg))!important;
+  border-color:var(--pad-tint)!important;
+}
+#sampler-workspace #ht-pads .ht-pad:is(.hit,:active) {
+  background:var(--pad-tint)!important;
+  border-color:transparent!important;
+  --pad-ink:#191323;
+  transition:none;
+}
+#sampler-workspace #ht-pads .ht-pad:is(.hit,:active) :is(strong,small,span) {color:var(--pad-ink)!important}
+#sampler-workspace #ht-pads .ht-pad.muted {--symbol:var(--sam-sound);opacity:.58}
+#sampler-workspace #ht-pads .ht-pad.muted strong {text-decoration:line-through}
+#sampler-workspace #ht-pads .ht-pad::after, #sampler-workspace [data-phone-nav]::before,
+#sampler-workspace [data-ht-view]::before,
+#sampler-workspace #ht-play[data-transport]::before,
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items button::before,
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items button::after {
+  content:"";
+  display:inline-block;
+  flex:none;
+  width:var(--size,19px);height:var(--size,19px);
+  background:currentColor;
+  -webkit-mask:var(--symbol) center/contain no-repeat;
+  mask:var(--symbol) center/contain no-repeat;
+  pointer-events:none;
+}
+#sampler-workspace #ht-pads .ht-pad::after {
+  position:absolute;right:10px;top:8px;
+  color:var(--pad-ink);
+}
+#sampler-workspace #ht-grid .ht-row-name, #sampler-workspace #ht-mixer .ht-strip {
+  border-inline-start:3px solid var(--tone,var(--zs-accent))!important;
+}
+#sampler-workspace #ht-mixer .ht-strip input {accent-color:var(--tone,var(--zs-accent))}
+#sampler-workspace #ht-grid .ht-row-name {
+  font-weight:650;
+  letter-spacing:-.012em;
+  background:var(--sam-tile)!important;
+  border-block-color:transparent!important;
+  border-inline-end-color:transparent!important;
+}
+#sampler-workspace #ht-grid .selected .ht-row-name {
+  background:color-mix(in srgb,var(--tone,var(--zs-accent)) 20%,var(--zs-bg))!important;
+}
+#sampler-workspace :is(#ht-grid,#lp-step-grid) .ht-step {
+  background:color-mix(in srgb,var(--zs-ink) 8%,var(--zs-bg))!important;
+  border:1px solid transparent!important;
+  border-radius:5px;
+}
+#sampler-workspace :is(#ht-grid,#lp-step-grid) .ht-step.beat {
+  background:color-mix(in srgb,var(--zs-ink) 15%,var(--zs-bg))!important;
+}
+#sampler-workspace :is(#ht-grid,#lp-step-grid) .ht-step.on {
+  background:var(--tone,var(--zs-accent))!important;
+  border-color:color-mix(in srgb,var(--zs-ink) 16%,transparent)!important;
+}
+#sampler-workspace :is(#ht-grid,#lp-step-grid) .ht-step.on::before {
+  content:"";position:absolute;inset:auto 26% 25%;height:2px;
+  border-radius:2px;background:#1a1729;opacity:.8;
+}
+#sampler-workspace :is(#ht-grid,#lp-step-grid) .ht-step.playhead {
+  outline:2px solid var(--zs-ink);outline-offset:-2px;
+}
+#sampler-workspace :is([data-phone-nav=perform],[data-ht-view=perform]) {--symbol:var(--sam-steps)}
+#sampler-workspace :is([data-phone-nav=steps],[data-ht-view=steps]) {--symbol:var(--sam-roll)}
+#sampler-workspace :is([data-phone-nav=loops],[data-ht-view=loops]) {--symbol:var(--sam-loop)}
+#sampler-workspace :is([data-phone-nav=tools],[data-ht-view=mixer]) {--symbol:var(--sam-mix)}
+#sampler-workspace [data-ht-view=sound] {--symbol:var(--sam-wave)}
+#sampler-workspace #ht-play[data-transport] {
+  --symbol:var(--sam-play);--size:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:12px;
+  font-size:0;
+}
+#sampler-workspace #ht-play[data-transport=pause] {--symbol:var(--sam-pause)}
+#sampler-workspace #ht-stop {
+  font-size:0;min-width:42px;padding:0;
+}
+#sampler-workspace #ht-stop::after {
+  content:"";display:block;width:14px;height:14px;
+  margin:auto;border-radius:3px;background:currentColor;
+}
+#studio-dialog #sampler-workspace #ht-song-add {
+  background:var(--sam-field)!important;color:var(--zs-ink)!important;
+  border:1px solid var(--sam-edge)!important;
+}
+#studio-dialog #sampler-workspace .ht-sectionhead h3 {font-weight:760;letter-spacing:-.04em}
+#studio-dialog #sampler-workspace .ht-hint {line-height:1.42}
+#studio-dialog #sampler-workspace .ht-sticky-group {border-color:var(--sam-edge)!important}
+#studio-dialog #sampler-workspace :is(button,input,select):focus-visible {outline-offset:-2px!important}
+
+
+/* Small screens. One transport row leaves the playing surface under the thumbs. */
+@media(max-width:599px) {
+  #studio-dialog:has(#sampler-workspace:not([hidden]) .ht-phone-v2) {
+    --safe:env(safe-area-inset-bottom,0px);
+    --foot:calc(65px + var(--safe));
+    scroll-padding-block:65px var(--foot);
+    overscroll-behavior:contain;
+  }
+  #studio-dialog:has(.ht-phone-v2,#zp-library) > .studio-header {padding-inline:7px;gap:2px}
+  #studio-dialog .studio-header #zp-editor-back {min-width:44px}
+  #studio-dialog:has(.ht-phone-v2,#zp-library) .studio-header .dialog-close {padding:0}
+  #studio-dialog #zp-library {padding-top:20px}
+  #studio-dialog #zp-library .zp-heading {gap:13px;margin:6px 0 0}
+  #studio-dialog #zp-library .zp-heading h2 {font-size:28px}
+  #studio-dialog #zp-library .zp-description {margin-top:7px;font-size:14px}
+  #studio-dialog #zp-library #zp-new {min-height:46px;width:100%;justify-content:center}
+  #studio-dialog #zp-library .zp-count {margin:16px 0 10px}
+  #studio-dialog #zp-library .zp-open {min-height:76px;padding:12px}
+  #studio-dialog #zp-library .zp-number {min-height:38px}
+  #studio-dialog #zp-library .zp-empty .zp-title {color:var(--zs-ink)!important;font-size:15px}
+  #studio-dialog #zp-library .zp-subtitle {font-size:12px}
+  #studio-dialog #sampler-workspace .ht-phone-v2 {
+    padding-bottom:var(--foot);
+    --side:clamp(8px,2.7vw,15px);
+  }
+  #studio-dialog #sampler-workspace .ht-phone-v2 .ht-sticky-group {
+    display:grid;
+    grid-template-columns:clamp(52px,16vw,80px) minmax(0,1fr);
+    gap:0 6px;
+    align-items:center;
+    padding:6px var(--side);
+    border-bottom:1px solid;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-sticky-group > .ht-transport {
+    grid-area:1/2;
+    gap:clamp(4px,1.42vw,8px)!important;
+    min-width:0;
+    overflow:visible;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-transport > :is(#ht-play,#ht-stop,#ht-song-add,#ht-controls-toggle) {
+    margin:0;padding:0;
+    min-height:44px;height:44px;
+    min-width:44px;width:44px;
+    flex:0 0 44px;
+    border-radius:12px;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-transport > :is(#ht-stop,#ht-controls-toggle) {
+    background:var(--sam-field)!important;
+    border-color:transparent!important;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-transport > #ht-play {
+    flex-basis:clamp(52px,16vw,79px);
+    --size:21px;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-transport > #ht-song-add {
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    flex:1 1 auto;
+    min-width:0;
+    max-width:none;
+    padding:0 4px;
+    white-space:normal;
+    font:650 clamp(11px,3.2vw,14px)/1.12 var(--sam-font);
+    letter-spacing:-.02em;
+  }
+  #sampler-workspace .ht-phone-v2 .phone-status {
+    grid-area:1/1;justify-content:center;
+    gap:0;padding:0;white-space:nowrap;
+  }
+  #sampler-workspace .phone-status strong {display:none}
+  #sampler-workspace .phone-status span {
+    font:750 clamp(14px,4vw,18px)/1.2 var(--sam-font);
+    font-variant-numeric:tabular-nums;letter-spacing:-.045em;
+    color:var(--zs-ink);
+  }
+  #sampler-workspace .ht-phone-v2 .ht-more-controls {grid-column:1/-1;min-width:0}
+  #sampler-workspace .ht-more-controls.expanded {margin-top:7px}
+  #sampler-workspace .ht-more-controls .ht-extra-controls {flex-wrap:wrap}
+  #sampler-workspace .ht-more-controls .ht-extra-controls > label {min-width:114px}
+  #sampler-workspace .ht-more-controls .ht-extra-controls input[type=range] {min-width:0;margin-inline:0}
+  #sampler-workspace .ht-more-controls #ht-swing-value {min-width:26px}
+  #sampler-workspace .ht-more-controls .ht-bpm-control input {font-size:16px;width:69px}
+  #sampler-workspace .ht-phone-v2 .ht-body {padding:5px var(--side) 8px}
+  #sampler-workspace .ht-phone-v2 .ht-footer {padding:8px var(--side);line-height:1.45}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] > .ht-sectionhead {
+    flex-wrap:nowrap;gap:4px;
+    align-items:center;
+    margin:0 0 3px;
+  }
+  #sampler-workspace [data-panel=perform] .ht-sectionhead > div {flex:1;min-width:0}
+  #studio-dialog #sampler-workspace [data-panel=perform] .ht-sectionhead h3 {
+    font-size:clamp(15px,4.7vw,21px);line-height:1.12;
+    margin:0;white-space:nowrap;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-sectionhead > div > small {display:none}
+  #studio-dialog #sampler-workspace [data-panel=perform] .ht-sectionhead > button {
+    min-height:44px;
+    padding:0 clamp(5px,1.8vw,11px);
+    font:650 clamp(12px,3.24vw,14px)/1 var(--sam-font);
+    border:0!important;
+    color:var(--zs-accent)!important;
+    background:transparent!important;
+    letter-spacing:-.015em;white-space:nowrap;
+  }
+  #studio-dialog #sampler-workspace [data-panel=perform] #z-pad-launch {gap:4px}
+  #sampler-workspace .phone-modes {
+    gap:0;margin:0 0 8px;
+    border-bottom:1px solid var(--sam-edge);
+  }
+  #studio-dialog #sampler-workspace .phone-modes button {
+    border:0!important;
+    background:transparent!important;
+    color:var(--zs-muted)!important;
+    border-radius:0;
+    font:610 clamp(12px,3.6vw,15px)/1 var(--sam-font);
+    letter-spacing:-.02em;
+    padding:4px 1px; min-height:44px;
+  }
+  #studio-dialog #sampler-workspace .phone-modes button[aria-pressed=true] {
+    color:var(--zs-accent)!important;
+    box-shadow:inset 0 -2px var(--zs-accent)!important;
+    font-weight:750;
+  }
+  #sampler-workspace .ht-phone-v2 #ht-pads {gap:6px}
+  /* Account for the header, transport, modes, grid gaps and bottom dock. */
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad {
+    --size:clamp(16px,5vw,22px);
+    height:clamp(52px,calc((100dvh - 308px - var(--safe) - env(safe-area-inset-top,0px)) / 4),min(36vw,166px));
+    padding:clamp(6px,1.85vw,11px);
+    border-radius:min(var(--zs-radius),10px);
+  }
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad strong {
+    font-size:clamp(11px,3.38vw,16px);
+    letter-spacing:-.034em;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+    overflow:hidden;
+  }
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad::after {right:7px;top:6px}
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad > span {font-size:clamp(10px,2.95vw,13px)}
+  #studio-dialog #sampler-workspace .ht-phone-v2 .phone-nav {
+    bottom:0;left:0;right:0;
+    gap:0;
+    padding:4px 5px calc(5px + var(--safe));
+    height:var(--foot);border:0;
+    border-top:1px solid var(--sam-edge)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:var(--sam-tile)!important;
+  }
+  #studio-dialog #sampler-workspace .ht-phone-v2 .phone-nav button {
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    gap:5px;
+    min-height:50px;
+    --size:21px;
+    padding:3px 0;
+    border:0!important;background:transparent!important;
+    color:var(--zs-muted)!important;
+    font:590 clamp(11px,3vw,13px)/1.15 var(--sam-font);
+    letter-spacing:-.02em;
+  }
+  #studio-dialog #sampler-workspace .ht-phone-v2 .phone-nav [aria-current=page] {
+    color:var(--zs-accent)!important;
+    font-weight:740;
+    background:color-mix(in srgb,var(--zs-accent) 11%,transparent)!important;
+    border-radius:min(11px,var(--zs-radius));
+  }
+  #sampler-workspace .ht-phone-v2 :is(.phone-pattern select,.phone-pattern button) {
+    height:44px;min-height:44px;font-weight:650;
+  }
+  #sampler-workspace .ht-phone-v2 .phone-pattern {margin:4px 0}
+  #sampler-workspace .ht-phone-v2 .ht-hint {margin:9px 0;font-size:12px}
+  #sampler-workspace .ht-phone-v2 .phone-range {font-size:12px;font-weight:700;min-width:61px}
+  #sampler-workspace .ht-phone-v2 .ht-bar-remove {width:34px}
+  #sampler-workspace .ht-phone-v2 .ht-bar-add {min-width:40px}
+  #sampler-workspace .ht-phone-v2 :is(#ht-grid,#lp-step-grid) {
+    min-width:0;width:100%;border:0;
+  }
+  #sampler-workspace .ht-phone-v2 :is(#ht-grid,#lp-step-grid) > .ht-grid-row {
+    min-width:0;
+    width:100%;
+    grid-template-columns:clamp(74px,23%,110px) repeat(var(--phone-cols,8),minmax(0,1fr));
+    gap:3px;margin:4px 0;
+  }
+  #sampler-workspace .ht-phone-v2 :is(#ht-grid,#lp-step-grid) :is(.ht-step,.ht-row-name) {
+    height:clamp(36px,9.7vw,48px);
+    min-height:36px;min-width:0;
+  }
+  #sampler-workspace .ht-phone-v2.phone-comfort :is(#ht-grid,#lp-step-grid) :is(.ht-step,.ht-row-name) {
+    height:50px;
+  }
+  #sampler-workspace .ht-phone-v2 #ht-grid .ht-row-name {
+    font-size:11px;
+    padding:1px 3px;white-space:normal;overflow-wrap:anywhere;
+    line-height:1.04;
+  }
+  #sampler-workspace .ht-phone-v2 .ht-grid-head {font:600 11px/1.5 var(--sam-font)}
+  #sampler-workspace .ht-phone-v2 .ht-grid-head span:first-child {color:var(--zs-muted);background:none}
+  #sampler-workspace .ht-phone-v2 #lp-level {margin-inline:0}
+  #sampler-workspace .ht-phone-v2 .lp-sound-cell {
+    min-width:0;grid-template-columns:minmax(0,1fr) 30px;
+  }
+  #sampler-workspace .ht-phone-v2 .lp-sound-cell :is(select,button) {
+    min-width:0;height:36px;min-height:36px;
+    font-size:11px;padding:2px;
+  }
+  #sampler-workspace .ht-phone-v2 [data-panel=loops]>.ht-sectionhead {gap:6px;margin-top:8px}
+  #sampler-workspace .ht-phone-v2 :is(#lp-new,#lp-import) {
+    flex:1;white-space:normal;line-height:1.2;font-size:12px;
+  }
+  #sampler-workspace .ht-phone-v2 .lp-preset {
+    padding:12px 15px;position:relative;
+    border-color:var(--sam-edge)!important;
+    border-inline-start:3px solid var(--zs-accent)!important;
+  }
+  #sampler-workspace .ht-phone-v2 .lp-preset:nth-child(3n+2){border-inline-start-color:#4bd9b0!important}
+  #sampler-workspace .ht-phone-v2 .lp-preset:nth-child(3n+3){border-inline-start-color:#69b9ff!important}
+}
+@media(max-width:359px) {
+  #sampler-workspace .ht-more-controls .ht-extra-controls > #ht-tap {flex:0 0 64px}
+  #studio-dialog .studio-header #zp-editor-back span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #studio-dialog #sampler-workspace .ht-phone-v2 .ht-sticky-group {column-gap:3px}
+  #sampler-workspace .ht-phone-v2 .ht-transport > #ht-song-add {padding:0 2px}
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad {padding-inline:5px}
+  #sampler-workspace .ht-phone-v2 #ht-grid .ht-row-name {font-size:10px}
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad strong {font-size:10.7px}
+  #studio-dialog #sampler-workspace [data-panel=perform] .ht-sectionhead > button {padding:0 3px;font-size:11.5px}
+}
+@media(max-width:599px) and (max-height:630px) {
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad {padding-block:4px;min-height:52px}
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad strong {-webkit-line-clamp:2;font-size:min(3.38vw,12px)}
+
+  #sampler-workspace .ht-phone-v2 #ht-pads .ht-pad::after {--size:15px}
+}
+
+
+/* The bottom sheets are siblings of the editor. Keep the same tap targets and palette. */
+body dialog[data-phone-ui][open] {
+  border-color:var(--sam-edge)!important;
+  border-radius:20px;
+  padding:16px;
+  overscroll-behavior:contain;
+}
+body dialog[data-phone-ui][open]::backdrop {background:#080711aa}
+body dialog[data-phone-ui][open] h3 {letter-spacing:-.04em;font-weight:750}
+body dialog.phone-sheet[data-phone-ui] p {font-size:13px;margin:0 0 15px}
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items {display:grid;gap:3px}
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items button {
+  display:flex;
+  align-items:center;
+  text-align:left;
+  min-height:48px;
+  padding:7px 10px;
+  gap:12px;
+  border:0;
+  background:var(--sam-field)!important;
+  font:620 14px/1.2 var(--sam-font);
+}
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items button::before {color:var(--zs-accent)}
+body dialog.phone-sheet[data-phone-ui] .phone-tool-items button::after {
+  --symbol:var(--sam-right);--size:15px;
+  margin-left:auto;color:var(--zs-muted);
+}
+.phone-tool-items button:nth-child(1){--symbol:var(--sam-wave)}
+.phone-tool-items button:nth-child(2){--symbol:var(--sam-mix)}
+.phone-tool-items button:nth-child(3){--symbol:var(--sam-fx)}
+.phone-tool-items button:nth-child(4){--symbol:var(--sam-note)}
+.phone-tool-items button:nth-child(5){--symbol:var(--sam-folder)}
+.phone-tool-items button:nth-child(6){--symbol:var(--sam-steps)}
+.phone-tool-items button:nth-child(7){--symbol:var(--sam-gear)}
+body dialog.phone-sheet[data-phone-ui] .phone-sheet-footer button {font-weight:650;font-size:14px}
+body dialog.phone-library[data-phone-ui][open] :is(#ht-search,#ht-category) {
+  font-size:16px;min-height:44px;
+  padding:8px 11px;background:var(--sam-field)!important;
+  border-color:transparent!important;
+}
+body dialog.phone-library[data-phone-ui][open] .ht-library :is(#zb-bank,#ht-import) {
+  font-size:13px;font-weight:690;min-height:44px;color:var(--zs-accent)!important;
+}
+body dialog.phone-library[data-phone-ui][open] .ht-sound-row button:last-child {
+  text-align:left;overflow-wrap:anywhere;line-height:1.2;
+}
+body dialog.phone-library[data-phone-ui][open] .ht-sound-row strong {font-size:14px}
+body dialog.phone-library[data-phone-ui][open] .ht-sound-row button {border-color:transparent!important}
+body dialog.phone-library[data-phone-ui][open] .ht-sound-row button:first-child,
+#studio-dialog #sampler-workspace .ht-sound-row button:first-child {
+  font-size:0;
+  color:var(--zs-accent)!important;
+  padding:0;
+}
+:is(#studio-dialog,dialog.phone-library[data-phone-ui]) .ht-sound-row button:first-child::before {
+  content:"";
+  display:block;margin:auto;
+  width:16px;height:16px;
+  background:currentColor;
+  -webkit-mask:var(--sam-play) center/contain no-repeat;
+  mask:var(--sam-play) center/contain no-repeat;
+}
+:is(#studio-dialog,dialog.phone-library[data-phone-ui]) .ht-sound-row button:first-child[aria-busy=true]::before {
+  -webkit-mask:none;mask:none;
+  width:12px;height:12px;border-radius:2px;
+}
+body dialog[data-phone-ui][open] .phone-actions :is(select,input) {font-size:16px}
+
+/* Larger screens keep the existing project rail, keyboard shortcuts and all tabs. */
+@media(min-width:600px) {
+  #studio-dialog #sampler-workspace :is(.ht-header,.ht-projectbar,.ht-transport,.ht-patternbar) {
+    padding:7px clamp(10px,1vw,18px);
+    border-color:var(--sam-edge)!important;
+    gap:6px;min-width:0;
+  }
+  #studio-dialog #sampler-workspace .ht-header {padding-block:5px}
+  #studio-dialog #sampler-workspace .ht-tabs {
+    gap:0;border-bottom:1px solid var(--sam-edge)!important;
+    padding-block:0;
+  }
+  #studio-dialog #sampler-workspace .ht-tabs button {
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    background:transparent!important;border:0!important;
+    color:var(--zs-muted)!important;
+    padding-inline:5px;
+    border-radius:0;
+    --size:18px;
+    font:640 13px/1.2 var(--sam-font);
+    letter-spacing:-.02em;
+    min-height:45px;
+  }
+  #studio-dialog #sampler-workspace .ht-tabs button.active {
+    color:var(--zs-accent)!important;
+    box-shadow:inset 0 -2px var(--zs-accent)!important;
+  }
+  #studio-dialog #sampler-workspace .ht-pads .ht-pad {height:clamp(82px,10.6vh,122px)}
+  #studio-dialog #sampler-workspace .ht-pads .ht-pad strong {font-size:14px}
+  #studio-dialog #sampler-workspace .ht-pads .ht-pad small {font-size:11px}
+  #studio-dialog #sampler-workspace .ht-sectionhead {margin-bottom:10px}
+  #studio-dialog #sampler-workspace .ht-library {padding:10px}
+  #studio-dialog #sampler-workspace .ht-library .ht-sectionhead {flex-wrap:wrap;gap:6px}
+  #studio-dialog #sampler-workspace .ht-library .ht-sectionhead h3 {font-size:17px}
+  #studio-dialog #sampler-workspace .ht-library #zb-bank {white-space:normal;line-height:1.25}
+  #studio-dialog #sampler-workspace .ht-library #ht-sound-list strong {overflow-wrap:anywhere}
+  #studio-dialog #sampler-workspace .ht-main .ht-sectionhead small {color:var(--zs-accent)!important}
+  #studio-dialog #sampler-workspace :is(.ht-header,.ht-projectbar,.ht-patternbar,.ht-transport) :is(button,input,select) {
+    border-color:var(--sam-edge)!important;
+  }
+  #studio-dialog #sampler-workspace .ht-transport #ht-play {width:64px;min-width:60px;flex:0 0 64px}
+  #studio-dialog #sampler-workspace :is(.ht-patternbar,.ht-projectbar,.ht-transport) button:not(#ht-play,#ht-stop) {
+    font-size:12px;padding-inline:9px;
+  }
+  #studio-dialog #sampler-workspace .ht-sticky-group .ht-transport {row-gap:6px}
+}
+@media(min-width:761px) {
+  #studio-dialog #sampler-workspace .ht-body {padding-block:13px}
+  #studio-dialog #sampler-workspace .ht-main .ht-sectionhead > div > small {display:none}
+  #studio-dialog #sampler-workspace .ht-main .ht-sectionhead h3 {margin:0}
+  #studio-dialog #sampler-workspace .ht-pads .ht-pad {padding-block:8px}
+}
+@media(min-width:761px) and (max-width:1060px) {
+  #studio-dialog #sampler-workspace .ht-tabs button {font-size:12px;gap:4px;--size:15px}
+  #studio-dialog #sampler-workspace .ht-pads .ht-pad {padding-inline:7px}
+}
+@media(min-width:600px) and (max-height:520px) {
+  #studio-dialog #sampler-workspace .ht-sticky-group {position:static}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #sampler-workspace .ht-pad:active {transform:scale(.97)}
+  #sampler-workspace .phone-nav button:active::before {transform:scale(.9)}
+  #sampler-workspace .phone-nav button::before {transition:transform 100ms}
+}
+@media (hover:hover) {
+  #sampler-workspace #ht-pads .ht-pad:hover {border-color:var(--pad-tint)!important}
+  #studio-dialog #sampler-workspace .ht-tabs button:hover {color:var(--zs-ink)!important}
+}
+
+
+/* On a phone turned sideways the desktop controls alone used to fill the screen.
+   Keep the transport next to the pads and let the two columns scroll independently. */
+@media(min-width:600px) and (max-width:1100px) and (max-height:520px) {
+  #studio-dialog #sampler-workspace .ht-studio {
+    --land-height:calc(100dvh - 53px - env(safe-area-inset-top,0px));
+    display:grid;
+    grid-template-columns:clamp(220px,32vw,350px) minmax(0,1fr);
+    grid-template-rows:41px calc(var(--land-height) - 41px);
+  }
+  #studio-dialog #sampler-workspace .ht-sticky-group {
+    grid-area:1/1/3/2;overflow:auto;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--sam-edge);
+  }
+  #studio-dialog #sampler-workspace .ht-sticky-group > * {flex:none;flex-wrap:wrap}
+  #studio-dialog #sampler-workspace .ht-header {order:1}
+  #studio-dialog #sampler-workspace .ht-projectbar {order:2}
+  #studio-dialog #sampler-workspace .ht-transport {justify-content:space-between}
+  #studio-dialog #sampler-workspace .ht-transport #ht-position {margin:0}
+  #studio-dialog #sampler-workspace .ht-transport label:has(input[type=range]) {width:100%}
+  #studio-dialog #sampler-workspace .ht-transport input[type=range]{flex:1}
+  #studio-dialog #sampler-workspace .ht-tabs {
+    grid-area:1/2;margin:0;padding:0;min-width:0;
+  }
+  #studio-dialog #sampler-workspace .ht-tabs button {min-width:0;min-height:40px;padding-inline:0}
+  #studio-dialog #sampler-workspace .ht-body {
+    grid-area:2/2;display:flex;flex-direction:column;
+    overflow:auto;gap:12px;padding:4px 10px 12px;min-width:0;margin:0;min-height:0;
+  }
+  #studio-dialog #sampler-workspace .ht-body > * {flex:none;width:100%}
+  #studio-dialog #sampler-workspace .ht-library {order:1}
+  #studio-dialog #sampler-workspace .ht-main .ht-sectionhead {flex-wrap:wrap}
+  #studio-dialog #sampler-workspace .ht-main .ht-pages {min-width:0;max-width:100%;overflow:auto}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] .ht-sectionhead {margin-bottom:5px}
+  #studio-dialog #sampler-workspace #ht-pads {gap:4px}
+  #studio-dialog #sampler-workspace #ht-pads .ht-pad {
+    height:clamp(50px,calc((var(--land-height) - 116px) / 4),88px);
+    min-height:50px;padding:5px 7px;
+  }
+  #studio-dialog #sampler-workspace #ht-pads .ht-pad strong {font-size:12px}
+  #studio-dialog #sampler-workspace #ht-pads .ht-pad::after {--size:15px;top:5px;right:6px}
+  #studio-dialog #sampler-workspace #ht-pads .ht-pad small {position:absolute;right:25px;top:6px}
+  #studio-dialog #sampler-workspace :is(.ht-patternbar,.ht-song,.ht-footer,.ht-more-controls) {grid-column:1/-1}
+  #studio-dialog #sampler-workspace .ht-studio:has(#ht-controls-toggle[aria-expanded=true]) {display:block}
+}
+@media(min-width:600px) and (max-width:760px) and (max-height:520px) {
+  #studio-dialog #sampler-workspace .ht-tabs button {font-size:11px;gap:3px}
+  #studio-dialog #sampler-workspace .ht-tabs button::before {display:none}
+  #studio-dialog #sampler-workspace .ht-sticky-group .ht-transport {display:flex;flex-wrap:wrap}
+  #studio-dialog #sampler-workspace .ht-sticky-group .ht-header {white-space:normal;flex-wrap:wrap!important;gap:5px}
+  #studio-dialog #sampler-workspace .ht-sticky-group .ht-header > div:first-child {min-width:100px}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] #ht-mode {width:75px;min-width:0}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] .ht-sectionhead > button {padding-inline:5px;font-size:11px}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] .ht-sectionhead h3 {font-size:15px;margin:0}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] .ht-sectionhead small {display:none}
+  #studio-dialog #sampler-workspace .ht-main [data-panel=perform] .ht-sectionhead {gap:4px}
+  #studio-dialog #sampler-workspace #ht-pads .ht-pad strong {font-size:11px}
+}
