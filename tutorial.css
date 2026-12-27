@@ -83,6 +83,21 @@
 .course #lesson-film{scroll-margin-top:106px}
 .course .lesson-actions a{background:var(--zs-stage-button,var(--accent));color:var(--zs-stage-button-ink,var(--zs-on-accent))}
 .course .course-files strong{line-height:1.2}
+.course .backup-link{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+#lesson-guide{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:0 16px;margin-bottom:26px
+}
+#lesson-guide summary{cursor:pointer;padding:15px 0;font-weight:650;line-height:1.35}
+#guide-number{float:right;line-height:1.65}
+#lesson-guide p{font-size:14px;line-height:1.5;color:var(--secondary);margin-bottom:14px}
+#guide-steps button{
+  width:100%;padding:14px 0;align-items:baseline;gap:12px;
+  font-weight:400;font-size:15px;line-height:1.5;border-top:1px solid var(--line)
+}
+#guide-steps strong{display:block;font-weight:700;margin-bottom:2px}
+#guide-steps time{font-variant-numeric:tabular-nums;color:var(--accent)}
+#guide-steps button:hover strong{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:740px){
   .course-picker{margin:0 auto 18px}
   .course-picker a{gap:7px;min-height:44px;font-size:15px}

@@ -1,4 +1,4 @@
-import {lessons as samplerLessons, studioLessons} from './tutorial-translations.js?v=multi1';
+import {lessons as samplerLessons, studioLessons} from './tutorial-translations.js?v=studio20';
 
 const film = document.querySelector('#lesson-film');
 const list = document.querySelector('#lessons');
@@ -6,6 +6,9 @@ const start = document.querySelector('#lesson-play');
 const prev = document.querySelector('#lesson-prev');
 const next = document.querySelector('#lesson-next');
 const error = document.querySelector('#lesson-error');
+const guide = document.querySelector('#lesson-guide');
+const steps = document.querySelector('#guide-steps');
+const guideError = document.querySelector('#guide-error');
 const two = n => String(n).padStart(2, '0');
 const tracks = [
   "Chill Wave",
@@ -27,9 +30,9 @@ const courses = {
     route: '#tutorial/', file: 'tutorial/ZYNORA-', version: '4', download: 'Mein-erster-Hardtekk-Beat-'
   },
   studio: {
-    lessons: studioLessons, title: 'Dein erster Song', label: 'SONG STUDIO TUTORIAL',
-    info: '11 Kapitel · 9:31 Min. · Deutsch · Ohne Sprecherstimme',
-    route: '#tutorial/studio/', file: 'tutorial/studio/ZYNORA-Studio-', version: '1', download: 'Zynora-Song-Studio-'
+    lessons: studioLessons, title: 'Dein erster Song', label: 'SONG STUDIO · HANDBUCH',
+    info: '20 Kapitel · 20:45 Min. · Deutsch · Ohne Sprecherstimme',
+    route: '#tutorial/studio/', file: 'tutorial/studio/ZYNORA-Studio-', version: '2', download: 'Zynora-Song-Studio-'
   }
 };
 let course;
@@ -66,7 +69,36 @@ function switchCourse(key) {
   });
 }
 
-function select(n, play = false) {
+// Read the same timed instructions as the video, omitting the cover and outro.
+// The subtitle file stays unloaded until someone expands the guide or enables CC.
+function showSteps(track) {
+  if (!guide.open || !film.contains(track) || steps.childElementCount) return;
+  if (track.readyState === HTMLTrackElement.ERROR) {
+    guideError.hidden = false;
+    return;
+  }
+  if (track.track.mode === 'disabled') track.track.mode = 'hidden';
+  if (track.readyState !== HTMLTrackElement.LOADED) return;
+  for (const cue of Array.from(track.track.cues).slice(1, -1)) {
+    const button = document.createElement('button');
+    const time = document.createElement('time');
+    const seconds = Math.round(cue.startTime);
+    button.type = 'button';
+    time.textContent = Math.floor(seconds / 60) + ':' + two(seconds % 60);
+    const instruction = document.createElement('span');
+    const title = document.createElement('strong');
+    title.textContent = cue.id;
+    instruction.append(title, cue.text.replace(/\s+/g, ' '));
+    button.append(time, instruction);
+    button.onclick = () => select(current, true, cue.startTime);
+    steps.append(button);
+  }
+}
+guide.ontoggle = () => {
+  if (guide.open) showSteps(film.querySelector('track'));
+};
+
+function select(n, play = false, seekTo) {
   const {lessons, route} = course;
   if (play) history.replaceState(null, '', route + n);
   if (current !== n) {
@@ -80,6 +112,11 @@ function select(n, play = false) {
     film.src = file(n, 'mp4');
     const track = document.createElement('track');
     Object.assign(track, {kind:'subtitles', srclang:'de', label:'Deutsch', src:file(n, 'vtt')});
+    guide.open = false;
+    steps.replaceChildren();
+    guideError.hidden = true;
+    document.querySelector('#guide-number').textContent = two(n) + ' / ' + lessons.length;
+    track.onload = track.onerror = () => showSteps(track);
     film.replaceChildren(track);
     const download = document.querySelector('#lesson-file');
     download.href = file(n, 'mp4');
@@ -94,6 +131,7 @@ function select(n, play = false) {
   if (play) {
     start.hidden = true;
     film.controls = true;
+    if (seekTo !== undefined) film.currentTime = seekTo;
     const playingCourse = course;
     film.play().catch(e => {
       if (e.name === 'NotSupportedError' && course === playingCourse && current === n) error.hidden = false;

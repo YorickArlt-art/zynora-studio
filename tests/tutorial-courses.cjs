@@ -10,7 +10,7 @@ async function serve(route) {
   const request = route.request(), url = new URL(request.url());
   if (url.hostname.endsWith('.supabase.co')) return route.fulfill({json:{sampler:true}});
   if (url.origin !== origin) return route.abort();
-  if (request.method() === 'HEAD') return route.fulfill({headers:{Date:new Date(launch-7200000).toUTCString()}});
+  if (request.method() === 'HEAD') return route.fulfill({headers:{Date:new Date(launch+7200000).toUTCString()}});
   const file = path.resolve(root,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
   if (!file.startsWith(root+path.sep) || !fs.existsSync(file)) return route.fulfill({status:404});
   const range = request.headers().range;
@@ -39,24 +39,43 @@ async function serve(route) {
       localStorage.setItem('zynora-language','de');
     });
     const video = page.locator('#lesson-film');
+    await page.clock.setFixedTime(new Date(launch+7200000));
     await page.goto(origin);
     assert.equal(await page.locator('#studio-news time').getAttribute('datetime'),'2026-12-26T00:00:00+01:00');
-    await page.getByText('Zum Countdown',{exact:true}).waitFor();
+    await page.locator('#studio-news').getByText('Song Studio öffnen',{exact:true}).waitFor();
     await page.locator('#studio-bulletin').click();
     await page.locator('.sn-links a[href="#tutorial/studio"]').click();
     await page.locator('.course-picker [data-course=studio][aria-current]').waitFor();
     assert.equal(await page.locator('#course-title').innerText(),'Dein erster Song');
+    const guide = page.locator('#lesson-guide');
+    await guide.locator('summary').click();
+    await guide.locator('button strong').first().waitFor();
+    assert.ok(await video.evaluate(v=>v.paused));
+    assert.equal(await guide.locator('button strong').first().innerText(),'Ein Blick auf den Song');
+    await guide.locator('button').nth(2).click();
+    await page.waitForFunction(()=>{
+      const v=document.querySelector('#lesson-film');
+      return !v.paused && v.currentTime >= 13 && v.currentTime < 18;
+    });
+    await page.locator('[data-course=sampler]').click();
+    await page.locator('[data-course=sampler][aria-current]').waitFor();
+    assert.ok(await guide.isHidden());
+    await page.locator('[data-course=studio]').click();
     for (const key of ['studio','sampler']) {
+      const count = key === 'studio' ? 20 : 11;
       if (key === 'sampler') await page.locator('[data-course=sampler]').click();
       await page.locator(`[data-course=${key}][aria-current]`).waitFor();
-      assert.equal(await page.locator('#lessons button').count(),11);
+      assert.equal(await page.locator('#lessons button').count(),count);
       assert.equal(await page.locator('.course-files:visible').getAttribute('data-for'),key);
       for (const link of await page.locator('.course-files:visible a[download]').all()) {
         assert.ok(fs.existsSync(path.join(root,await link.getAttribute('href'))));
       }
       for (const lang of ['en','de']) {
         await page.locator('#language-select').selectOption(lang);
-        assert.equal(await page.locator('#lessons time').count(),11);
+        assert.equal(await page.locator('#lessons time').count(),count);
+        if (key==='studio') {
+          assert.equal(await page.locator('#lessons button span').last().innerText(),lang==='en'?'Tips and FAQs':'Tipps und häufige Fragen');
+        }
         assert.match(await page.locator('#course-meta').innerText(),lang==='en'?/No narration/:/Ohne Sprecherstimme/);
         for (const width of [320,390,768,1440]) {
           await page.setViewportSize({width,height:844});
@@ -68,7 +87,7 @@ async function serve(route) {
         }
       }
       await page.setViewportSize({width:390,height:844});
-      for(let i=1;i<=11;i++){
+      for(let i=1;i<=count;i++){
         const num=String(i).padStart(2,'0');
         const stem=key==='studio'?'studio/ZYNORA-Studio-':'ZYNORA-';
         const base=origin+'/tutorial/'+stem+num+'.';
@@ -90,8 +109,15 @@ async function serve(route) {
         assert.equal(await page.locator('#lessons button[aria-current]+a').evaluate(a=>a.href),info[0]);
         await page.waitForFunction(()=>document.querySelector('#lesson-film track').track.cues?.length>5);
         assert.equal(new URL(page.url()).hash,(key==='studio'?'#tutorial/studio/':'#tutorial/')+i);
-        assert.equal(await page.locator('#lesson-next').isDisabled(),i===11);
+        assert.equal(await page.locator('#lesson-next').isDisabled(),i===count);
         assert.equal(await page.locator('#lesson-prev').isDisabled(),i===1);
+        if (key==='studio') {
+          await guide.locator('summary').click();
+          await guide.locator('button strong').first().waitFor();
+          assert.equal(await guide.locator('button').count(),await video.evaluate(v=>v.querySelector('track').track.cues.length-2));
+          assert.ok(await guide.locator('button strong').evaluateAll(nodes=>nodes.every(node=>node.textContent)));
+          await guide.locator('summary').click();
+        }
         const stamp=await chapter.locator('time').textContent();
         assert.ok(Math.abs(stamp.split(':').reduce((a,v)=>60*a+Number(v),0)-info[3])<1.01,stamp+' vs '+info[3]);
         console.log(key,num,stamp,'passed');

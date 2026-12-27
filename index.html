@@ -30,7 +30,7 @@
   }
 }
 </script>
-<link rel="icon" href="song-studio/icon.png" type="image/png"><link rel="stylesheet" href="style.css?v=picker1"><link rel="stylesheet" href="tutorial.css?v=studio-course1"><link rel="stylesheet" href="layout-fixes.css?v=20261108-header-bar3"><link rel="stylesheet" href="release-1.2.css?v=20261116-2"><link rel="stylesheet" href="desktop-layout.css?v=20261116-desktop1"><link rel="stylesheet" href="style-update.css?v=20261125-custom1"><link rel="stylesheet" href="site-appearance.css?v=picker1"><script src="theme-state.js?v=3a8f12d85c"></script><script defer src="site-appearance.js?v=20261125-site1"></script><link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="song-studio/icon.png" type="image/png"><link rel="stylesheet" href="style.css?v=picker1"><link rel="stylesheet" href="tutorial.css?v=studio20"><link rel="stylesheet" href="layout-fixes.css?v=20261108-header-bar3"><link rel="stylesheet" href="release-1.2.css?v=20261116-2"><link rel="stylesheet" href="desktop-layout.css?v=20261116-desktop1"><link rel="stylesheet" href="style-update.css?v=20261125-custom1"><link rel="stylesheet" href="site-appearance.css?v=picker1"><script src="theme-state.js?v=3a8f12d85c"></script><script defer src="site-appearance.js?v=20261125-site1"></script><link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anton-display.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="sleeve.css?v=nav1">
 <link rel="stylesheet" href="studio-news.css?v=studio-image1">
@@ -209,6 +209,12 @@
       <p class="lesson-credit" data-for="studio" hidden>♫ Druckwelle · Zynora Studio</p>
     </section>
     <div class="lesson-list">
+      <details id="lesson-guide" data-for="studio" hidden>
+        <summary><span>Schritte zum Mitlesen</span><small id="guide-number"></small></summary>
+        <p>Tippe auf einen Schritt, um zur passenden Stelle im Video zu springen.</p>
+        <p id="guide-error" role="status" hidden>Die Schritte konnten nicht geladen werden. Du findest sie auch im Video.</p>
+        <div id="guide-steps" lang="de" data-user-content></div>
+      </details>
       <h2>Alle Kapitel</h2>
       <ol id="lessons"></ol>
     </div>
@@ -225,12 +231,13 @@
   </section>
   <section class="course-files" data-for="studio" aria-labelledby="studio-practice-title" hidden>
     <h2 id="studio-practice-title">Spiel mit dem Song aus den Videos</h2>
-    <p>Lade den Loop aus Kapitel 5 oder den fertigen Song herunter. Tippe in „Deine Projekte“ auf „Importieren“ und wähle die Datei. Sie öffnet sich als eigenes Projekt.</p>
+    <p>Wähle im Song Studio unter „Deine Projekte“ die Option „Importieren“. Der Loop und der fertige Song öffnen sich jeweils als eigenes Projekt.</p>
     <div>
-      <a href="tutorial/studio/Druckwelle-Loop.zynora.json" download><strong>Loop aus Kapitel 5</strong><small>JSON ↓</small></a>
-      <a href="tutorial/studio/Druckwelle-Song.zynora.json" download><strong>Fertiger Song</strong><small>JSON ↓</small></a>
-      <a href="tutorial/studio/Druckwelle.mid" download><strong>Noten und Tempo</strong><small>MIDI ↓</small></a>
+      <a href="tutorial/studio/Hardtekk-Loop.zynora.json" download><strong>Loop aus Kapitel 9</strong><small>JSON ↓</small></a>
+      <a href="tutorial/studio/Hardtekk-Song.zynora.json" download><strong>Song aus Kapitel 15</strong><small>JSON ↓</small></a>
+      <a href="tutorial/studio/Hardtekk-Song.mid" download><strong>Noten und Tempo</strong><small>MIDI ↓</small></a>
     </div>
+    <p>Für Kapitel 18 öffnest du das <a class="backup-link" href="tutorial/Mein-erster-Hardtekk-Beat.json" download>Sampler-Backup</a> über den Songnamen und „Takt aus Sampler importieren“.</p>
     <a class="button primary" href="song-studio/">Zum Song Studio <span aria-hidden="true">→</span></a>
   </section>
 </section>
@@ -284,6 +291,6 @@
   <button type="button" class="button secondary" id="studio-retry" hidden>Try again</button>
 </section>
 <section id="sampler-workspace" hidden><button id="studio-back-menu" class="text-button" type="button">← Studio menu</button><div class="project-toolbar"><label>Project<select id="sampler-project-select" data-user-content></select></label><label>Project name<input id="sampler-project-name" maxlength="60" data-user-content></label><button id="sampler-new-project" class="button secondary">New project</button><button id="project-backup" class="button secondary">Back up project ↓</button><button id="project-restore" class="button secondary">Import project</button><button id="project-delete" class="text-button">Delete project</button></div><div class="transport"><button id="play" class="button primary">▶ Play</button><label>BPM <input id="bpm" type="number" min="50" max="200" value="120"></label><button id="studio-fullscreen" class="button secondary">Fullscreen ↗</button><button id="save-pattern" class="button secondary">Save</button><button id="export-wav" class="button secondary">Export WAV ↓</button><button id="clear-pattern" class="text-button">Clear pattern</button></div><input id="sampler-audio-file" type="file" accept="audio/*" hidden><input id="sampler-backup-file" type="file" accept=".json,application/json" hidden><div class="studio-content"><section><div class="studio-section-label"><h3>01 / Pads</h3><small>Tap or use keys 1–4, Q–R, A–F, Y–V</small></div><div id="pads" class="pads"></div></section><section><div class="studio-section-label"><h3>02 / Step-Sequencer</h3><small>16 steps · 1 bar</small></div><div class="sequencer-scroll"><div id="sequencer"></div></div><p class="muted">Import audio for each track. Projects and samples are saved automatically in this browser. Export a project backup to keep a separate copy.</p></section></div><p id="studio-status" role="status"></p><small class="muted">This beta is a standalone web sampler. The native timeline, piano roll, collaboration and Android project formats have not been ported yet.</small></section></dialog>
-<div id="toast" class="toast" role="status" hidden></div><script type="module" src="i18n.js?v=nav1"></script><script src="vendor/supabase.js"></script><script type="module" src="app.js?v=tools2"></script>
+<div id="toast" class="toast" role="status" hidden></div><script type="module" src="i18n.js?v=studio20"></script><script src="vendor/supabase.js"></script><script type="module" src="app.js?v=studio20"></script>
 <script type="module" src="motion.js?v=sleeve-1"></script><script type="module" src="community.js"></script><script type="module" src="style-update.js?v=sleeve-1"></script></body></html>
 
